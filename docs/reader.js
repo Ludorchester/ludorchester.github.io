@@ -48,8 +48,27 @@ function sectionCards(){
 function resources(){
  return '<nav class="resources" aria-label="全員向けの資料">'+shared.map(i=>link('s'+i,crest(i)+'<div><strong>'+groups[i]+'</strong><p>'+descriptions[i]+'</p></div><span>'+category(i).length+' 記事</span>'+ic('arrow'))).join('')+'</nav>'
 }
+function updateMeta(x){
+ return '<time datetime="'+esc(x.date)+'">'+esc(x.date.replaceAll('-','.'))+'</time><span class="notice-kind">'+esc(x.kind)+'</span>'
+}
+function noticeBar(){
+ if(!updates.length)return ''
+ const x=updates[0]
+ return '<aside class="notice" aria-label="最新のお知らせ">'+link('updates/'+x.id,
+  '<span class="notice-star">'+star+'</span>'+updateMeta(x)+'<strong>'+esc(x.title)+'</strong>','headline')+
+  link('updates','更新履歴'+ic('arrow'),'more-news')+'</aside>'
+}
+function updateHistory(){
+ const rows=updates.map(x=>'<li class="release" id="'+esc(x.id)+'">'+
+  '<div class="release-meta">'+updateMeta(x)+'</div><h2>'+esc(x.title)+'</h2>'+
+  '<p>'+esc(x.summary).replaceAll('。','。<br>')+'</p><div class="news-links">'+
+  x.links.filter(l=>l.target!=='updates').map(l=>link(l.target,esc(l.label)+ic('arrow'))).join('')+'</div></li>').join('')
+ return '<div class="history">'+link('Home',ic('back')+'ホームへ','news-back')+
+  '<div class="guide-head">'+orbitBadge(0)+'<div class="eyeline">'+star+'Stella News<i></i></div><h1>更新履歴</h1></div>'+
+  (rows?'<ol class="timeline">'+rows+'</ol>':'<p>まだお知らせはありません。</p>')+'</div>'
+}
 function home(){
- return '<div class="sky"><div class="medallion" aria-hidden="true"><i></i><i></i><i></i></div><div class="titleblock"><small>✦　 ゲーム開発 Wiki　 ✦</small><h1>LUDORCHESTER</h1>'+searchbar()+'</div></div><div class="sectiontitle"><h2>セクションから探す</h2>'+link('Learning-Roadmap',ic('book')+'学習ロードマップ '+ic('arrow'))+'</div><div class="cards">'+sectionCards()+'</div>'+resources()
+ return '<div class="sky"><div class="medallion" aria-hidden="true"><i></i><i></i><i></i></div><div class="titleblock"><small>✦　 ゲーム開発 Wiki　 ✦</small><h1>LUDORCHESTER</h1>'+searchbar()+'</div></div>'+noticeBar()+'<div class="sectiontitle"><h2>セクションから探す</h2>'+link('Learning-Roadmap',ic('book')+'学習ロードマップ '+ic('arrow'))+'</div><div class="cards">'+sectionCards()+'</div>'+resources()
 }
 function row(k){
  const item=library[k],i=item.cat
@@ -236,7 +255,7 @@ function render(preserve=false){
  let old=preserve&&all('article h2,article h3,article p,article pre').findIndex(x=>x.getBoundingClientRect().bottom>86)
  const open=preserve?all('article details').map(x=>x.open):[]
  hideTip();buildHeader()
- let content=route==='Home'?home():route==='all'?'<h1>記事を探す</h1>'+searchbar()+'<div class="chips"></div><div class="matches"></div>':route==='saved'?list('保存した記事',saved.filter(k=>library[k]))+(saved.length?'':'<p>記事のしおりマークを押すと、ここに保存できます。</p>'+link('all','記事一覧を開く '+ic('arrow'))):sectionIndex(route)>=0?section(sectionIndex(route)):library[route]?reader(route):link('Home','ホームに戻る')
+ let content=route==='updates'?updateHistory():route==='Home'?home():route==='all'?'<h1>記事を探す</h1>'+searchbar()+'<div class="chips"></div><div class="matches"></div>':route==='saved'?list('保存した記事',saved.filter(k=>library[k]))+(saved.length?'':'<p>記事のしおりマークを押すと、ここに保存できます。</p>'+link('all','記事一覧を開く '+ic('arrow'))):sectionIndex(route)>=0?section(sectionIndex(route)):library[route]?reader(route):link('Home','ホームに戻る')
  $('#layout').innerHTML='<main class="'+(route==='Home'?'front':'inside')+'">'+content+'</main>'
  $('#credits').innerHTML='<span>✦　LUDORCHESTER　 /　 開発 Wiki</span>'+link('Start-Here','このサイトの使い方')+link('Home','ホームに戻る　↑')
  document.documentElement.style.setProperty('--read',scale+'px')
@@ -245,7 +264,7 @@ function render(preserve=false){
  all('article details').forEach((x,j)=>{if(open[j])x.open=true})
  if(preserve&&old>=0)all('article h2,article h3,article p,article pre')[old]?.scrollIntoView()
  else scrollAnchor()
- document.title=(library[route]?.title||(sectionIndex(route)>=0?groups[sectionIndex(route)]:({saved:'保存した記事',all:'記事一覧',Home:'開発 Wiki'})[route])||'Stella')+' ｜ Ludorchester'
+ document.title=(library[route]?.title||(sectionIndex(route)>=0?groups[sectionIndex(route)]:({updates:'更新履歴',saved:'保存した記事',all:'記事一覧',Home:'開発 Wiki'})[route])||'Stella')+' ｜ Ludorchester'
  document.dispatchEvent(new CustomEvent('pageready',{detail:route}))
 }
 function openSearch(){

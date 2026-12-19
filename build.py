@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 from html import unescape
+from stella_updates import build_updates
 
 root = Path(__file__).resolve().parent
 site = root / "docs"
@@ -41,6 +42,7 @@ for slug, target in targets:
     if part and unquote(part) not in anchors[key]:
         raise ValueError((slug, target))
 
+build_updates()
 data = json.dumps(entries, ensure_ascii=False, indent=1)
 (site / "library.js").write_bytes(("const library=" + data + ";\n").encode())
 print(len(entries), "articles,", len(targets), "internal links,", len(images), "images")

@@ -15,3 +15,22 @@
 生成物の直接編集は避けてください。<br>
 <code>docs/index.html</code> で動作を確認し、原稿と生成物を一緒にコミットします。<br>
 GitHub Pages は main ブランチの docs を公開します。</p>
+
+<h2>更新履歴と Discord のお知らせ</h2>
+<p>お知らせを出すときは <code>updates.json</code> の先頭に項目を追加します。<br>
+日付は日本時間の公開日、id は今後も変えない一意の英小文字・数字・ハイフンとします。<br>
+分類は「お知らせ」「新着記事」「記事更新」「機能追加」「修正」のいずれかです。<br>
+リンク先は記事の識別子、Home、updates（更新履歴）などを1〜3件指定します。<br>
+最初のリンクが Discord 通知の主な案内先になります。<br>
+先頭の項目がホームに出ます。<br>
+ここに書いた内容は notify の値にかかわらず一般公開されます。</p>
+
+<p><code>python -B build.py</code> で再生成し、<code>python -B stella_updates.py</code> で先頭の通知内容を送信せずに確認できます。<br>
+<code>python -B -m unittest test_stella_updates</code> は外部送信なしで動きます。<br>
+原稿と <code>docs/updates.js</code> は同時に更新してください。</p>
+
+<p>送信を開始するときは、投稿先チャンネルの Webhook URL を GitHub Actions のシークレット <code>DISCORD_WEBHOOK_URL</code> に登録し、リポジトリ変数 <code>STELLA_DISCORD_ENABLED</code> を <code>true</code> に設定します。<br>
+URL を原稿・コードやログに書かないでください。<br>
+main への反映時、直前の版にない ID で notify が true の項目だけを、公開サイトの履歴と照合してから一通にまとめます。<br>
+初回導入・既存項目の変更・再実行では送信しません。<br>
+送信に失敗した場合は、再度案内を出す前にチャンネルと Actions の記録を確認してください。</p>

@@ -15,3 +15,10 @@
 !docs/diagrams/*.png
 !docs/images/
 !docs/images/*.png
+
+!updates.json
+!stella_updates.py
+!.github/
+!.github/workflows/
+!.github/workflows/announce.yml
+!test_stella_updates.py
