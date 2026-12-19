@@ -216,3 +216,35 @@ header{background:#070910e8;border-color:#b9986644;box-shadow:0 8px 32px #0002}
  .news-links a{font-size:14px}
 }
 @media(max-width:350px){.notice .headline{grid-template-columns:auto 1fr}.notice-star{display:none}}
+
+/* Keep the search field and filters still when the match count changes. */
+#lookup[open]{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr);
+ width:min(854px,96%);height:min(84dvh,760px);max-height:calc(100dvh - 24px);overflow:hidden;margin:auto
+}
+#lookup form{position:static;margin:0;padding:0}
+#lookup input{min-width:0;font-size:16px}
+#lookup .field button{flex:none;min-height:40px}
+#lookup .chips{margin:14px 0 0;padding:0 0 14px;border-bottom:1px solid var(--edge)}
+#lookup .chips button{padding-inline:10px}
+.matches .hit{font-style:normal}
+#lookup .matches{min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-wrap:anywhere;scrollbar-width:thin}
+#lookup .sectiontitle{position:sticky;top:0;z-index:1;background:var(--bg);margin:0;padding:15px 4px 10px}
+#lookup .matches .row{scroll-margin-top:60px}
+#lookup .matches .row .bookmark{flex:none}
+#lookup [data-clear]{padding:8px 12px;color:var(--accent);border:1px solid var(--edge);border-radius:6px}
+html:has(#lookup[open]){overflow:hidden;scrollbar-gutter:stable}
+@media(max-width:700px){
+ #lookup[open]{height:min(91dvh,760px)}
+ #lookup .field{gap:6px;padding-inline:10px}
+ #lookup input{height:46px}
+ #lookup .chips button{padding-inline:9px}
+ #lookup .chips{margin-top:10px;padding-bottom:10px}
+}
+@media(max-height:520px){
+ #lookup[open]{height:95dvh;padding:10px}
+ #lookup .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:7px;margin-top:8px;padding-bottom:7px}
+ #lookup .chips button{white-space:nowrap;flex:none}
+ #lookup .field input{height:40px}
+ #lookup .sectiontitle{padding:6px 2px}
+}

@@ -11,12 +11,12 @@
   ],
   [
     "Unity-Windows",
-    "Windows 版 Unity",
+    "Windows に Unity をインストールする",
     "common"
   ],
   [
     "Unity-macOS",
-    "macOS 版 Unity",
+    "Mac に Unity をインストールする",
     "common"
   ],
   [
@@ -26,7 +26,7 @@
   ],
   [
     "GitHub-SourceTree",
-    "GitHub と SourceTree",
+    "GitHub と SourceTree の基本",
     "common"
   ],
   [
@@ -36,12 +36,12 @@
   ],
   [
     "Team-First-PR",
-    "初めての PR",
+    "初めての PR で変更を提出する",
     "common"
   ],
   [
     "Asset-Management",
-    "素材の共有と保存先",
+    "画像・音声などの素材の共有と保存先",
     "common"
   ],
   [
@@ -51,12 +51,12 @@
   ],
   [
     "Git-Recovery",
-    "Git の復旧と競合",
+    "Git の競合を解消する",
     "common"
   ],
   [
     "Team-Playtest-Checklist",
-    "遊び方の検証と結果の共有",
+    "プレイテストの進め方と結果の書き方",
     "design"
   ],
   [
@@ -71,22 +71,22 @@
   ],
   [
     "Unity-Inspector",
-    "スクリプトと Inspector",
+    "Inspector でスクリプトに相手を指定する",
     "engineering"
   ],
   [
     "Unity-Errors",
-    "エラーの読み方",
+    "Unity のエラーの読み方",
     "engineering"
   ],
   [
     "First-Game",
-    "★5　コインの小径を作る",
+    "★5　コイン集めゲームを作る",
     "engineering"
   ],
   [
     "Unity-Objects",
-    "場面と部品の関係",
+    "シーンとゲームオブジェクトの関係",
     "engineering"
   ],
   [
@@ -101,22 +101,22 @@
   ],
   [
     "Unity-Prefab",
-    "Prefab の編集",
+    "プレハブの編集と一括変更",
     "engineering"
   ],
   [
     "Unity-Input",
-    "Input System の基本",
+    "キーボードの入力を読み取る",
     "engineering"
   ],
   [
     "Unity-Camera",
-    "追従カメラ",
+    "プレイヤーを追いかけるカメラ",
     "engineering"
   ],
   [
     "Unity-Scenes",
-    "場面の切り替え",
+    "シーンの切り替えと画面遷移",
     "engineering"
   ],
   [
@@ -126,22 +126,22 @@
   ],
   [
     "Unity-Time",
-    "時間とコルーチン",
+    "時間を置いて処理を実行する",
     "engineering"
   ],
   [
     "Unity-Data",
-    "設定の共有",
+    "複数のコインで設定を共有する",
     "engineering"
   ],
   [
     "Unity-Save",
-    "スコアの保存",
+    "スコアの保存と読み込み",
     "engineering"
   ],
   [
     "Unity-CSharp",
-    "コードを目的から探す",
+    "目的から Unity と C# のコードを探す",
     "engineering"
   ],
   [
@@ -151,67 +151,67 @@
   ],
   [
     "Script-Reference-Unity",
-    "Unity 共通",
+    "Unity 共通のコード例",
     "engineering"
   ],
   [
     "Script-Reference-3D",
-    "3D のコード例",
+    "Unity 3D のコード例",
     "engineering"
   ],
   [
     "Script-Reference-2D",
-    "2D のコード例",
+    "Unity 2D のコード例",
     "engineering"
   ],
   [
     "Practice-Start",
-    "★1・★2　最初の四問",
+    "★1・★2　初めての C# 練習問題",
     "engineering"
   ],
   [
     "Script-Reference-Practice",
-    "★3・★4　練習問題",
+    "★3・★4　C# の練習問題",
     "engineering"
   ],
   [
     "Unity-CSharp-Exercises",
-    "★3・★4　解答と設定",
+    "★3・★4　C# 練習問題の解答と設定",
     "engineering"
   ],
   [
     "Team-Scene-Prefab-Workflow",
-    "Scene・Prefab の共同編集",
+    "Unity の共同編集で競合を防ぐ",
     "engineering"
   ],
   [
     "Team-GitHub-Actions",
-    "GitHub Actions と CI",
+    "GitHub Actions で変更を自動チェックする",
     "tools"
   ],
   [
     "Unity-Debug",
-    "一行ずつ調べる",
+    "Unity でコードを一行ずつデバッグする",
     "engineering"
   ],
   [
     "Unity-Profiler",
-    "処理時間を測る",
+    "Unity の動作が重いときの調べ方",
     "engineering"
   ],
   [
     "Unity-Build",
-    "Windows と Web への出力",
+    "Unity のゲームを Windows・Web 向けにビルドする",
     "tools"
   ],
   [
     "Unity-Material",
-    "色と模様",
+    "マテリアルで色と模様を変える",
     "art"
   ],
   [
     "Unity-UI",
-    "画面の得点表示とボタン",
+    "Unity の得点表示と UI ボタン",
     "art"
   ],
   [
@@ -221,7 +221,7 @@
   ],
   [
     "Unity-Audio",
-    "BGM と効果音の鳴らし方",
+    "Unity で BGM と効果音を鳴らす",
     "sound"
   ],
   [
@@ -231,17 +231,17 @@
   ],
   [
     "Project-Roll-a-Ball-Tools",
-    "ツールと進め方",
+    "Roll-a-Ball のツールと役割分担",
     "projects"
   ],
   [
     "Project-Roll-a-Ball-Development",
-    "ゲームの実装",
+    "Roll-a-Ball のステージとゲームの実装",
     "projects"
   ],
   [
     "Project-Roll-a-Ball-Testing",
-    "検証とビルド",
+    "Roll-a-Ball のテストと配布",
     "projects"
   ]
 ]

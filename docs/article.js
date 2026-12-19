@@ -20,11 +20,18 @@ function dressArticle(art,k){
    li.lastElementChild.textContent=def
   })
  }
+ const origin=originInfo()
+ // Keep one next step. A detour returns to the current exercise first.
+ const end=art.lastElementChild
+ const nextLink=end?.matches('p')&&end.textContent.startsWith('次に試す')?$('a[href]',end):null
+ if(nextLink||end?.matches('p')&&end.childElementCount===1&&end.firstElementChild.matches('a[href="#Home"]')&&end.textContent.trim()===end.firstElementChild.textContent)end.remove()
  const heads=all('h2,h3',art)
  let toc=heads.map((x,j)=>{
   const id=x.querySelector('a[name]')?.name||'topic'+j
   x.id=id
   let label=x.textContent.trim(), step=label.match(/^(\d{1,2})(?:\.\s+|　+)/)
+  if(k==='Learning-Roadmap'&&x.tagName==='H2')label=label.split('　')[0]
+  if(x.tagName==='H3'&&step)label=label.slice(step[0].length)
   if(x.tagName==='H2'){
    if(step&&x.firstChild.nodeType===3){
     x.firstChild.textContent=x.firstChild.textContent.slice(step[0].length)
@@ -37,13 +44,14 @@ function dressArticle(art,k){
   }
   return link((via?guideUrl(back,k):k)+'/'+encodeURIComponent(id),'<span class="node">'+star+'</span>'+(step?'<b>'+num(step[1])+'</b>':'')+'<span>'+esc(label)+'</span>',x.tagName==='H3'?'indent':'')
  }).join('')
- const next=category(i)[category(i).indexOf(k)+1]
+ const next=via?via.next:nextLink?link(nextLink.getAttribute('href').slice(1),'次に試す　'+esc(nextLink.textContent)+ic('arrow')):''
+ const footer=origin?resumeControl(origin):link('s'+back,ic('back')+(via?'学ぶ順番に戻る':'記事一覧'))+next
  const sectionNav='<div class="readbar">'+link('s'+back,ic('back')+groups[back])+'<div class="reader-tools"><button data-size="-1" title="文字を小さく">A−</button><button data-size="1" title="文字を大きく">A＋</button>'+saveBtn(k)+'</div></div>'
  const articleTitle=esc(item.title).split(/　|(?<=[ぁ-龠]) (?=[ぁ-龠])/u).map(t=>'<span>'+t+'</span>').join('<wbr><span class="subtitle-gap"> </span>')
  const banner='<div class="heading-plate">'+orbitBadge(i)+'<div class="eyeline">'+star+en[i]+'<i></i></div><h1>'+articleTitle+'</h1></div>'
  const heading=ic('list')+'このページの目次'
  const mobile=toc?'<details class="excerpt"><summary>'+heading+ic('right')+'</summary><nav>'+toc+'</nav></details>':''
- return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article>'+art.innerHTML+'</article><div class="next">'+link('s'+back,ic('back')+(via?'学ぶ順番に戻る':'記事一覧'))+(via?via.next:next?link(next,'次へ　'+esc(library[next].label)+ic('arrow')):'')+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'
+ return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article>'+art.innerHTML+'</article><div class="next">'+footer+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'
 }
 function paintLine(line){
  const re=/(\/\/.*|\$?@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\])*"|'.'|\b\d+(?:\.\d+)?[fF]?\b|[A-Za-z_]\w*)/g
@@ -76,9 +84,10 @@ function bindReading(){
   scheduled=false
   const heads=all('article h2,article h3')
   if(!heads.length)return
+  const threshold=$('header').offsetHeight+($('.excerpt')?.offsetHeight?84:56)
   let index=0
   for(let i=0;i<heads.length;i++){
-   if(heads[i].getClientRects().length&&heads[i].getBoundingClientRect().top<=Math.min(210,innerHeight*.31))index=i
+   if(heads[i].getClientRects().length&&heads[i].getBoundingClientRect().top<=threshold)index=i
   }
   if(scrollY>50&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)index=heads.length-1
   if(index===last)return

@@ -38,30 +38,36 @@
 <tr>
 <td>遊びの核を試作</td>
 <td><mark title="キーボードの W・A・S・D の4キーで前後左右に動かす操作です。">WASD</mark> で玉を動かし、マウスでカメラを操作する機能をテスト用<mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">シーン</mark>で試作。<br>
-落下からの復帰を追加し、後に矢印キーでも移動できるように調整。<br>
-<a href="https://github.com/R-production004682/Roll-a-Ball/pull/28">移動 <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> #28</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/212">入力とジャンプ台 PR #212</a></td>
+落下からの復帰を追加し、後に矢印キーでも移動できるように調整。</td>
 </tr>
 <tr>
 <td>個別の機能をつなぐ</td>
 <td>インゲーム（プレイ中）とアウトゲーム（タイトルやメニューなど）のテスト用シーンから、本番用のシーンに機能を統合。<br>
-ゴールで結果を表示し、クリア状態を保存して次のステージ選択につなぐ。<br>
-<a href="https://github.com/R-production004682/Roll-a-Ball/pull/33">シーン統合 PR #33</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/101">セーブ管理 PR #101</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/109">ゴールとリザルト PR #109</a></td>
+ゴールで結果を表示し、クリア状態を保存して次のステージ選択につなぐ。</td>
 </tr>
 <tr>
 <td>ステージを制作</td>
 <td>モデル担当が草ブロック・木・柵・コインなどを追加。<br>
-ゲームデザイン担当がステージ 1 のスタート・散歩エリアやカーブを組み立て、プレイできる<mark title="プレイヤーが次にどこへ進めばよいか分かるように設計した道筋です。">導線</mark>にした。<br>
-<a href="https://github.com/R-production004682/Roll-a-Ball/pull/200">木のモデル PR #200</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/198">ステージ PR #198</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/211">カーブ PR #211</a></td>
+ゲームデザイン担当がステージ 1 のスタート・散歩エリアやカーブを組み立て、プレイできる<mark title="プレイヤーが次にどこへ進めばよいか分かるように設計した道筋です。">導線</mark>にした。</td>
 </tr>
 <tr>
 <td>手応えと雰囲気を整える</td>
 <td>コイン取得・チェックポイントに演出を接続。<br>
 トゲに触れたときは破砕と暗転を挟んで復帰する。<br>
-<mark title="Unity で光や影などを計算し、ゲームの画面を描く仕組みの一つです。">URP</mark> の<mark title="物の表面の色や光の反射など、画面での見え方を決めるプログラムです。">シェーダー</mark>と <mark title="位置や色などを時間に合わせて滑らかに変えるための Unity 用ツールです。">DOTween</mark> を使い、ステージには風や鳥の環境音を重ねた。<br>
-<a href="https://github.com/R-production004682/Roll-a-Ball/pull/183">コイン演出 PR #183</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/193">トゲ PR #193</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/210">環境音 PR #210</a></td>
+<mark title="Unity で光や影などを計算し、ゲームの画面を描く仕組みの一つです。">URP</mark> の<mark title="物の表面の色や光の反射など、画面での見え方を決めるプログラムです。">シェーダー</mark>と <mark title="位置や色などを時間に合わせて滑らかに変えるための Unity 用ツールです。">DOTween</mark> を使い、ステージには風や鳥の環境音を重ねた。</td>
 </tr>
 </tbody>
 </table>
+
+<details class="support">
+<summary>各段階の変更記録を見る</summary>
+<ol>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/28">移動 <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> #28</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/212">入力とジャンプ台 PR #212</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/33">シーン統合 PR #33</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/101">セーブ管理 PR #101</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/109">ゴールとリザルト PR #109</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/200">木のモデル PR #200</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/198">ステージ PR #198</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/211">カーブ PR #211</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/183">コイン演出 PR #183</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/193">トゲ PR #193</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/210">環境音 PR #210</a></li>
+</ol>
+</details>
 
 <p><img src="images/GameplayEnvironment.png" width="1920" height="1080" alt="環境調整後の GameplayScene。草地、コース、玉、HUD が映るゲーム画面。" /></p>
 

@@ -16,9 +16,29 @@ const symbols=[
 function crest(i){return '<svg viewBox="0 0 150 150" class="crest" aria-hidden="true"><g class="orbit"><circle cx="75" cy="75" r="67"/><circle cx="75" cy="75" r="62" stroke-dasharray="2 6"/><ellipse cx="75" cy="75" rx="73" ry="50" transform="rotate(-39 75 75)"/><path d="M2 75h12m122 0h12M75 2v12m0 122v12"/></g><g transform="translate(29 29)">'+symbols[i]+'</g><path fill="currentColor" stroke="none" d="M124 14l2 9 9 2-9 2-2 9-2-9-9-2 9-2zM23 109l2 7 6 2-6 1-2 7-1-7-7-1 7-2z"/></svg>'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const keys=Object.keys(library),category=i=>keys.filter(k=>library[k].cat===i)
-const normalize=s=>s.normalize('NFKC').toLowerCase()
+// Normalize spelling only. No indexing of body text, filenames or tags.
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+const compact=s=>normalize(s).replace(/[\s・／/‐‑–—-]+/g,'')
+const queryTerms=s=>normalize(s).trim().split(/\s+/).map(compact).filter(Boolean)
+function matchedTitle(text){
+ if(!q.trim())return esc(text)
+ const tokens=queryTerms(q)
+ const flat=compact(text),matched=new Set()
+ for(const t of tokens){
+  for(let pos=flat.indexOf(t);pos>=0;pos=flat.indexOf(t,pos+t.length)){
+   for(let j=pos;j<pos+t.length;j++)matched.add(j)
+  }
+ }
+ let result='',pos=0,on=false
+ for(const c of text){
+  const part=compact(c),hit=part?matched.has(pos):on&&matched.has(pos)
+  if(on!==hit)result+=hit?'<em class="hit">':'</em>'
+  result+=esc(c);on=hit;pos+=part.length
+ }
+ return result+(on?'</em>':'')
+}
 // Search only titles shown in the directory or at the top of an article.
-const records=keys.map(k=>({k,cat:library[k].cat,titles:[library[k].label,library[k].title].map(normalize)}))
+const records=keys.map(k=>({k,cat:library[k].cat,titles:[library[k].label,library[k].title].map(compact)}))
 let guide=-1
 // Remember the expanded topics for this tab, without storing reading history on disk.
 const expanded=new Map()
@@ -42,7 +62,7 @@ function sectionCards(){
  return roles.map((i,n)=>{
   const total=category(i).length
   const count=total?total+' 記事':'0 記事　執筆候補を見る'
-  return '<a href="#s'+i+'" class="card" style="--order:'+n+';--tone:'+colors[i]+'">'+crest(i)+'<div><small>'+num(n+1)+'　'+en[i]+'</small><h3>'+groups[i]+'</h3><p>'+descriptions[i]+'</p><span class="count">'+count+ic('arrow')+'</span></div></a>'
+  return '<a href="#s'+i+'" class="card" style="--order:'+n+';--tone:'+colors[i]+'">'+crest(i)+'<div><small><b>'+num(n+1)+'</b>'+en[i]+'</small><h3>'+groups[i]+'</h3><p>'+descriptions[i]+'</p><span class="count">'+count+ic('arrow')+'</span></div></a>'
  }).join('')
 }
 function resources(){
@@ -70,9 +90,9 @@ function updateHistory(){
 function home(){
  return '<div class="sky"><div class="medallion" aria-hidden="true"><i></i><i></i><i></i></div><div class="titleblock"><small>✦　 ゲーム開発 Wiki　 ✦</small><h1>LUDORCHESTER</h1>'+searchbar()+'</div></div>'+noticeBar()+'<div class="sectiontitle"><h2>セクションから探す</h2>'+link('Learning-Roadmap',ic('book')+'学習ロードマップ '+ic('arrow'))+'</div><div class="cards">'+sectionCards()+'</div>'+resources()
 }
-function row(k){
+function row(k,format=esc){
  const item=library[k],i=item.cat
- return '<div class="row" style="--tone:'+colors[i]+'">'+link(k,crest(i)+'<div><span>'+groups[i]+'</span><h3>'+esc(item.label)+'</h3>'+(item.title===item.label?'':'<p>'+esc(item.title)+'</p>')+'</div>')+saveBtn(k)+'</div>'
+ return '<div class="row" style="--tone:'+colors[i]+'">'+link(k,crest(i)+'<div><span>'+groups[i]+'</span><h3>'+format(item.label)+'</h3>'+(item.title===item.label?'':'<p>'+format(item.title)+'</p>')+'</div>')+saveBtn(k)+'</div>'
 }
 function list(title,items){return '<div class="sectiontitle"><h2>'+title+'</h2><span>'+items.length+' 記事</span></div>'+items.map(k=>row(k)).join('')}
 // Ordered activities for first-time readers. Keep these in sync with Learning-Roadmap.
@@ -131,7 +151,7 @@ const topics={
   ['問題を解いてゲームを作る','Practice-Start Script-Reference-Practice Unity-CSharp-Exercises First-Game'],
   ['プレイ中の操作・移動・当たり判定を作る','Unity-Input Unity-Vectors Unity-Physics Unity-Camera Unity-Prefab'],
   ['ゲームの進行とタイミングを決める','Unity-State Unity-Time Unity-Data'],
-  ['タイトルや結果画面をつなぎ、スコアを保存する','Unity-Scenes Unity-Save'],
+  ['メニュー・画面遷移・セーブを作る','Unity-Scenes Unity-Save'],
   ['書き方やコード例を調べる','Unity-CSharp Script-Reference-CSharp Script-Reference-Unity Script-Reference-3D Script-Reference-2D'],
   ['エラーや動作の遅さを調べる','Unity-Errors Unity-Debug Unity-Profiler'],
   ['チームで同じ場面を編集する','Team-Scene-Prefab-Workflow']
@@ -189,6 +209,7 @@ function reader(k){
  const art=document.createElement('article');art.innerHTML=item.body
  all('a[href]',art).forEach(a=>{
  let url=a.getAttribute('href')
+ if(guide>=0&&url.startsWith('#'+k+'/'))a.href='#'+guideUrl(guide,url.slice(1))
  if(!url.startsWith('#')){a.target='_blank';a.rel='noopener'}
  })
  all('img',art).forEach(img=>{img.decoding='async'})
@@ -198,8 +219,9 @@ function reader(k){
 
 const modal=$('#lookup'),zoom=$('#zoom')
 function find(s){
- const terms=normalize(s).trim().split(/\s+/).filter(Boolean)
- const score=x=>terms.reduce((n,t)=>n+Math.max(...x.titles.map(title=>
+ const terms=queryTerms(s),whole=compact(s)
+ if(s.trim()&&!terms.length)return []
+ const score=x=>(whole&&x.titles.includes(whole)?terms.length*5:0)+terms.reduce((n,t)=>n+Math.max(...x.titles.map(title=>
   title===t?4:title.startsWith(t)?3:title.endsWith(t)?2:title.includes(t)?1:0)),0)
  return records.filter(x=>(filter<0||filter===x.cat)&&terms.every(t=>x.titles.some(title=>title.includes(t))))
   .sort((a,b)=>score(b)-score(a))
@@ -209,8 +231,13 @@ function results(where){
  const noResults=filter>=0&&!category(filter).length?
   '<div class="no-entries">'+groups[filter]+'の専用記事はまだありません。<br>'+link('s'+filter,'参考記事と執筆候補を見る')+'</div>':
   '<p>一致するタイトルがありません。<br>短い言葉で試してみてください。</p>'
- $('.chips',where).innerHTML=[-1,...roles,...shared].map(i=>'<button data-filter="' +i+'" aria-pressed="'+(filter===i)+'">'+(i<0?'すべて':groups[i])+'</button>').join('')
- $('.matches',where).innerHTML='<div class="sectiontitle"><h2>'+(q?'検索結果':'記事一覧')+'</h2><span aria-live="polite">'+r.length+' 件</span></div>'+r.map(x=>row(x.k)).join('')+(r.length?'':noResults+'<button data-clear>条件をクリア</button>')
+ const chips=$('.chips',where),list=$('.matches',where)
+ if(!chips.childElementCount){
+  chips.innerHTML=[-1,...roles,...shared].map(i=>'<button type="button" data-filter="'+i+'">'+(i<0?'すべて':groups[i])+'</button>').join('')
+ }
+ for(const button of all('[data-filter]',chips))button.setAttribute('aria-pressed',String(+button.dataset.filter===filter))
+ list.innerHTML='<div class="sectiontitle"><h2>'+(q?'検索結果':'記事一覧')+'</h2><span aria-live="polite">'+r.length+' 件</span></div>'+r.map(x=>row(x.k,matchedTitle)).join('')+(r.length?'':noResults+'<button data-clear>条件をクリア</button>')
+ if(where===modal)list.scrollTop=0
 }
 function hideTip(){
  term?.removeAttribute('data-visible')
@@ -228,7 +255,7 @@ function showTip(m){
  tip.hidden=false
  const b=m.getBoundingClientRect()
  const block=(m.closest('p,li,td,th,h2,h3')||m).getBoundingClientRect()
- const gap=10,top=$('header').getBoundingClientRect().bottom+gap
+ const gap=10,top=Math.max($('header').getBoundingClientRect().bottom,$('.excerpt')?.getBoundingClientRect().bottom||0)+gap
  const width=tip.offsetWidth,height=tip.offsetHeight
  const left=Math.max(gap,Math.min(document.documentElement.clientWidth-width-gap,b.left))
  // Prefer a nearby paragraph boundary to covering the surrounding sentence.
@@ -240,6 +267,68 @@ function showTip(m){
  tip.style.top=Math.max(gap,Math.min(innerHeight-height-gap,y))+'px'
 }
 addEventListener('resize',hideTip)
+// Keep the reading position on the browser's own entry, including an open answer.
+let pendingReturn=null
+function originInfo(){
+ return history.state?.stella?.origin
+}
+function resumeControl(origin){
+ return '<button class="resume" type="button" data-resume>'+ic('back')+'<strong>続きに戻る</strong><span>'+esc(origin.title)+'</span></button>'
+}
+function rememberReading(el){
+ pendingReturn=null
+ const lookup=modal.contains(el)?{q,filter,y:$('.matches',modal).scrollTop,x:$('.chips',modal).scrollLeft}:null
+ if(lookup)history.replaceState({stella:{lookup,y:scrollY}},'')
+ if(route==='all'){
+  history.replaceState({stella:{lookup,search:{q,filter,y:scrollY}}},'')
+ }
+ if(!$('article'))return
+ const links=all('article a[href]')
+ const at=links.indexOf(el)
+ const origin=originInfo()
+ const snap={
+  origin, lookup, y:scrollY, at, top:el.getBoundingClientRect().top,
+  details:all('article details').map(d=>d.open),
+  wraps:all('.listing').map(c=>c.classList.contains('wrapped'))
+ }
+ history.replaceState({stella:snap},'')
+ const target=el.hash.slice(1).split(/[/?]/)[0]
+ if(target===route){
+  if(origin)pendingReturn={...origin,steps:origin.steps+1}
+ }else if(at>=0&&library[target]){
+  const heading=all('article h2,article h3').filter(x=>!x.closest('details:not([open])')&&(x.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)
+  const part=heading?.querySelector(':scope > span:last-child')?.textContent||heading?.textContent
+  const label=route==='Learning-Roadmap'?'学習ロードマップ':library[route].label
+  pendingReturn={steps:1,title:label+(part?'　／　'+part.trim():'')}
+ }
+}
+function restoreReading(){
+ const snap=history.state?.stella
+ if(!snap?.details||!$('article'))return false
+ all('article details').forEach((d,i)=>d.open=!!snap.details[i])
+ all('.listing').forEach((c,i)=>{
+  c.classList.toggle('wrapped',!!snap.wraps[i])
+  $('[data-fold]',c)?.setAttribute('aria-pressed',String(!!snap.wraps[i]))
+ })
+ const a=all('article a[href]')[snap.at]
+ scrollTo(0,snap.y)
+ if(a&&a.getClientRects().length){
+  const pos=Math.max($('header').offsetHeight+54,Math.min(snap.top,innerHeight-70))
+  scrollBy(0,a.getBoundingClientRect().top-pos)
+  a.focus({preventScroll:true})
+  a.classList.add('resumed')
+  a.addEventListener('blur',()=>a.classList.remove('resumed'),{once:true})
+ }
+ return true
+}
+function syncReadingBar(){
+ const head=$('header'),origin=originInfo()
+ if(origin&&$('article'))head.insertAdjacentHTML('beforeend',resumeControl(origin))
+ document.documentElement.style.setProperty('--bar-height',head.offsetHeight+'px')
+}
+addEventListener('resize',()=>{
+ document.documentElement.style.setProperty('--bar-height',$('header').offsetHeight+'px')
+})
 function scrollAnchor(){
  if(anchor){
  const x=document.getElementById(anchor)||document.getElementsByName(anchor)[0]
@@ -259,11 +348,12 @@ function render(preserve=false){
  $('#layout').innerHTML='<main class="'+(route==='Home'?'front':'inside')+'">'+content+'</main>'
  $('#credits').innerHTML='<span>✦　LUDORCHESTER　 /　 開発 Wiki</span>'+link('Start-Here','このサイトの使い方')+link('Home','ホームに戻る　↑')
  document.documentElement.style.setProperty('--read',scale+'px')
+ syncReadingBar()
  if($('main .matches'))results($('main'))
  all('article pre').forEach(decorateCode)
  all('article details').forEach((x,j)=>{if(open[j])x.open=true})
  if(preserve&&old>=0)all('article h2,article h3,article p,article pre')[old]?.scrollIntoView()
- else scrollAnchor()
+ else if(!restoreReading())scrollAnchor()
  document.title=(library[route]?.title||(sectionIndex(route)>=0?groups[sectionIndex(route)]:({updates:'更新履歴',saved:'保存した記事',all:'記事一覧',Home:'開発 Wiki'})[route])||'Stella')+' ｜ Ludorchester'
  document.dispatchEvent(new CustomEvent('pageready',{detail:route}))
 }
@@ -284,7 +374,7 @@ document.addEventListener('input',e=>{
  sync()
 })
 document.addEventListener('click',async e=>{
- const el=e.target.closest('button,a,mark,img,dialog')
+ const el=e.target.closest('a[href]')||e.target.closest('button,mark,img,dialog')
  if(!el||!el.matches('mark'))hideTip()
  if(!el)return
  const d=el.dataset
@@ -292,9 +382,10 @@ document.addEventListener('click',async e=>{
  if(el.matches('mark')&&!el.closest('a'))showTip(el)
  if(el.matches('article img')){$('img',zoom).src=el.src;$('img',zoom).alt=el.alt;zoom.showModal()}
  if(el.closest('#zoom')&&el.matches('button'))zoom.close()
+ if(d.resume!==undefined&&originInfo()){history.go(-originInfo().steps);return}
  if(d.find!==undefined)openSearch()
  if(d.filter!==undefined){filter=+d.filter;sync()}
- if(d.clear!==undefined){filter=-1;q='';sync()}
+ if(d.clear!==undefined){filter=-1;q='';sync();$('input[type=search]',modal.open?modal:$('main')).focus()}
  if(d.book){
  let k=d.book;saved=isSaved(k)?saved.filter(x=>x!==k):[k,...saved]
  try{localStorage.setItem('Ludo-stars',JSON.stringify(saved))}catch{}
@@ -307,30 +398,54 @@ document.addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(value);el.textContent='コピー済み'}catch{let range=document.createRange();range.selectNodeContents(block);getSelection().removeAllRanges();getSelection().addRange(range);el.textContent='Ctrl+C'}
  setTimeout(()=>el.innerHTML=ic('copy')+'<span>コピー</span>',1800)
  }
- if(el.matches('a[href^="#"]')){if(modal.open)modal.close();e.preventDefault();if(el.hash===location.hash)scrollAnchor();else location.hash=el.hash}
+ if(el.matches('a[href^="#"]')){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  if(el.hash!==location.hash)rememberReading(el)
+  if(modal.open)modal.close()
+  if(el.hash===location.hash){scrollAnchor();return}
+  location.hash=el.hash
+ }
 })
 document.addEventListener('mouseover',e=>{let m=e.target.closest('mark');if(m)showTip(m);else if(term)hideTip()})
 document.addEventListener('focusin',e=>{if(e.target.matches('mark'))showTip(e.target);else hideTip()})
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.target.matches('input,textarea')&&!zoom.open){e.preventDefault();openSearch()}
- if(e.key==='Escape')hideTip()
+ if(e.key==='Escape'){
+  hideTip()
+  if(modal.open&&!e.isComposing){e.preventDefault();modal.close()}
+ }
  if(e.isComposing||e.keyCode===229)return
- if(e.key==='Enter'&&e.target.matches('#lookup input')){e.preventDefault();$('.matches a',modal)?.click()}
+ if(e.key==='Enter'&&e.target.matches('#lookup input')){e.preventDefault();$('.matches .row a',modal)?.click()}
 })
 addEventListener('scroll',hideTip,{passive:true})
 
 function routeChanged(){
+ if(pendingReturn)history.replaceState({stella:{origin:pendingReturn}},'')
+ pendingReturn=null
  const {page:next,part,via}=readRoute()
  const previous=route,returnToEntry=guide===-1
  if($('.guide'))expanded.set(route,all('.subject').map(x=>x.open))
  if(next===route&&via===guide){
    try{anchor=decodeURIComponent(part||'')}catch{anchor=''}
-   hideTip();scrollAnchor();return
+   hideTip();if(!restoreReading())scrollAnchor();return
  }
  if(modal.open)modal.close()
  if(zoom.open)zoom.close()
- q='';filter=-1
+ const search=next==='all'?history.state?.stella?.search:null
+ q=search?.q||'';filter=search?.filter??-1
  render()
+ if(search)scrollTo(0,search.y)
+ const lookup=history.state?.stella?.lookup
+ if(lookup){
+  q=lookup.q
+  filter=lookup.filter
+  if(!$('article')&&!search)scrollTo(0,history.state.stella.y)
+  openSearch()
+  $('.matches',modal).scrollTop=lookup.y
+  $('.chips',modal).scrollLeft=lookup.x
+  // Consume the request so closing the dialog also dismisses it on later visits.
+  history.replaceState({stella:{...history.state.stella,lookup:null}},'')
+ }
  if($('.guide')&&expanded.has(route)){
   const state=expanded.get(route)
   all('.subject').forEach((x,j)=>x.open=!!state[j])
@@ -341,7 +456,7 @@ function routeChanged(){
  }
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual'
-addEventListener('load',()=>{if(anchor)requestAnimationFrame(scrollAnchor)},{once:true})
+addEventListener('load',()=>{if(anchor&&!history.state?.stella?.details)requestAnimationFrame(scrollAnchor)},{once:true})
 bindReading()
 addEventListener('hashchange',routeChanged)
 render()

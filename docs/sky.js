@@ -127,8 +127,9 @@ function animatePage(){
  if(!running||!changed)return
  const ease='cubic-bezier(.16,.8,.25,1)'
  const duration=245
- const main=$('main')
- main.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration,easing:ease})
+ // Opacity/transform on a banner ancestor isolates its screen blend from the sky.
+ const surfaces=route==='Home'?all('.titleblock,.notice,.front>.sectiontitle,.resources'):[$('main')]
+ for(const el of surfaces)el.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration,easing:ease})
  const ray=$('#passage')
  ray.animate([{opacity:0,transform:'scaleX(.02)'},{opacity:1,offset:.24},{opacity:.64,offset:.56},{opacity:0,transform:'scaleX(1)'}],{duration:335,easing:'ease-out'})
  $('#passage i').animate([{opacity:0,transform:'scale(.25) rotate(-45deg)'},{opacity:1,offset:.32,transform:'scale(1.1)'},{opacity:0,transform:'scale(.35) rotate(45deg)'}],{duration:310})

@@ -3,7 +3,8 @@
 <p>ゲームの企画、実装、絵や音の制作に使う手順と、チームで作った作品の記録をまとめています。<br>
 初めて参加する方は、<strong><a href="#Learning-Roadmap">担当別の学習ロードマップ</a></strong>で最初の課題を選べます。</p>
 
-<p><a href="#Learning-Roadmap/planning">企画・進行管理</a>　／　<a href="#Learning-Roadmap/tools">ツール開発</a>　／　<a href="#Start-Here/common">共通</a>　／　<a href="#Start-Here/design">ゲームデザイン</a>　／　<a href="#Start-Here/engineering">エンジニア</a>　／　<a href="#Start-Here/art">アート／UI</a>　／　<a href="#Start-Here/sound">サウンド</a>　／　<a href="#Start-Here/projects">プロジェクト事例</a></p>
+<p>探す言葉が分かっているときは、検索欄に「Unity エラー」のようにタイトルの一部を入力してください。<br>
+関連記事を開いたら、画面上の「続きに戻る」で読んでいた行に戻れます。</p>
 
 <p>点線の付いた言葉にマウスを重ねるか、タップすると説明が出ます。<br>
 スマートフォンでは「用語の意味を確認する」を開いてください。</p>
@@ -29,9 +30,12 @@
 <p>制作に参加するときは、まず<a href="#Asset-Management">素材の保存先と受け渡し方</a>を確認します。<br>
 作ったものを試してもらうときは、<a href="#Team-Playtest-Checklist">確認結果の書き方</a>を使えます。</p>
 
+<details class="support">
+<summary>環境構築とチーム開発の手順</summary>
 <p><a name="環境構築"></a><strong>環境構築</strong>　<mark title="ゲームを作り、動かして試せる開発ツールです。">Unity</mark> を使う方は <a href="#Unity-Windows">Windows 版</a> か <a href="#Unity-macOS">macOS 版</a> を準備し、<a href="#Unity-Editor">画面の基本操作</a>を試します。</p>
 
 <p><a name="チーム開発"></a><strong>チーム開発</strong>　<a href="#GitHub-SourceTree"><mark title="ファイルと変更履歴をチームで共有できるサービスです。">GitHub</mark> と <mark title="Git の操作をボタンやメニューから行えるアプリです。">SourceTree</mark> の準備</a>を済ませたら、<a href="#Team-Setup">チームの作品を開く手順</a>へ進みます。</p>
+</details>
 
 <details>
 <summary>変更の提出と困ったときの対処</summary>
@@ -42,19 +46,32 @@
 </ul>
 </details>
 
+<h2><a name="planning"></a>企画・進行管理</h2>
+
+<p><a href="#Learning-Roadmap/planning">次の試遊会で遊べる範囲と担当を決める</a></p>
+
 <h2><a name="design"></a>ゲームデザイン</h2>
 
 <p><a href="#Learning-Roadmap/design">最初の課題　紙で遊び方を試す</a></p>
 
-<p>「初めて遊ぶ人に、次の目的地が伝わるか」を<a href="#Team-Playtest-Checklist"><mark title="実際に遊んでもらい、操作やルールが伝わるかを確かめることです。">プレイテスト</mark></a>で確かめます。<br>
-<a href="#Project-Roll-a-Ball-Development">ステージの道筋を作った事例</a>や、<a href="#Unity-Tilemap">マス目に合わせて地形を置く手順</a>も参考にできます。</p>
+<p>「初めて遊ぶ人に、次の目的地が伝わるか」を<a href="#Team-Playtest-Checklist"><mark title="実際に遊んでもらい、操作やルールが伝わるかを確かめることです。">プレイテスト</mark></a>で確かめます。</p>
 
-<h2><a name="unity"></a><a name="engineering"></a>エンジニア</h2>
+<details class="support">
+<summary>ステージ作りの参考資料</summary>
+<p><a href="#Project-Roll-a-Ball-Development">ステージの道筋を作った事例</a>や、<a href="#Unity-Tilemap">マス目に合わせて地形を置く手順</a>も参考にできます。</p>
+</details>
+
+<h2><a name="unity"></a><a name="engineering"></a>ゲームエンジニア</h2>
 
 <p><a href="#Learning-Roadmap/engineering">学習の順番　箱を置くところからクリアまで</a></p>
 
-<p><a href="#CSharp-First"><mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark> の最初の一行</a>から始め、<a href="#Unity-Inspector">スクリプトに操作する相手を指定</a>します。<br>
+<p><a href="#CSharp-First"><mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark> の最初の一行</a>から始めます。</p>
+
+<details class="support">
+<summary>次の実習とエラーの対処</summary>
+<p><a href="#Unity-Inspector">スクリプトに操作する相手を指定</a>します。<br>
 <a href="#Unity-Errors">エラーの読み方</a>を覚えたら、<a href="#First-Game">コイン集めゲームの制作</a>に挑戦できます。</p>
+</details>
 
 <details>
 <summary>Unity の仕組み・入力・カメラ</summary>
@@ -104,6 +121,10 @@
 </ul>
 </details>
 
+<h2><a name="tools"></a>ツール開発</h2>
+
+<p><a href="#Learning-Roadmap/tools">繰り返す作業を減らす方法を考える</a></p>
+
 <h2><a name="art"></a>アート／UI</h2>
 
 <p><a href="#Learning-Roadmap/art">最初の課題　色と配置で見分けやすくする</a></p>
@@ -122,7 +143,12 @@
 
 <p><a href="#Learning-Roadmap/projects">事例の読み方　担当のつながりを追う</a></p>
 
-<p><a href="#Project-Roll-a-Ball">Roll-a-Ball の概要</a>から、<a href="#Project-Roll-a-Ball-Tools">役割分担</a>、<a href="#Project-Roll-a-Ball-Development">ゲームへの組み込み</a>、<a href="#Project-Roll-a-Ball-Testing">検証と配布</a>までをたどれます。</p>
+<p><a href="#Project-Roll-a-Ball">Roll-a-Ball の概要</a>でゲームの目標を確認します。</p>
+
+<details class="support">
+<summary>制作の流れを詳しく読む</summary>
+<p><a href="#Project-Roll-a-Ball-Tools">役割分担</a>、<a href="#Project-Roll-a-Ball-Development">ゲームへの組み込み</a>、<a href="#Project-Roll-a-Ball-Testing">検証と配布</a>までをたどれます。</p>
+</details>
 
 <details>
 <summary>執筆者向けガイド</summary>

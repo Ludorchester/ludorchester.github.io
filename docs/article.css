@@ -146,3 +146,59 @@ a[aria-current]>.node svg{position:absolute;top:1px;left:0;display:block;color:#
 }
 .A .toc .node svg{background:transparent;filter:drop-shadow(0 0 5px #e7b35588)}
 .heading-plate h1 span{display:inline-block;max-width:100%}.heading-plate h1 .subtitle-gap{display:inline;white-space:normal;word-spacing:.35em}
+
+/* Distinct navigation, section labels and glossary scales. */
+.A .front .card small{display:flex;align-items:center;gap:10px;font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.105em;text-transform:uppercase}
+.A .front .card small b{font:600 20px/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.035em;border-right:1px solid currentColor;padding-right:10px}
+.A .front .card h3{margin-top:10px}
+.A .toc small,.A .excerpt summary{font-size:19px;font-weight:700;letter-spacing:.03em;color:#fff0d1}
+.A .toc a,.A .excerpt a{font-size:16px;font-weight:600;line-height:1.58;color:#d7ddea}
+.A .toc .indent,.A .excerpt .indent{font-size:14px;font-weight:400;color:#bdc7da}
+.A .toc a[aria-current],.A .excerpt a[aria-current]{color:#ffe1a0;text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#ebc78570}
+.A .toc a b,.A .excerpt a b{font:600 15px/1.5 "Segoe UI",sans-serif}
+.A .toc{top:calc(var(--bar-height,70px) + 20px)}
+.A .toc nav{max-height:calc(100dvh - var(--bar-height,70px) - 145px)}
+.A article details.lexicon>summary{font-size:clamp(15px,.92em,17px);padding-block:11px}
+.A article details.lexicon{background:#101722;border-color:#3f4a60}
+.A article .lexicon summary strong,.A article .lexicon summary>.ic,.A article .lexicon li strong{color:#f4d59b}
+.A article .lexicon li{font-size:1em}
+.A article .lexicon li span{font-size:.91em;line-height:1.8}
+.A article .lexicon li strong{font-size:1.03em}
+.A article :is(h2,h3,a[name]),.A article>*{scroll-margin-top:calc(var(--bar-height,70px) + 22px)}
+.A article a.resumed{background:#493e2d;color:#fff2d2;outline:2px solid #e9c686;outline-offset:3px;border-radius:3px}
+.A .resume{display:flex;align-items:center;gap:10px;color:#ffe1ad;max-width:100%;font-size:14px;min-height:43px;text-align:left}
+header .resume{width:100%;justify-content:center;padding:7px 5%;background:#151c2b;border-top:1px solid #bd995359}
+.resume .ic,.resume strong{flex:none}
+.resume span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dbe4f4;font-size:14px;line-height:1.6}
+.resume:hover strong{text-decoration:underline}
+.A article details.support{background:#111723;border:1px solid #323c50;margin:1.05em 0 1.65em}
+.A article details.support summary{font-weight:500;font-size:.91em;color:#c0d4f1}
+.A article details.support p{margin:1em 1.15em;font-size:.94em}
+.A article .checkpoint{padding:.8em 1.1em;background:#93e4d00b;border-left:3px solid #81c9b5;margin:1.2em 0}
+.A article .checkpoint>strong:first-child{color:#a7e6d4}
+.A article .task-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;list-style:none;padding:0}
+.A article .task-index li{position:relative;margin:0;padding:12px 15px;background:#111828;border:1px solid #313c51;border-radius:8px;height:100%;text-decoration:none;color:#d9e2f0;font-size:.9em;line-height:1.6}
+.A article .task-index li:is(:hover,:focus-within){border-color:var(--accent)}
+.A article .task-index a{text-decoration:none}
+.A article .task-index a:after{content:"";position:absolute;inset:0}
+.A article .task-index mark{position:relative}
+.A article .task-index a strong{display:block;color:#ffdf9d;font-size:1.1em;margin-bottom:3px}
+.matches .hit{color:#ffe5a6;background:#d8a33e2b;border-bottom:1px solid #e6bb6c;font-weight:700}
+.matches .row h3,.entry h3{text-wrap:pretty;overflow-wrap:anywhere}
+.A .matches .row p{font-size:14px;white-space:normal}
+@media(max-width:1030px){
+ .A .excerpt{position:sticky;top:var(--bar-height,70px);z-index:4;background:#101724;box-shadow:0 4px 10px #0004}
+ .A .excerpt summary{font-size:17px;min-height:46px;padding:9px 14px}
+ .A .excerpt nav{overflow:auto;max-height:calc(80dvh - var(--bar-height,70px) - 46px)}
+ .A article :is(h2,h3,a[name]),.A article>*{scroll-margin-top:calc(var(--bar-height,70px) + 64px)}
+ .A .front .card small{font-size:11px;gap:8px}
+ .A .front .card small b{font-size:18px;padding-right:8px}
+}
+@media(max-width:540px){
+ .A .resume{font-size:13px;gap:7px}
+ .resume span{font-size:12px}
+ .A article .lexicon li strong{font-size:1.02em}
+ .A article .lexicon summary strong{font-size:14px}
+ .A article .task-index li{padding:10px 12px}
+}
+@media(max-height:490px){.A .excerpt{position:static}}

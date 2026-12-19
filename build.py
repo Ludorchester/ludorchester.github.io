@@ -1,6 +1,7 @@
 """Build the offline-capable article index. Run with Python 3.10+."""
 import json
 import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 from html import unescape
@@ -15,6 +16,8 @@ targets = []
 images = set()
 sections = ["common", "design", "engineering", "art", "sound", "projects", "planning", "tools"]
 
+# Each searchable name should lead to one destination.
+title_owners = {}
 for slug, label, section in pages:
     if slug in entries or not re.fullmatch(r"[A-Za-z0-9-]+", slug):
         raise ValueError(slug)
@@ -22,6 +25,11 @@ for slug, label, section in pages:
     title = re.match(r"<h1>([^<]+)</h1>", source)
     if not title or "Ludorchester/dev-wiki/wiki" in source:
         raise ValueError("Invalid title or legacy link in " + slug)
+    for name in (label, unescape(title[1])):
+        canonical = ''.join(unicodedata.normalize('NFKC', name).casefold().split())
+        owner = title_owners.setdefault(canonical, slug)
+        if not canonical or owner != slug:
+            raise ValueError(f'Empty or duplicate title: {name} ({owner}, {slug})')
     body = source[title.end():].strip()
     anchors[slug] = set(re.findall(r'<a name="([^"]+)"', body))
     entries[slug] = dict(title=unescape(title[1]), label=label, cat=sections.index(section), body=body)
