@@ -1,0 +1,50 @@
+<h1>ベストスコアを次の起動に残す</h1>
+
+<p><mark title="数値や短い文字列を端末に残せる仕組みです。">PlayerPrefs</mark> で前回と今回の点数の大きい方を保存します。<br>
+秘密の情報は入れません。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>PlayerPrefs</strong>　数値や短い文字列を端末に残せる仕組みです。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>GameObject</strong>　場面に置く物の基本単位です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+</ul>
+</details>
+
+<h2>二度の再生で比べる</h2>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で BestScore を作り、保存後に 空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
+
+<p><strong>完成コード</strong>　BestScore.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class BestScore : MonoBehaviour
+{
+    [SerializeField] private int score = 3;
+    private const string Key = &quot;Practice.Best&quot;;&#10;
+    private void Start()
+    {
+        int previous = PlayerPrefs.GetInt(Key, 0);
+        int best = Mathf.Max(previous, score);
+        Debug.Log($&quot;{previous} -&gt; {best}&quot;);
+        if (best == previous) return;
+        PlayerPrefs.SetInt(Key, best);
+        PlayerPrefs.Save();
+    }
+}
+</code></pre>
+
+<p>初回は保存がないので 0 を読みます。<br>
+再生して 0 → 3 を確認し、停止後 <mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> の Score を 1 にして再生します。<br>
+3 → 3 なら記録が残っています。</p>
+
+<h2>最初から試したいとき</h2>
+
+<p>部分コード　Start の先頭に一度だけ <code>PlayerPrefs.DeleteKey(Key);</code> を入れ、再生後にその行を外します。<br>
+記録が毎回消えるならこの行とキーの綴りを見直します。</p>
+
+<p>保存は処理に時間がかかる場合があるので、実際のゲームでは結果が決まったときに行います。</p>
+
+<p><a href="#Home">ホームに戻る</a></p>

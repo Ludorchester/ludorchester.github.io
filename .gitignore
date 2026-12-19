@@ -1,0 +1,17 @@
+*
+!.gitignore
+!README.md
+!build.py
+!articles.json
+!articles/
+!articles/*.html
+!docs/
+!docs/index.html
+!docs/.nojekyll
+!docs/*.css
+!docs/*.js
+!docs/brand.png
+!docs/diagrams/
+!docs/diagrams/*.png
+!docs/images/
+!docs/images/*.png

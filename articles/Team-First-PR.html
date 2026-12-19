@@ -1,0 +1,52 @@
+<h1>初めてのチーム開発　一行の修正を PR にする</h1>
+
+<p>練習用<mark title="ファイルとその変更履歴を保管する場所です。">リポジトリ</mark>で、作業内容を <mark title="やることや困りごとを記録する GitHub の作業票です。">Issue</mark> に書き、確認依頼の <mark title="変更を確認して取り込んでもらうための依頼です。">PR</mark> を出すまでを体験します。<br>
+共有先と書き込み権限は担当者に確認します。</p>
+
+<details>
+<summary>用語の意味を確認する（8語）</summary>
+<ul>
+<li><strong>リポジトリ</strong>　ファイルとその変更履歴を保管する場所です。</li>
+<li><strong>Issue</strong>　やることや困りごとを記録する GitHub の作業票です。</li>
+<li><strong>PR</strong>　変更を確認して取り込んでもらうための依頼です。</li>
+<li><strong>コミット</strong>　選んだ変更を履歴に記録する操作です。</li>
+<li><strong>ブランチ</strong>　ほかの人の作業と分けて変更を進めるための履歴の枝です。</li>
+<li><strong>差分</strong>　変更前と変更後で異なる部分です。</li>
+<li><strong>ステージ</strong>　次のコミットに含める変更を選ぶ操作です。</li>
+<li><strong>Push</strong>　手元のコミットを共有先に送る操作です。</li>
+</ul>
+</details>
+
+<p>図解　変更を一つに絞ってレビューを頼む。<br>
+<img src="diagrams/first-pr.png" width="1280" height="600" alt="変更を一つに絞ってレビューを頼む。PR の変更一覧と最初の依頼を見比べる。" /></p>
+
+<h2>1　何ができたら完了か決める</h2>
+
+<p>GitHub の Issues → New issue で「操作説明にジャンプキーを追記」と書きます。<br>
+本文に「README の操作欄に Space でジャンプと一度だけ表示される」と記入し、発行された番号を控えます。</p>
+
+<h2>2　自分の作業場所で一行だけ変える</h2>
+
+<p>SourceTree で未<mark title="選んだ変更を履歴に記録する操作です。">コミット</mark>の変更がないことを確認し、チーム指定の統合先をチェックアウトして Pull します。<br>
+<mark title="ほかの人の作業と分けて変更を進めるための履歴の枝です。">ブランチ</mark>作成で、例として docs/jump-key を入力します。</p>
+
+<p>現在の枝名を確認して README.md の操作欄に「Space でジャンプ」を一行追加し、保存します。<br>
+ファイルステータスで <mark title="変更前と変更後で異なる部分です。">差分</mark> を開き、追加一行だけなら README.md だけを<mark title="次のコミットに含める変更を選ぶ操作です。">ステージ</mark>します。</p>
+
+<h2>3　確認方法まで届ける</h2>
+
+<p>「操作説明にジャンプキーを追記」でコミットし、<mark title="手元のコミットを共有先に送る操作です。">Push</mark> で作業用の枝だけを選びます。<br>
+GitHub の Pull requests → New pull request で base を指定の統合先、compare を docs/jump-key にします。</p>
+
+<p>Files changed 相当の比較表示で対象が一つか確認します。<br>
+本文例は「操作欄に Space を追記。<br>
+README のプレビューで表示を確認。<br>
+関連 #12」です。<br>
+番号は実際のものに置き換えます。</p>
+
+<p>Create pull request 後にレビューを依頼します。<br>
+修正依頼には同じ枝へ追加コミットして Push します。<br>
+別のファイルが混じったら提出を止め、比較先と差分を見直します。<br>
+取り込みはチームの担当者に任せます。</p>
+
+<p>次に試す　<a href="#Team-Playtest-Checklist">ゲームの変更を報告する</a>　／　<a href="#Home">ホームに戻る</a></p>

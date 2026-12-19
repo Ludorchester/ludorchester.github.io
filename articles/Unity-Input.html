@@ -1,0 +1,61 @@
+<h1>Input System で操作を読む</h1>
+
+<p><mark title="キーボードなどの操作を読み取る Unity の仕組みです。">Input System</mark> で、押した瞬間と押している間の違いを確かめます。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>Input System</strong>　キーボードなどの操作を読み取る Unity の仕組みです。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+</ul>
+</details>
+
+<h2>準備</h2>
+
+<p>Window → Package Manager で Unity Registry を選び、Input System を検索してインストールします。<br>
+入力の切り替えを求められたら保存して再起動します。<br>
+Edit → Project Settings → Player → Other Settings の Active Input Handling が Input System Package (New) または Both か確認します。</p>
+
+<p>図解　キーの入力を床の上の移動に変える。<br>
+<img src="diagrams/move-input.png" width="1280" height="600" alt="キーの入力を床の上の移動に変える。横の値は X、前後の値は Z に渡す。" /></p>
+
+<h2>まず入力だけを確かめる</h2>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で CheckInput を作り、保存後に <mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> の Create Empty で作った物 へドラッグします。</p>
+
+<p><strong>完成コード</strong>　CheckInput.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.InputSystem;&#10;
+public sealed class CheckInput : MonoBehaviour
+{
+    private void Update()
+    {
+        var key = Keyboard.current;
+        if (key != null &amp;&amp; key.spaceKey.wasPressedThisFrame)
+            Debug.Log(&quot;Jump&quot;);&#10;
+        Vector2 move = Vector2.zero;
+        if (key != null &amp;&amp; key.wKey.isPressed) move.y++;
+        if (key != null &amp;&amp; key.dKey.isPressed) move.x++;
+        if (Gamepad.current != null &amp;&amp; move == Vector2.zero)
+            move = Gamepad.current.leftStick.ReadValue();&#10;
+        transform.position += new Vector3(move.x, 0, move.y)
+            * Time.deltaTime;
+    }
+}
+</code></pre>
+
+<p>再生して Game をクリックします。<br>
+Space を長押ししても <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に Jump は一度だけ出ます。<br>
+W を押す間は Position Z、D なら X が増えます。<br>
+キーを離すとゲームパッドの左スティックでも動かせます。</p>
+
+<p>この例は入力値の確認用なので、斜めの速さを制限していません。<br>
+実際の移動では <code>Vector2.ClampMagnitude(move, 1f)</code> で小さな傾きを残しつつ上限を決められます。</p>
+
+<p>無反応なら Window → Analysis → Input Debugger の Devices で機器が認識されているか確認します。<br>
+キー割り当てを後で変えるなら操作名を使う方法もあります。</p>
+
+<p>次に試す　<a href="#Script-Reference-Unity">Move に複数の操作を割り当てる</a>　／　<a href="#Home">ホームに戻る</a></p>

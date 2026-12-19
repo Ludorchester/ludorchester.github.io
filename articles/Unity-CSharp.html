@@ -1,0 +1,122 @@
+<h1>ルドスケストラ流 スクリプトリファレンス</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <strong>スクリプトリファレンス</strong></p>
+
+<p>Unity 6.3 を基準に、ゲーム制作中に使う <mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark> の書き方と <mark title="用意された機能を、自分のプログラムから呼び出すための窓口です。">API</mark> を引けるリファレンスです。<br>
+初めて<mark title="ゲームの動きやルールを命令として書いたプログラムです。">スクリプト</mark>を書く人は「Unity 共通」の最初のスクリプトを試すと、書いたコードがどこで動くかつかめます。<br>
+必要な機能が決まっている場合は、下の表から項目を選んでください。</p>
+
+<details>
+<summary>用語の意味を確認する（11語）</summary>
+<ul>
+<li><strong>C#</strong>　Unity でゲームの動きやルールを書くために使うプログラミング言語です。</li>
+<li><strong>API</strong>　用意された機能を、自分のプログラムから呼び出すための窓口です。</li>
+<li><strong>スクリプト</strong>　ゲームの動きやルールを命令として書いたプログラムです。</li>
+<li><strong>変数</strong>　得点などの値を覚えておくために名前を付けた場所です。</li>
+<li><strong>メソッド</strong>　一連の処理に名前を付け、必要なときに呼び出せるようにしたものです。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+<li><strong>Rigidbody</strong>　重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。</li>
+<li><strong>Collider</strong>　床や壁などとぶつかったかを判定するための見えない形です。</li>
+<li><strong>Trigger</strong>　物を押し返さずに、範囲への出入りなどを検知する設定です。</li>
+<li><strong>Raycast</strong>　見えない直線を飛ばして、その先に床や壁などがあるか調べる方法です。</li>
+</ul>
+</details>
+
+<h2>どこから始めるか迷ったら</h2>
+
+<p><a href="#CSharp-First">一行の読み方</a>で数を増やし、<a href="#Unity-Inspector">Inspector の実習</a>で相手を指定します。<br>
+数の変化を予想できたら<a href="#Practice-Start">★1・★2 の四問</a>へ進みます。</p>
+
+<p>★3 では繰り返し、★4 では動く物同士の関係を扱います。<br>
+最後の★5 は<a href="#First-Game">三枚集めてクリアするゲーム</a>です。</p>
+
+<h2>やりたいことから探す</h2>
+
+<table>
+<thead>
+<tr>
+<th>分野</th>
+<th>調べられること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#Script-Reference-CSharp">C# 基本文法</a></td>
+<td><mark title="得点などの値を覚えておくために名前を付けた場所です。">変数</mark>・型・条件分岐・繰り返し・配列・List・Dictionary・<mark title="一連の処理に名前を付け、必要なときに呼び出せるようにしたものです。">メソッド</mark>・クラス</td>
+</tr>
+<tr>
+<td><a href="#Script-Reference-Unity">Unity 共通</a></td>
+<td>スクリプトの作成と追加、<mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark>、<mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark>、<code>Awake</code>・<code>Update</code> などの実行順、入力、画面、エラーの読み方</td>
+</tr>
+<tr>
+<td><a href="#Script-Reference-3D">Unity 3D</a></td>
+<td>X・Y・Z、<mark title="重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。">Rigidbody</mark> で玉を転がす、<mark title="床や壁などとぶつかったかを判定するための見えない形です。">Collider</mark>、<mark title="物を押し返さずに、範囲への出入りなどを検知する設定です。">Trigger</mark>、<mark title="見えない直線を飛ばして、その先に床や壁などがあるか調べる方法です。">Raycast</mark></td>
+</tr>
+<tr>
+<td><a href="#Script-Reference-2D">Unity 2D</a></td>
+<td>Sprite、Rigidbody2D で横移動、Collider2D、足元の判定、Tilemap</td>
+</tr>
+</tbody>
+</table>
+
+<h2>練習問題</h2>
+
+<p>コインの集計、動く足場、Trigger によるコイン取得を3問で練習できます。</p>
+
+<p><a href="#Script-Reference-Practice">練習問題を開く</a></p>
+
+<h2>3D と 2D の API 対応表</h2>
+
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>3D</th>
+<th>2D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理で動かす</td>
+<td><code>Rigidbody</code></td>
+<td><code>Rigidbody2D</code></td>
+</tr>
+<tr>
+<td>当たり判定の形</td>
+<td><code>Collider</code></td>
+<td><code>Collider2D</code></td>
+</tr>
+<tr>
+<td>ぶつかった瞬間</td>
+<td><code>OnCollisionEnter</code></td>
+<td><code>OnCollisionEnter2D</code></td>
+</tr>
+<tr>
+<td>Trigger に入った瞬間</td>
+<td><code>OnTriggerEnter</code></td>
+<td><code>OnTriggerEnter2D</code></td>
+</tr>
+<tr>
+<td>線を飛ばして調べる</td>
+<td><code>Physics.Raycast</code></td>
+<td><code>Physics2D.Raycast</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>オブジェクトと当たり判定には、目的の物理システムにそろえた Component を組み合わせます。<br>
+入力やゲームのルールは共通の考え方で書けるので、位置や当たり判定を扱う部分から該当するページを引いてください。</p>
+
+<h2>このリファレンスのコードを使うとき</h2>
+
+<ol>
+<li><strong>クラスとファイル</strong>を同じ名前にし、説明にある GameObject に追加します。</li>
+<li><strong>Inspector の設定</strong>を確認します。<br>
+調整値と参照は名前の意味が分かるフィールドにまとめます。</li>
+<li><strong>小さなシーンで確認</strong>します。<br>
+Console のログや変化した数値を見てから、チームで使うシーンへ組み込みます。</li>
+</ol>
+
+<p>各ページの先頭に現在地を表示しています。<br>
+別の分野に移るときは「スクリプトリファレンス」を選び、この目次から次の分野へ進めます。</p>

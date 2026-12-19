@@ -1,0 +1,112 @@
+<h1>★1・★2　最初の四問</h1>
+
+<p><mark title="値を覚えておくために名前を付けた入れ物です。">変数</mark> に入る値を予想し、<mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> で答え合わせをします。<br>
+各問の下にヒントと解答があります。</p>
+
+<details>
+<summary>用語の意味を確認する（5語）</summary>
+<ul>
+<li><strong>変数</strong>　値を覚えておくために名前を付けた入れ物です。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Update</strong>　再生中に画面の更新ごとに呼ばれる処理です。</li>
+</ul>
+</details>
+
+<h2>準備</h2>
+
+<p>練習用の場面で <mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> → 3D Object → Cube を選びます。<br>
+<mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で SmallSteps を作り、保存後に Cube へドラッグします。<br>
+Window → General → Console を開き、次のコードで一度再生します。</p>
+
+<p><strong>完成コード</strong>　SmallSteps.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class SmallSteps : MonoBehaviour
+{
+    private void Start()
+    {
+        Debug.Log(&quot;Hello&quot;);
+    }
+}
+</code></pre>
+
+<p>Hello が出たら停止します。<br>
+以下では Start の中の Debug.Log の行だけを入れ替え、毎回保存して再生します。</p>
+
+<h2>★1　名前を出す</h2>
+
+<p>Hello の代わりに Alex と表示してください。</p>
+
+<details>
+<summary>ヒント</summary>
+<p>文字は半角の二重引用符で囲みます。</p>
+</details>
+
+<details>
+<summary>解答と確認方法</summary>
+<p>部分コード　Start の中を次の内容にします。</p>
+<pre><code class="language-csharp">Debug.Log(&quot;Alex&quot;);</code></pre>
+<p>Alex と一度出ます。<br>
+引用符を外すと変数の名前として扱われます。</p>
+</details>
+
+<h2>★1　体力を一つ増やす</h2>
+
+<p>整数 hp を 2 で作り、一つ増やして表示してください。</p>
+
+<details>
+<summary>ヒント</summary>
+<p>右側の計算結果を同じ変数に戻します。</p>
+</details>
+
+<details>
+<summary>解答と確認方法</summary>
+<p>部分コード　Start の中を次の内容にします。</p>
+<pre><code class="language-csharp">int hp = 2;
+hp = hp + 1;
+Debug.Log(hp);</code></pre>
+<p>3 なら成功です。<br>
+最初の値を 5 にすると 6 になります。</p>
+</details>
+
+<h2>★2　体力が尽きたら知らせる</h2>
+
+<p>hp が 0 以下のときだけ Game Over を表示します。</p>
+
+<details>
+<summary>ヒント</summary>
+<p>if と、以下を意味する &lt;= を使います。</p>
+</details>
+
+<details>
+<summary>解答と確認方法</summary>
+<p>部分コード　Start の中を次の内容にします。</p>
+<pre><code class="language-csharp">int hp = 0;
+if (hp &lt;= 0)
+{
+    Debug.Log(&quot;Game Over&quot;);
+}</code></pre>
+<p>0 と −1 で表示され、1 では出ません。<br>
+0 で表示されないときは等号を確認します。</p>
+</details>
+
+<h2>★2　右へ一歩</h2>
+
+<p>Cube を再生時に一度だけ右へ 1 動かします。</p>
+
+<details>
+<summary>ヒント</summary>
+<p>Vector3.right を現在の位置に加えます。</p>
+</details>
+
+<details>
+<summary>解答と確認方法</summary>
+<p>部分コード　Start の中を次の内容にします。</p>
+<pre><code class="language-csharp">transform.position += Vector3.right;</code></pre>
+<p>Position X が 1 増え、停止すると戻ります。<br>
+動き続ける場合は <mark title="再生中に画面の更新ごとに呼ばれる処理です。">Update</mark> に書いていないか確認します。</p>
+</details>
+
+<p>次に試す　<a href="#Script-Reference-Practice">★3・★4 に挑戦する</a>　／　<a href="#Home">ホームに戻る</a></p>

@@ -1,0 +1,261 @@
+<h1>Unity 共通のスクリプト</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <strong>Unity 共通のスクリプト</strong></p>
+
+<details>
+<summary>用語の意味を確認する（8語）</summary>
+<ul>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+<li><strong>Scene</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>GameObject</strong>　キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。</li>
+<li><strong>Component</strong>　動きや見た目などの機能を、ゲーム内の物に追加する部品です。</li>
+<li><strong>MonoBehaviour</strong>　自分で書いた処理を Unity の部品として使えるようにする土台です。</li>
+<li><strong>Console</strong>　プログラムのメッセージや、警告、エラーが表示される画面です。</li>
+<li><strong>Input System</strong>　キーボードやコントローラーなどの操作をゲームに伝える Unity の仕組みです。</li>
+</ul>
+</details>
+
+<p><strong>このページの目次</strong></p>
+
+<ul>
+<li><a href="#Script-Reference-Unity/%E6%9C%80%E5%88%9D%E3%81%AE%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88">最初のスクリプト</a></li>
+<li><a href="#Script-Reference-Unity/inspector%E5%8F%82%E7%85%A7prefab"><mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark> と <mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark></a></li>
+<li><a href="#Script-Reference-Unity/unity-%E3%81%8C%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%82%92%E5%91%BC%E3%81%B6%E3%82%BF%E3%82%A4%E3%83%9F%E3%83%B3%E3%82%B0">実行順</a></li>
+<li><a href="#Script-Reference-Unity/%E5%85%A5%E5%8A%9B%E6%99%82%E9%96%93%E5%BA%A7%E6%A8%99">入力と座標</a></li>
+<li><a href="#Script-Reference-Unity/input-system-%E3%81%A7%E7%A7%BB%E5%8B%95%E3%82%92%E8%A9%A6%E3%81%99">入力を試す</a></li>
+<li><a href="#Script-Reference-Unity/%E7%94%9F%E6%88%90%E7%94%BB%E9%9D%A2%E9%9F%B3%E3%82%B7%E3%83%BC%E3%83%B3">画面と音</a></li>
+<li><a href="#Script-Reference-Unity/%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%81%A8%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">デバッグ</a></li>
+</ul>
+
+<h2>コードを試す前に</h2>
+
+<p>Unity 6 で練習用の場面を保存し、Window → General → Console を開きます。<br>
+最初の例は空の物に付け、移動の例は Cube に付けると変化が見えます。</p>
+
+<p>移動だけ反応しない場合は、<a href="#Unity-Input">キーボードだけで入力を確かめる例</a>から切り分けます。</p>
+
+<h2><a name="最初のスクリプト"></a>最初のスクリプト</h2>
+
+<p><mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark> はゲームの画面やステージを構成する単位です。<br>
+<mark title="キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。">GameObject</mark> は Scene に置く対象で、<mark title="動きや見た目などの機能を、ゲーム内の物に追加する部品です。">Component</mark> を付けると位置、描画、物理、スクリプトなどの役割を持ちます。<br>
+<mark title="自分で書いた処理を Unity の部品として使えるようにする土台です。"><code>MonoBehaviour</code></mark> を継承した C# クラスは、GameObject の Component として動かせます。</p>
+
+<ol>
+<li>Project ウィンドウに <code>HelloPlayMode.cs</code> を作り、以下を書いて保存します。</li>
+<li>Hierarchy で空の GameObject を作り、スクリプトを追加します。</li>
+<li>Play を押し、<mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> に <code>Hello, Unity!</code> が1回表示されることを確認します。</li>
+</ol>
+
+<p><strong>完成コード</strong>　HelloPlayMode.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class HelloPlayMode : MonoBehaviour
+{
+    [SerializeField] private string message = &quot;Hello, Unity!&quot;;&#10;
+    private void Start()
+    {
+        Debug.Log(message, this);
+    }
+}
+</code></pre>
+
+<p><code>using</code> で名前空間の型を使えるようにします。<br>
+クラス名とファイル名を揃え、Inspector の <strong>Message</strong> を変えてから Play すると、表示も変わります。</p>
+
+<h2><a name="inspector参照prefab"></a>Inspector・参照・Prefab</h2>
+
+<ul>
+<li><strong>調整値と参照</strong> — <code>[SerializeField] private float speed = 3f;</code> で速度を調整でき、<code>[SerializeField] private Transform target;</code> でシーン上の目標を割り当てられます。<br>
+Inspector に保存済みの値は、後からコードの初期値を変えても残ります。</li>
+<li><strong>Component の参照</strong> — 同じ GameObject の Rigidbody などは <code>GetComponent&lt;T&gt;()</code> で取得できます。<br>
+任意の Component を探すときは <code>TryGetComponent&lt;T&gt;()</code> が見つかったかどうかを返します。<br>
+毎フレーム同じ参照を使うなら、初期化時に取得してフィールドに保持します。</li>
+<li><strong>共有設定</strong> — Prefab は GameObject の構成を再利用するためのアセットです。<br>
+複数の Prefab が同じ難易度やアイテム設定を読む場合は、<code>ScriptableObject</code> に設定アセットをまとめられます。<br>
+プレイごとに変わるスコアや HP は、シーンの Component やセーブ用データに置きます。</li>
+<li><strong>保存される型</strong> — Unity は対応する型のフィールドやその配列・List をシリアライズします。<br>
+通常のプロパティや Dictionary を Inspector で扱う場合は、対応するフィールドや別の保存形式を用意します。</li>
+</ul>
+
+<h2><a name="unity-がメソッドを呼ぶタイミング"></a>Unity がメソッドを呼ぶタイミング</h2>
+
+<p>まず、一つのスクリプトの流れを追ってみましょう。<br>
+<img src="diagrams/unity-events.png" width="1280" height="600" alt="初めから有効なら Awake、OnEnable、Start の順に進み、その後は各フレームで Update の後に LateUpdate が呼ばれる。" /></p>
+
+<table>
+<thead>
+<tr>
+<th>メソッド</th>
+<th>主な使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Awake()</code></td>
+<td>Component 自身の初期化、同じ GameObject 内の参照取得。</td>
+</tr>
+<tr>
+<td><code>OnEnable()</code>／<code>OnDisable()</code></td>
+<td>有効化・無効化に合わせて、イベントの購読・解除などを行う。</td>
+</tr>
+<tr>
+<td><code>Start()</code></td>
+<td>有効になった Component の最初のフレーム更新前に一度。<br>
+初期表示や開始処理に使う。</td>
+</tr>
+<tr>
+<td><code>Update()</code></td>
+<td>描画フレームごと。<br>
+キーを押した瞬間の検出、タイマー、非物理の演出など。</td>
+</tr>
+<tr>
+<td><code>FixedUpdate()</code></td>
+<td>物理の時間間隔ごと。<br>
+1フレームで0回または複数回呼ばれることがある。<br>
+Rigidbody へ力を加える処理など。</td>
+</tr>
+<tr>
+<td><code>LateUpdate()</code></td>
+<td><code>Update()</code> の後。<br>
+プレイヤーの移動後に位置を更新するカメラなど。</td>
+</tr>
+</tbody>
+</table>
+
+<p><code>Update()</code> で速度（毎秒）から移動量を計算するときは <code>Time.deltaTime</code> を掛けます。<br>
+<code>FixedUpdate()</code> 内で自分で移動量を計算するときは <code>Time.fixedDeltaTime</code> を使います。<br>
+別の GameObject 同士の初期化順に依存する場合は、参照を渡す側と受け取る側で、呼び出す順序を明示します。</p>
+
+<h2><a name="入力時間座標"></a>入力・時間・座標</h2>
+
+<ol>
+<li>Input Actions アセットに、<code>Move</code>（<code>Vector2</code>）や <code>Jump</code>（ボタン）を作ります。</li>
+<li>キーボードとゲームパッドを操作に割り当てます。<br>
+移動を読むときは、Action を有効にしたうえで <code>ReadValue&lt;Vector2&gt;()</code> を使います。</li>
+<li>入力はプレイヤーが望む動きとして保持し、物理による移動は <code>FixedUpdate()</code> で適用します。<br>
+ジャンプのような1回の操作は、入力側で受け取り、適用したら予約を消します。</li>
+</ol>
+
+<p><code>Transform.position</code> はワールド座標で、<code>Transform.localPosition</code> は親から見た位置です。<br>
+非物理の移動アニメーションをフレームごとに進めるときは、毎秒の速度に <code>Time.deltaTime</code> を掛けます。<br>
+角度から回転を作るときは <code>Quaternion.Euler(x, y, z)</code> を使えます。</p>
+
+<h2><a name="input-system-で移動を試す"></a><mark title="キーボードやコントローラーなどの操作をゲームに伝える Unity の仕組みです。">Input System</mark> で移動を試す</h2>
+
+<p>練習用の3Dシーンで、キーボードとゲームパッドを同じ <code>Move</code> 操作に割り当てます。<br>
+この例は、Rigidbody を付けていない Cube の移動を試すものです。</p>
+
+<ol>
+<li>Project ウィンドウで <strong>Input Actions</strong> アセットを作ります。<br>
+<strong>Player</strong> という Action Map に、名前が <strong>Move</strong>、<strong>Action Type</strong> が <strong>Value</strong>、<strong>Control Type</strong> が <strong>Vector2</strong> の Action を作ります。</li>
+<li><strong>2D Vector</strong> の Composite を追加し、Up／Down／Left／Right に <strong>W／S／A／D</strong> を割り当てます。<br>
+ゲームパッドでも試す場合は、Move に <strong>Left Stick</strong> の Binding を追加します。<br>
+編集したアセットを保存します。</li>
+<li>Cube に <strong>Player Input</strong> と <code>InputMovePractice.cs</code> を付けます。<br>
+Player Input の <strong>Actions</strong> に作ったアセット、<strong>Default Map</strong> に <strong>Player</strong> を設定します。</li>
+<li>Play して Game ビューにフォーカスを合わせます。<br>
+W・S で Z 方向、A・D で X 方向に進み、入力を離すと止まります。<br>
+ゲームパッドを設定した場合は、左スティックでも確認します。</li>
+</ol>
+
+<p><strong>完成コード</strong>　InputMovePractice.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.InputSystem;&#10;
+[RequireComponent(typeof(PlayerInput))]
+public sealed class InputMovePractice : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float speed = 3f;
+    private InputAction move;&#10;
+    private void Start()
+    {
+        var playerInput = GetComponent&lt;PlayerInput&gt;();
+        move = playerInput.actions?.FindAction(&quot;Player/Move&quot;);&#10;
+        if (move == null)
+        {
+            Debug.LogError(&quot;Player Input に Player/Move を設定してください。&quot;, this);
+            enabled = false;
+        }
+    }&#10;
+    private void Update()
+    {
+        Vector2 input = Vector2.ClampMagnitude(move.ReadValue&lt;Vector2&gt;(), 1f);
+        Vector3 direction = new Vector3(input.x, 0f, input.y);
+        transform.position += direction * (speed * Time.deltaTime);
+    }
+}
+</code></pre>
+
+<ul>
+<li><strong>反応しないとき</strong>は、<strong>Actions</strong> の割り当て、<strong>Default Map</strong> が有効か、<code>Player/Move</code> のスペル、Game ビューのフォーカスを確認します。</li>
+<li><strong>Player Input</strong> が有効にしたマップを読みます。<br>
+運用しているプロジェクトで入力デバイスを増やす場合は、既存の Control Scheme と Binding の組み合わせを確認します。</li>
+<li>Rigidbody を使う本番のプレイヤーでは、入力で得た向きを保持し、物理ステップで速度や力に反映します。<br>
+この例と物理による移動を同じオブジェクトに同時に設定する場合は、どちらが位置を更新するか整理します。</li>
+</ul>
+
+<p><a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/PlayerInput.html">Input System 1.19 の Player Input</a> · <a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/Roll-a-Ball/Assets/InputSystem_Actions.inputactions">Roll-a-Ball の Player／UI アクション設定</a></p>
+
+<h2><a name="生成画面音シーン"></a>生成・画面・音・シーン</h2>
+
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>最初に試す形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アイテムや敵を出す</td>
+<td>Inspector に割り当てた Prefab を <code>Instantiate</code> で生成し、取得時などに <code>Destroy</code>。<br>
+数や位置は配列や List にまとめる。</td>
+</tr>
+<tr>
+<td>画面のスコアを更新する</td>
+<td>ゲーム側の値を更新したタイミングで HUD の TextMeshPro などへ表示を反映する。<br>
+Button のクリックからメソッドを呼んで画面を開く。</td>
+</tr>
+<tr>
+<td>少し待って再開する</td>
+<td>Coroutine で <code>yield return new WaitForSeconds(秒数)</code> を使う。<br>
+ゲームの一時停止中も長さを測りたい演出では <code>WaitForSecondsRealtime</code> を検討する。</td>
+</tr>
+<tr>
+<td>別の画面に進む</td>
+<td>ゲーム状態の変更と画面切り替えを分け、別シーンなら <code>SceneManager.LoadScene</code> に登録済みのシーン名を渡す。</td>
+</tr>
+<tr>
+<td>音量などの設定を覚える</td>
+<td>小さな非機密の設定値は <code>PlayerPrefs</code> で読み書きできる。<br>
+進行データが増えたら、保存項目をまとめ、読み込みと初期化を試す。</td>
+</tr>
+</tbody>
+</table>
+
+<p>効果音を重ねて再生する場合は、<code>AudioSource.PlayOneShot(clip)</code> が使えます。<br>
+移動中や空中などの状態をアニメーションに渡す場合は、<code>Animator.SetBool</code> や <code>Animator.SetFloat</code> で Animator のパラメーターを更新します。</p>
+
+<h2><a name="デバッグと動作確認"></a>デバッグと動作確認</h2>
+
+<ol>
+<li>Console の最初のエラーを開き、ファイル名・行番号・メッセージを読みます。<br>
+コンパイルエラーを解消してから Play で確認します。</li>
+<li><code>NullReferenceException</code> は、変数に入っているはずの参照が未設定のときに出ます。<br>
+Inspector の割り当て、<code>GetComponent</code> の取得先、オブジェクトが破棄される時点を順に確認します。</li>
+<li>スコアの境界値（0、達成直前、達成時、超過）を試します。<br>
+Trigger の場合は、選んだ Physics の種類、<strong>Is Trigger</strong>、Rigidbody、レイヤーの衝突設定を確認します。</li>
+<li>純粋な判定や計算は Edit Mode テストの題材になります。<br>
+シーンでの入力、物理、UI の連携は Play Mode テストや実プレイで確かめます。</li>
+</ol>
+
+<h2>参考資料</h2>
+
+<p><a href="https://docs.unity.com/en-us/engine/6000.3/manual/programming-environment/code-reload-serialization/script-serialization/rules">Unity 6.3 のシリアライズ規則</a></p>
+
+<p><a href="https://docs.unity.com/en-us/engine/6000.3/manual/scripting/managing-update-order/execution-order">Unity 6.3 のイベント関数と実行順</a></p>
+
+<p><a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Actions.html">Input System の Actions</a></p>
+
+<p><a href="#Unity-Editor">Unity Editor の画面と基本操作</a></p>

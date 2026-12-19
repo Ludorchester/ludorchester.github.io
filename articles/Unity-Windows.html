@@ -1,0 +1,169 @@
+<h1>Windows 版 Unity 導入</h1>
+
+<p>Unity の<mark title="一つのゲームを作るための素材、プログラム、設定をまとめたものです。">プロジェクト</mark>を開き、<mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark> <mark title="ゲームの動きやルールを命令として書いたプログラムです。">スクリプト</mark>を Visual Studio で編集・実行できる状態を目指します。</p>
+
+<details>
+<summary>用語の意味を確認する（9語）</summary>
+<ul>
+<li><strong>プロジェクト</strong>　一つのゲームを作るための素材、プログラム、設定をまとめたものです。</li>
+<li><strong>C#</strong>　Unity でゲームの動きやルールを書くために使うプログラミング言語です。</li>
+<li><strong>スクリプト</strong>　ゲームの動きやルールを命令として書いたプログラムです。</li>
+<li><strong>デバッグ</strong>　プログラムが思いどおりに動かない原因を探して直す作業です。</li>
+<li><strong>Unity Hub</strong>　Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。</li>
+<li><strong>Unity Editor</strong>　ゲームの画面を組み立てたり、実際に動かしたりする編集ソフトです。</li>
+<li><strong>ワークロード</strong>　開発の目的に合わせて、必要なツールをまとめて選べるセットです。</li>
+<li><strong>LTS</strong>　不具合の修正などを長期間受けられるバージョンです。</li>
+<li><strong>ブレークポイント</strong>　プログラムを一時停止して中の値を調べるために付ける目印です。</li>
+</ul>
+</details>
+
+<table>
+<thead>
+<tr>
+<th>ソフト</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual Studio</td>
+<td>C# の編集、補完、<mark title="プログラムが思いどおりに動かない原因を探して直す作業です。">デバッグ</mark>に使います。</td>
+</tr>
+<tr>
+<td><mark title="Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。">Unity Hub</mark></td>
+<td><mark title="ゲームの画面を組み立てたり、実際に動かしたりする編集ソフトです。">Unity Editor</mark> のインストール、バージョン、プロジェクトを管理します。</td>
+</tr>
+<tr>
+<td>Unity Editor</td>
+<td>ゲームを実際に作って動かすソフトです。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>1. インストール前の確認</h2>
+
+<p>一般的な PC で Visual Studio 2026 を使う場合は、64 ビット版 Windows 11 の要件を確認します。<br>
+Windows 10 では Unity Hub の要件と Visual Studio の要件が異なります。<br>
+チームの指定を確認し、必要に応じて対応する Visual Studio 2022 などを相談してください。</p>
+
+<p>インターネット接続、Unity ID、インストールに必要な管理者権限と空き容量を用意します。<br>
+Visual Studio の必要容量は選ぶ項目で変わります。<br>
+Unity 本体やプロジェクトを保存する分も見込んでください。</p>
+
+<p><a href="https://learn.microsoft.com/en-us/visualstudio/releases/2026/vs-system-requirements">Visual Studio 2026 のシステム要件</a></p>
+
+<h2>2. Visual Studio をインストールする</h2>
+
+<ol>
+<li><a href="https://visualstudio.microsoft.com/vs/community/">Visual Studio Community の公式ページ</a>からインストーラーを取得します。</li>
+<li>インストーラーの<mark title="開発の目的に合わせて、必要なツールをまとめて選べるセットです。">ワークロード</mark>で <strong>Unity によるゲーム開発（Game development with Unity）</strong> を選びます。</li>
+<li>インストール内容を確認して実行します。<br>
+再起動を求められたら、作業を保存してから再起動します。</li>
+<li>Visual Studio がすでに入っている場合は、Visual Studio Installer の <strong>変更（Modify）</strong> から同じワークロードを追加します。</li>
+</ol>
+
+<p>Unity Hub を別途入れる場合は、インストーラーで重複選択していないか確認します。</p>
+
+<p><a href="https://learn.microsoft.com/en-us/visualstudio/install/install-visual-studio?view=visualstudio">Microsoft のインストール手順</a></p>
+
+<h2>3. Unity Hub と Unity Editor をインストールする</h2>
+
+<ol>
+<li><a href="https://unity.com/download">Unity 公式ダウンロード</a>から Windows 用の Hub を取得し、案内に沿ってインストールします。</li>
+<li>Hub を開き、Unity ID でサインインします。</li>
+<li><strong>Installs → Install Editor</strong> から、チームが指定したバージョンを選びます。</li>
+<li>指定のない学習用プロジェクトでは、公式リリースの <mark title="不具合の修正などを長期間受けられるバージョンです。">LTS</mark> 版を選ぶと始めやすくなります。</li>
+<li>Windows、Android、WebGL など、必要なビルド対象のモジュールを選びます。<br>
+モジュールは後からも追加できます。</li>
+</ol>
+
+<p>Hub まで入れても、Editor が入っていなければプロジェクトは開けません。<br>
+手順 2 で Visual Studio を設定済みなら、同じ用途のエディターを重複して入れる必要は基本的にありません。</p>
+
+<p><a href="https://docs.unity.com/en-us/hub/install-hub-win-mac">Unity Hub の公式手順</a></p>
+
+<h2>4. Unity と Visual Studio を連携する</h2>
+
+<ol>
+<li>Hub の <strong>Projects</strong> から対象プロジェクトを開きます。<br>
+動作確認だけなら <strong>New project</strong> から空のプロジェクトを作っても構いません。</li>
+<li>Unity Editor の <strong>Edit → Preferences → External Tools</strong> を開きます。</li>
+<li><strong>External Script Editor</strong> に Visual Studio を指定します。<br>
+一覧にない場合は <strong>Browse</strong> から Visual Studio の <code>Common7\IDE\devenv.exe</code> を選びます。</li>
+<li>Package Manager で <strong>Visual Studio Editor</strong> パッケージを確認します。<br>
+見つからないときは表示対象を <strong>Unity Registry</strong> に切り替えます。</li>
+</ol>
+
+<p><a href="https://learn.microsoft.com/en-us/visualstudio/gamedev/unity/get-started/getting-started-with-visual-studio-tools-for-unity">Visual Studio Tools for Unity の設定</a></p>
+
+<h2>練習用の場面を一つ作る</h2>
+
+<p>個人練習なら Hub の Projects → New project で Universal 3D を選び、Practice という名前で作ります。<br>
+すでに練習用のプロジェクトを開いている場合は、そのまま使えます。<br>
+チームの作品は変更せず、次の動作確認も練習用のプロジェクトで行います。</p>
+
+<p>File → Save As で Assets に Practice.unity を保存します。<br>
+Play を押して Game に空と背景が映ったら停止します。<br>
+手順5でログを確認できたら、<a href="#Unity-Editor">Cube を置く練習</a>に進みます。</p>
+
+<h2>5. 動作を確認する</h2>
+
+<ol>
+<li>Unity の Project ウィンドウの <code>Assets</code> で <code>HelloUnity.cs</code> を作ります。<br>
+スクリプト作成メニュー名は Editor のバージョンで変わる場合があります。</li>
+<li>Project ウィンドウのスクリプトをダブルクリックし、Visual Studio で開きます。</li>
+<li><code>Start()</code> に次のログ出力を追加して保存します。</li>
+<li>Unity に戻り、スクリプトを Scene の GameObject に追加します。</li>
+<li><strong>Play</strong> を押して <strong>Window → General → Console</strong> を開き、ログが出ることを確かめます。</li>
+</ol>
+
+<p><strong>部分コード</strong>　クラス内の Start を置き換えます。</p>
+
+<pre><code class="language-csharp">void Start()
+{
+    Debug.Log(&quot;Visual Studioとの連携に成功しました&quot;);
+}
+</code></pre>
+
+<p>デバッガーも試す場合は、ログの行に<mark title="プログラムを一時停止して中の値を調べるために付ける目印です。">ブレークポイント</mark>を置き、Visual Studio の <strong>Attach to Unity</strong> から対象 Editor を選びます。<br>
+Play したときにその行で止まれば確認完了です。</p>
+
+<p><a href="https://learn.microsoft.com/ja-jp/visualstudio/gamedev/unity/get-started/using-visual-studio-tools-for-unity">Visual Studio Tools for Unity の使い方</a></p>
+
+<h2>6. うまく連携できないとき</h2>
+
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>最初に見るところ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スクリプトを開いても起動しない</td>
+<td>External Tools の指定を確認し、Unity の Project ウィンドウから開き直します。</td>
+</tr>
+<tr>
+<td>補完が出ない</td>
+<td>Unity 用ワークロードと Visual Studio Editor パッケージを確認します。<br>
+必要なら External Tools でプロジェクトファイルを再生成します。</td>
+</tr>
+<tr>
+<td>Visual Studio 2026 が一覧にない</td>
+<td><code>devenv.exe</code> の場所、パッケージのバージョン、Editor 側の対応状況を確認します。<br>
+チーム指定の Unity が固定なら互換の Visual Studio を相談します。</td>
+</tr>
+<tr>
+<td>Console に赤いエラーが出る</td>
+<td>最初の赤いエラーから読み、ファイル名と行番号、保存漏れ、セミコロンや波括弧を確認します。</td>
+</tr>
+<tr>
+<td>デバッガーがつながらない</td>
+<td>対象の Unity プロジェクトを開き、Attach to Unity の接続先とファイアウォールの遮断の有無を確認します。</td>
+</tr>
+</tbody>
+</table>
+
+<p>相談するときは Windows、Unity Editor、Visual Studio、Visual Studio Editor パッケージのバージョンを書きます。<br>
+止まった手順とエラー全文も添えると状況が伝わりやすくなります。</p>

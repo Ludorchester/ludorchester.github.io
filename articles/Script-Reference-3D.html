@@ -1,0 +1,317 @@
+<h1>Unity 3D のスクリプト</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <strong>Unity 3D のスクリプト</strong></p>
+
+<details>
+<summary>用語の意味を確認する（7語）</summary>
+<ul>
+<li><strong>Rigidbody</strong>　重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。</li>
+<li><strong>キネマティック</strong>　重力などに任せず、プログラムやアニメーションで物の動きを決める方式です。</li>
+<li><strong>Trigger</strong>　物を押し返さずに、範囲への出入りなどを検知する設定です。</li>
+<li><strong>Raycast</strong>　見えない直線を飛ばして、その先に床や壁などがあるか調べる方法です。</li>
+<li><strong>GameObject</strong>　キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。</li>
+<li><strong>Collider</strong>　床や壁などとぶつかったかを判定するための見えない形です。</li>
+<li><strong>Is Kinematic</strong>　重力などに任せず、プログラムやアニメーションで動かすための設定です。</li>
+</ul>
+</details>
+
+<h2>実験用の床と玉を用意する</h2>
+
+<p>Hierarchy の 3D Object から Plane を位置 (0, 0, 0)、Sphere を (0, 0.5, 0) に作ります。<br>
+Sphere に Rigidbody を追加し、再生して床の上に残るか見ます。</p>
+
+<p>落ちる場合は Plane の Mesh Collider と Sphere の Sphere Collider を確認します。<br>
+複数の移動例を同じ玉に付けると結果が混ざるので、一つずつ試します。</p>
+
+<h2>ページ内目次</h2>
+
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オブジェクトの向いている前へ動かす</td>
+<td><a href="#Script-Reference-3D/3d-%E3%81%AE%E5%BA%A7%E6%A8%99%E3%81%A8%E7%A7%BB%E5%8B%95%E3%81%AE%E5%90%91%E3%81%8D">3D の座標と移動の向き</a></td>
+</tr>
+<tr>
+<td>力を加えて玉を転がす</td>
+<td><a href="#Script-Reference-3D/rigidbody-%E3%81%A7%E7%8E%89%E3%82%92%E8%BB%A2%E3%81%8C%E3%81%99"><mark title="重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。">Rigidbody</mark> で玉を転がす</a></td>
+</tr>
+<tr>
+<td>足場を決めた範囲で往復させる</td>
+<td><a href="#Script-Reference-3D/%E3%82%AD%E3%83%8D%E3%83%9E%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%81%AA%E8%B6%B3%E5%A0%B4%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99"><mark title="重力などに任せず、プログラムやアニメーションで物の動きを決める方式です。">キネマティック</mark>な足場を動かす</a></td>
+</tr>
+<tr>
+<td>床や壁にぶつかった瞬間を調べる</td>
+<td><a href="#Script-Reference-3D/%E8%A1%9D%E7%AA%81%E3%82%92%E5%8F%97%E3%81%91%E5%8F%96%E3%82%8B">衝突を受け取る</a></td>
+</tr>
+<tr>
+<td>ゴールの範囲に入った瞬間を受け取る</td>
+<td><a href="#Script-Reference-3D/trigger-%E3%81%A7%E3%82%B4%E3%83%BC%E3%83%AB%E3%81%AB%E5%85%A5%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8%E3%82%92%E7%9F%A5%E3%82%8B"><mark title="物を押し返さずに、範囲への出入りなどを検知する設定です。">Trigger</mark> でゴールに入ったことを知る</a></td>
+</tr>
+<tr>
+<td>下に地面があるか、どこに当たったか調べる</td>
+<td><a href="#Script-Reference-3D/raycast-%E3%81%A7%E5%9C%B0%E9%9D%A2%E3%82%92%E8%AA%BF%E3%81%B9%E3%82%8B"><mark title="見えない直線を飛ばして、その先に床や壁などがあるか調べる方法です。">Raycast</mark> で地面を調べる</a></td>
+</tr>
+</tbody>
+</table>
+
+<p>Unity 6.3 の練習用シーンを使い、例は1つずつ試してください。<br>
+各例は、記載したファイル名で保存して対象の <mark title="キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。">GameObject</mark> に付けます。</p>
+
+<h2><a name="3d-の座標と移動の向き"></a>3D の座標と移動の向き</h2>
+
+<p><strong>使う場面</strong><br>
+3D では X・Y・Z を使って位置や向きを表します。<br>
+オブジェクト自身の前方向をワールド座標に変換すると、向きが変わってもその正面へ移動できます。</p>
+
+<p>上が世界の +Z、右が +X です。<br>
+<img src="diagrams/local-forward.png" width="1280" height="600" alt="最初はどちらも上向きだが、物を右へ 90 度回しても世界の +Z は変わらず、物の正面だけが右を向く。" /></p>
+
+<p><strong>コード例</strong><br>
+<code>StepForward3D.cs</code></p>
+
+<p><mark title="床や壁などとぶつかったかを判定するための見えない形です。">Collider</mark> の付いていない目印用の空の GameObject に付けます。<br>
+Y の回転を 90 度にして Play すると、ワールド X の正方向に2ユニット移動します。</p>
+
+<p><strong>完成コード</strong>　StepForward3D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class StepForward3D : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float distance = 2f;&#10;
+    private void Start()
+    {
+        Vector3 direction = transform.TransformDirection(Vector3.forward);
+        transform.position += direction * distance;
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>transform.position</code> はワールド座標です。<br>
+<code>transform.localPosition</code> は親から見た位置です。</li>
+<li><code>Vector3.forward</code> は <code>(0, 0, 1)</code> です。<br>
+オブジェクトの向きに合わせる場合は、<code>TransformDirection</code> や <code>transform.forward</code> を使います。</li>
+<li>この例は Play 時に一度だけ移動します。<br>
+Rigidbody を付けた玉や足場の移動は、次の例のように物理の API を使います。</li>
+</ul>
+
+<h2><a name="rigidbody-で玉を転がす"></a>Rigidbody で玉を転がす</h2>
+
+<p><strong>使う場面</strong><br>
+力と重力で動くオブジェクトには <code>Rigidbody</code> を使います。<br>
+Roll-a-Ball のような玉の移動では、Collider の接触と物理の回転を利用できます。</p>
+
+<p><strong>コード例</strong><br>
+<code>RollForward3D.cs</code></p>
+
+<p>3D の Plane を床にし、その上に Sphere を置きます。<br>
+Sphere にスクリプトを付け、Rigidbody の <mark title="重力などに任せず、プログラムやアニメーションで動かすための設定です。">Is Kinematic</mark> と Sphere Collider の <strong>Is Trigger</strong> をオフにします。<br>
+Play すると玉がワールド +Z 方向に進み、<strong>Acceleration</strong> で加速を調整できます。</p>
+
+<p><strong>完成コード</strong>　RollForward3D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody))]
+public sealed class RollForward3D : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float acceleration = 6f;
+    private Rigidbody body;&#10;
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody&gt;();
+    }&#10;
+    private void FixedUpdate()
+    {
+        body.AddForce(Vector3.forward * acceleration, ForceMode.Acceleration);
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>ForceMode.Acceleration</code> に加速度を渡すと、Unity が物理ステップの長さを反映します。<br>
+加速度に <code>Time.fixedDeltaTime</code> を掛ける処理は省きます。</li>
+<li>玉と床の Collider が接していても、摩擦が小さいと玉は滑りやすくなります。<br>
+転がり方は Collider に設定した物理マテリアルで調整できます。</li>
+<li>入力を使うときは <code>new Vector3(input.x, 0f, input.y)</code> で X・Z の向きに変換します。<br>
+斜めの入力を含めて最大値を1に抑えるには <code>Vector3.ClampMagnitude(direction, 1f)</code> を使います。</li>
+</ul>
+
+<h2><a name="キネマティックな足場を動かす"></a>キネマティックな足場を動かす</h2>
+
+<p><strong>使う場面</strong><br>
+ルートが決まっているリフトや足場は、<strong>Is Kinematic</strong> をオンにした Rigidbody をスクリプトで動かせます。<br>
+この例では開始位置からワールド X 方向の範囲を往復します。</p>
+
+<p><strong>コード例</strong><br>
+<code>MovingPlatform3D.cs</code></p>
+
+<p>Cube にスクリプトを付け、Rigidbody の <strong>Is Kinematic</strong> をオンにします。<br>
+Play して <strong>Distance</strong> が3なら、開始位置から3ユニット先まで往復することを確認します。</p>
+
+<p><strong>完成コード</strong>　MovingPlatform3D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody))]
+public sealed class MovingPlatform3D : MonoBehaviour
+{
+    [SerializeField, Min(0.01f)] private float distance = 3f;
+    [SerializeField, Min(0f)] private float speed = 2f;
+    private Rigidbody body;
+    private Vector3 startPosition;
+    private float travel;&#10;
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody&gt;();
+        startPosition = body.position;
+    }&#10;
+    private void FixedUpdate()
+    {
+        travel += speed * Time.fixedDeltaTime;
+        float offset = Mathf.PingPong(travel, distance);
+        body.MovePosition(startPosition + Vector3.right * offset);
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>MovePosition</code> は、物理ステップごとに向かうワールド座標を渡すメソッドです。<br>
+この例では開始位置に移動量を足します。</li>
+<li>見た目が小刻みに見える場合は、Rigidbody の <strong>Interpolate</strong> を試せます。</li>
+<li>足場に乗ったキャラクターの動きは、キャラクター側の制御と組み合わせて確認します。</li>
+</ul>
+
+<h2>衝突・Trigger・Raycast</h2>
+
+<h3><a name="衝突を受け取る"></a>衝突を受け取る</h3>
+
+<p><strong>使う場面</strong><br>
+床に落ちたときに音を鳴らすなど、物体どうしがぶつかった瞬間を処理するには <code>OnCollisionEnter</code> を使います。</p>
+
+<p><strong>コード例</strong><br>
+<code>CollisionLog3D.cs</code></p>
+
+<p>Plane を床にし、少し上に Collider と動的 Rigidbody の付いた Cube を置きます。<br>
+Cube にスクリプトを付けて Play すると、床の名前が Console に出ます。</p>
+
+<p><strong>完成コード</strong>　CollisionLog3D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class CollisionLog3D : MonoBehaviour
+{
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log($&quot;衝突相手: {collision.gameObject.name}&quot;, this);
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>接触で止めたい床と Cube は、Collider の <strong>Is Trigger</strong> をオフにします。</li>
+<li>この例では Cube の Rigidbody を動的にして、重力で床に当てます。</li>
+<li>イベントが来ない場合は、3D Collider の有無と <strong>Physics</strong> のレイヤーの組み合わせを確認します。</li>
+</ul>
+
+<h3><a name="trigger-でゴールに入ったことを知る"></a>Trigger でゴールに入ったことを知る</h3>
+
+<p><strong>使う場面</strong><br>
+ゴールやアイテムのように、通過しながら判定したい場所に Trigger を使います。<br>
+入った相手がプレイヤーなら、クリアの判定へつなげられます。</p>
+
+<p><strong>コード例</strong><br>
+<code>GoalTrigger3D.cs</code></p>
+
+<p>通り道に Cube を置き、Box Collider の <strong>Is Trigger</strong> をオンにしてスクリプトを付けます。<br>
+通る玉には Rigidbody・Collider・<strong>Player</strong> タグを設定します。<br>
+玉が Cube の範囲に入ると、Console に「ゴールに入りました。」と表示されます。</p>
+
+<p><strong>完成コード</strong>　GoalTrigger3D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class GoalTrigger3D : MonoBehaviour
+{
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag(&quot;Player&quot;))
+        {
+            Debug.Log(&quot;ゴールに入りました。&quot;, this);
+        }
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>CompareTag</code> を使う前に、接触する Collider 側の GameObject の <strong>Tag</strong> を確認します。</li>
+<li>子オブジェクトに Collider を置く構成では、接触した Collider とプレイヤーの親をどう対応付けるか決めます。</li>
+<li>この例のログは入るたびに出ます。<br>
+クリアを一度だけ処理する場合は、クリア済みの状態を持たせます。</li>
+</ul>
+
+<h3><a name="raycast-で地面を調べる"></a>Raycast で地面を調べる</h3>
+
+<p><strong>使う場面</strong><br>
+<code>Physics.Raycast</code> は、ある位置から方向と距離を指定して Collider を探します。<br>
+地面を調べるときは、床だけを対象にすると探索範囲が明確になります。</p>
+
+<p><strong>コード例</strong><br>
+<code>GroundRay3D.cs</code></p>
+
+<p>Collider の付いた床に <strong>Ground</strong> レイヤーを設定します。<br>
+床の約1ユニット上に空の GameObject を置き、スクリプトの <strong>Ground Mask</strong> に Ground を選びます。<br>
+Play すると、2ユニット以内にある床との交点が Console に表示されます。</p>
+
+<p><strong>完成コード</strong>　GroundRay3D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class GroundRay3D : MonoBehaviour
+{
+    [SerializeField] private LayerMask groundMask;&#10;
+    private void Start()
+    {
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit,
+                            2f, groundMask, QueryTriggerInteraction.Ignore))
+        {
+            Debug.Log(hit.point, this);
+        }
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><strong>Ground Mask</strong> に何も選んでいない場合、対象レイヤーがありません。</li>
+<li>Ray の始点は、調べたい Collider の外側に置きます。</li>
+<li>この例は <code>Start()</code> で一度だけ調べます。<br>
+動きながら接地状態を更新する場合は、必要なタイミングで再判定します。</li>
+</ul>
+
+<h2>参考資料</h2>
+
+<p>玉の移動、コイン、チェックポイントがゲームの進行につながる例は、Roll-a-Ball の実装記録にあります。<br>
+<a href="#Project-Roll-a-Ball-Development">Roll-a-Ball の実装記録</a></p>
+
+<details>
+<summary>この項目の API と使い方（4件）</summary>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform/transformdirection">Unity 6.3 の TransformDirection</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody/addforce">AddForce</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody/moveposition">MovePosition</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/raycast">Physics.Raycast</a></li>
+</ul>
+</details>

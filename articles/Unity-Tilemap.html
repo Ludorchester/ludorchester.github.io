@@ -1,0 +1,46 @@
+<h1>Tilemap のタイルサイズを直す</h1>
+
+<p><mark title="マス目にタイルを並べて、地面や壁などを作る仕組みです。">Tilemap</mark> に置いたタイルが想定より大きいときは、<mark title="キャラクターや背景の一部など、ゲームで使う平面の絵です。">Sprite</mark> の <mark title="画像の何ピクセル分を Unity の長さ 1 として扱うかを決める値です。">Pixels Per Unit</mark> と <mark title="画像を取り込むときの縦横の大きさの上限です。">Max Size</mark>、<mark title="タイルを並べるマス目の大きさや間隔を決める部品です。">Grid</mark> のセルサイズを確認します。</p>
+
+<details>
+<summary>用語の意味を確認する（5語）</summary>
+<ul>
+<li><strong>Tilemap</strong>　マス目にタイルを並べて、地面や壁などを作る仕組みです。</li>
+<li><strong>Sprite</strong>　キャラクターや背景の一部など、ゲームで使う平面の絵です。</li>
+<li><strong>Pixels Per Unit</strong>　画像の何ピクセル分を Unity の長さ 1 として扱うかを決める値です。</li>
+<li><strong>Max Size</strong>　画像を取り込むときの縦横の大きさの上限です。</li>
+<li><strong>Grid</strong>　タイルを並べるマス目の大きさや間隔を決める部品です。</li>
+</ul>
+</details>
+
+<p><img src="images/d27632fd-189e-43de-b90b-91a1b4064df2.png" width="1936" height="1807" alt="Unity Inspector で Sprite の Pixels Per Unit と Max Size の位置を示した画面。" /></p>
+
+<h2>1. Pixels Per Unit を確認する</h2>
+
+<p>Pixels Per Unit（PPU）は、画像の何ピクセルを Unity の 1 単位として扱うかを表します。<br>
+たとえば 1 タイルが 32 × 32 ピクセルで、Grid の 1 セルを 1 Unity 単位にする場合は、32 PPU が目安です。</p>
+
+<p>マス目の大きさを変えずに、同じ絵の PPU だけを変えた例です。<br>
+<img src="diagrams/tile-scale.png" width="1280" height="600" alt="1 マスを 1 単位としたとき、幅 32 ピクセルの画像は 32 PPU で横 1 マス、16 PPU で横 2 マスを占める。" /></p>
+
+<p>複数のタイルを含むシートでは、画像全体の幅ではなく、切り出した 1 タイルのサイズが基準です。<br>
+変更したら <strong>Apply</strong> を押し、Tilemap 上でサイズを確認します。</p>
+
+<h2>2. Max Size と Grid を確認する</h2>
+
+<p><strong>Max Size</strong> が低すぎると、インポート時に元画像が縮小されます。<br>
+元のテクスチャを意図せず縮小しない上限を選びます。<br>
+タイルを置く間隔そのものが合わない場合は、Grid の <strong>Cell Size</strong> も確認します。</p>
+
+<p><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html">Unity の Sprite インポート設定</a></p>
+
+<h2>3. 一マスだけ塗って確かめる</h2>
+
+<p>2D Tilemap Editor を Package Manager で確認し、Hierarchy の 2D Object → Tilemap → Rectangular を選びます。<br>
+Window → 2D → Tile Palette で新しいパレットを作ります。</p>
+
+<p>取り込んだ一枚の Sprite をパレットにドラッグし、生成するタイルを Assets 内に保存します。<br>
+Active Tilemap に今の Tilemap を選び、ブラシで Scene の一マスを塗ります。</p>
+
+<p>隣を塗って隙間や重なりがないか確認します。<br>
+別の場所に描かれたら Active Tilemap とパレットの編集モードを確認します。</p>

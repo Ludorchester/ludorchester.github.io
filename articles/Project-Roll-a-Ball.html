@@ -1,0 +1,62 @@
+<h1>Roll-a-Ball のチーム開発</h1>
+
+<p>Roll-a-Ball は、初心者が役割を分担し、ゲームを 1 本作る流れを学ぶために始まった Unity の 3D 玉転がしゲームです。<br>
+<mark title="やることや不具合、担当者などを記録して相談する場所です。">Issue</mark> で仕様と担当を決め、個別の<mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">シーン</mark>で動作を試し、<mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> で本番シーンへ統合しました。<br>
+開発中のプレイ確認に使う Windows・<mark title="ブラウザー上で立体的な画面などを描くための技術です。">WebGL</mark> <mark title="ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。">ビルド</mark>と、ブラウザーで遊べる URL の通知も作りました。</p>
+
+<details>
+<summary>用語の意味を確認する（8語）</summary>
+<ul>
+<li><strong>Issue</strong>　やることや不具合、担当者などを記録して相談する場所です。</li>
+<li><strong>シーン</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>WebGL</strong>　ブラウザー上で立体的な画面などを描くための技術です。</li>
+<li><strong>ビルド</strong>　ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。</li>
+<li><strong>Git LFS</strong>　大きな画像や音声などを別に保管し、Git から管理できる仕組みです。</li>
+<li><strong>UI</strong>　ボタンやメニューなど、プレイヤーが情報を見たり操作したりする部分です。</li>
+<li><strong>ギミック</strong>　動く床など、ゲームの中でプレイヤーの行動に影響する仕掛けです。</li>
+</ul>
+</details>
+
+<h2>初めて読む方へ</h2>
+
+<p>チェックポイントを通り、落ちたらどこへ戻るかを想像してみます。<br>
+担当者の相談、通過の記録、再開の確認を順に追うと、各記事がつながります。</p>
+
+<p>図解　一つの仕掛けを追って事例を読む。<br>
+<img src="diagrams/case-path.png" width="1280" height="600" alt="一つの仕掛けを追って事例を読む。遊んだときに何が変わるかを先に決める。" /></p>
+
+<h2>記事一覧</h2>
+
+<table>
+<thead>
+<tr>
+<th>記事</th>
+<th>読めること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#Project-Roll-a-Ball-Tools">使用ツールとチームの進め方</a></td>
+<td>Unity・GitHub・SourceTree・<mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark>・Google スライド・Discord の役割と、Issue からレビューまでの実例。</td>
+</tr>
+<tr>
+<td><a href="#Project-Roll-a-Ball-Development">ゲーム・ステージ・<mark title="ボタンやメニューなど、プレイヤーが情報を見たり操作したりする部分です。">UI</mark> の実装</a></td>
+<td>玉の操作の試作、ステージと<mark title="動く床など、ゲームの中でプレイヤーの行動に影響する仕掛けです。">ギミック</mark>、各担当の素材を本番用シーンに統合した流れ。</td>
+</tr>
+<tr>
+<td><a href="#Project-Roll-a-Ball-Testing">制作支援・検証・ビルド</a></td>
+<td>Block Builder、デバッグツール、動作確認、Windows ビルド、WebGL の公開と通知。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>開発記録をたどる</h2>
+
+<p>制作当時の Issue と PR は移行前のリポジトリで参照できます。<br>
+2026 年 12 月の組織への移行と、その後のソース・手順は Ludorchester のリポジトリで確認できます。</p>
+
+<ul>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/issues?q=is%3Aissue">移行前の Issue</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pulls?q=is%3Apr">移行前の PR</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/pull/1">組織への移行 PR #1</a>・<a href="https://github.com/Ludorchester/Roll-a-Ball">現在のコードと README</a>・<a href="https://github.com/Ludorchester/Roll-a-Ball/wiki">Roll-a-Ball 固有の操作ガイド</a></li>
+</ul>

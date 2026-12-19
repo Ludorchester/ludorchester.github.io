@@ -1,0 +1,192 @@
+<h1>Unity + C# 練習問題の回答例</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <a href="#Script-Reference-Practice">練習問題</a> › <strong>回答例</strong></p>
+
+<p>Unity 6.3 の 3D 練習<mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">シーン</mark>で取り組む例です。<br>
+<mark title="データと処理をまとめた設計図に付ける名前です。">クラス名</mark>と同じ名前で C# ファイルを保存し、問題ごとに別のシーンで確認してください。</p>
+
+<details>
+<summary>用語の意味を確認する（11語）</summary>
+<ul>
+<li><strong>シーン</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>クラス名</strong>　データと処理をまとめた設計図に付ける名前です。</li>
+<li><strong>GameObject</strong>　キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。</li>
+<li><strong>Console</strong>　プログラムのメッセージや、警告、エラーが表示される画面です。</li>
+<li><strong>continue</strong>　今回の残りの処理を飛ばして、次の繰り返しに進む命令です。</li>
+<li><strong>break</strong>　今の繰り返しなどをその場で終える命令です。</li>
+<li><strong>Rigidbody</strong>　重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。</li>
+<li><strong>Is Kinematic</strong>　重力などに任せず、プログラムやアニメーションで動かすための設定です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>Is Trigger</strong>　オンにすると、物を押し返さずに範囲への出入りなどを検知する設定です。</li>
+<li><strong>Collider</strong>　床や壁などとぶつかったかを判定するための見えない形です。</li>
+</ul>
+</details>
+
+<p><strong>このページの目次</strong></p>
+
+<ul>
+<li><a href="#Unity-CSharp-Exercises/%E5%95%8F1%E3%82%B3%E3%82%A4%E3%83%B3%E3%82%92%E6%95%B0%E3%81%88%E3%81%A6%E3%82%B4%E3%83%BC%E3%83%AB%E3%82%92%E8%A7%A3%E6%94%BE%E3%81%99%E3%82%8B">問1 コインの集計</a></li>
+<li><a href="#Unity-CSharp-Exercises/%E5%95%8F22%E7%82%B9%E3%81%AE%E9%96%93%E3%82%92%E5%BE%80%E5%BE%A9%E3%81%99%E3%82%8B%E8%B6%B3%E5%A0%B4%E3%82%92%E4%BD%9C%E3%82%8B">問2 往復する足場</a></li>
+<li><a href="#Unity-CSharp-Exercises/%E5%95%8F3%E7%8E%89%E3%81%8C%E8%A7%A6%E3%82%8C%E3%81%9F%E3%82%B3%E3%82%A4%E3%83%B3%E3%82%92%E4%B8%80%E5%BA%A6%E3%81%A0%E3%81%91%E5%8A%A0%E7%AE%97%E3%81%99%E3%82%8B">問3 コインを拾う</a></li>
+</ul>
+
+<h2><a name="問1コインを数えてゴールを解放する"></a>問1　コインを数えてゴールを解放する</h2>
+
+<p><code>CoinScorePractice.cs</code> を空の <mark title="キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。">GameObject</mark> に付けます。<br>
+Play を押すと、数字の並びを順に処理して途中経過を <mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> に表示します。</p>
+
+<p><strong>完成コード</strong>　CoinScorePractice.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class CoinScorePractice : MonoBehaviour
+{
+    [SerializeField, Min(1)] private int target = 5;
+    [SerializeField] private int[] pickups = { 1, 2, 0, 1, 3, 2 };&#10;
+    private void Start()
+    {
+        int score = 0;&#10;
+        foreach (int amount in pickups)
+        {
+            if (amount &lt;= 0)
+            {
+                continue;
+            }&#10;
+            score = Mathf.Min(score + amount, target);
+            Debug.Log($&quot;コイン {score}/{target}&quot;, this);&#10;
+            if (score == target)
+            {
+                Debug.Log(&quot;ゴール解放&quot;, this);
+                break;
+            }
+        }
+    }
+}
+</code></pre>
+
+<p><strong>確認結果</strong>　<code>1/5</code>、<code>3/5</code>、<code>4/5</code>、<code>5/5</code>、<code>ゴール解放</code> の順に出ます。<br>
+<mark title="今回の残りの処理を飛ばして、次の繰り返しに進む命令です。"><code>continue</code></mark> で 0 を飛ばし、<code>Mathf.Min</code> で上限を守り、<mark title="今の繰り返しなどをその場で終える命令です。"><code>break</code></mark> で残りの入力を処理する前に終了します。</p>
+
+<h2><a name="問22点の間を往復する足場を作る"></a>問2　2点の間を往復する足場を作る</h2>
+
+<p>左がオブジェクトの親子関係、右が実際の動きです。<br>
+<img src="diagrams/platform-points.png" width="1280" height="600" alt="Platform と Point A、Point B を同じ階層に置き、固定した A と B の間で足場だけを往復させる。" /></p>
+
+<ol>
+<li>Cube を足場にし、<code>PlatformPatrol.cs</code> を付けます。<br>
+<mark title="重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。">Rigidbody</mark> の <mark title="重力などに任せず、プログラムやアニメーションで動かすための設定です。">Is Kinematic</mark> をオンにします。</li>
+<li>空の GameObject を2つ作り、<code>Point A</code> を足場の開始位置、<code>Point B</code> を数メートル離れた位置に置きます。<br>
+2点は足場と同じ階層に置きます。</li>
+<li>足場の <mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark> で2点を割り当て、<strong>Speed</strong> を <code>2</code> にして Play を押します。</li>
+</ol>
+
+<p><strong>完成コード</strong>　PlatformPatrol.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody))]
+public sealed class PlatformPatrol : MonoBehaviour
+{
+    [SerializeField] private Transform pointA;
+    [SerializeField] private Transform pointB;
+    [SerializeField, Min(0.01f)] private float speed = 2f;&#10;
+    private Rigidbody body;
+    private bool movingToB = true;&#10;
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody&gt;();&#10;
+        if (pointA == null || pointB == null || !body.isKinematic)
+        {
+            Debug.LogError(&quot;2つの目印と Is Kinematic を設定してください。&quot;, this);
+            enabled = false;
+        }
+    }&#10;
+    private void FixedUpdate()
+    {
+        Vector3 targetPosition = movingToB ? pointB.position : pointA.position;
+        Vector3 next = Vector3.MoveTowards(
+            body.position, targetPosition, speed * Time.fixedDeltaTime);&#10;
+        body.MovePosition(next);&#10;
+        if (next == targetPosition)
+        {
+            movingToB = !movingToB;
+        }
+    }
+}
+</code></pre>
+
+<p><strong>確認結果</strong>　足場は A → B → A の順に往復します。<br>
+<code>MoveTowards</code> で目標位置を通り過ぎずに進み、到着したら次の目標を切り替えます。<br>
+目印を足場の子にすると目標まで一緒に動くため、独立した GameObject にしておきます。</p>
+
+<h2><a name="問3玉が触れたコインを一度だけ加算する"></a>問3　玉が触れたコインを一度だけ加算する</h2>
+
+<ol>
+<li>床にする Cube を少し傾け、その上流側に Sphere を置きます。<br>
+Sphere に Rigidbody と <mark title="オンにすると、物を押し返さずに範囲への出入りなどを検知する設定です。">Is Trigger</mark> がオフの Sphere <mark title="床や壁などとぶつかったかを判定するための見えない形です。">Collider</mark> を付けます。</li>
+<li>Sphere に <code>PracticeCoinCollector.cs</code> を付けます。<br>
+床の上を転がる経路にコインを3枚置きます。</li>
+<li>各コインは同じ GameObject に Collider と <code>PracticeCoinPickup.cs</code> を付け、Collider の <strong>Is Trigger</strong> をオンにします。<br>
+通り道で玉が Trigger に触れる高さへ調整します。</li>
+</ol>
+
+<h3>PracticeCoinCollector.cs</h3>
+
+<p><strong>完成コード</strong>　PracticeCoinCollector.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
+public sealed class PracticeCoinCollector : MonoBehaviour
+{
+    [SerializeField, Min(1)] private int coinsToUnlock = 3;
+    private int coins;&#10;
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.TryGetComponent&lt;PracticeCoinPickup&gt;(out var coin) || !coin.TryCollect())
+        {
+            return;
+        }&#10;
+        coins++;
+        Debug.Log($&quot;コイン {coins}&quot;, this);&#10;
+        if (coins == coinsToUnlock)
+        {
+            Debug.Log(&quot;ゴール解放&quot;, this);
+        }
+    }
+}
+</code></pre>
+
+<h3>PracticeCoinPickup.cs</h3>
+
+<p><strong>完成コード</strong>　PracticeCoinPickup.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class PracticeCoinPickup : MonoBehaviour
+{
+    private bool collected;&#10;
+    public bool TryCollect()
+    {
+        if (collected)
+        {
+            return false;
+        }&#10;
+        collected = true;
+        Destroy(gameObject);
+        return true;
+    }
+}
+</code></pre>
+
+<p><strong>確認結果</strong>　触れたコインが消え、<code>コイン 1</code>、<code>コイン 2</code>、<code>コイン 3</code>、<code>ゴール解放</code> の順に出ます。<br>
+<code>TryGetComponent</code> でコインを識別し、<code>collected</code> を破棄前に立てて二重加算を防ぎます。<br>
+4枚目を置いた場合は <code>コイン 4</code> だけが出ます。</p>
+
+<p><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider/ontriggerenter">Unity 6.3 の OnTriggerEnter リファレンス</a></p>
+
+<h2>答えを写した後の確認</h2>
+
+<p>問1は最初の数を 0 にして、最初の合計が 2 になるか調べます。<br>
+0 が表示されたら、加算より前に continue があるか見ます。</p>
+
+<p>問2で足場と一緒に目印まで動いてしまう場合は、目印が足場の子になっていないか調べます。<br>
+問3で二重に増える場合は、破棄が完了する前に取得済みの印を付けたか確認します。</p>
+
+<p>三問できたら<a href="#First-Game">★5 のゲーム制作</a>で操作と得点表示をつなげます。</p>

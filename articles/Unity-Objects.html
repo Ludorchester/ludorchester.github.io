@@ -1,0 +1,41 @@
+<h1>Unity の場面と部品を理解する</h1>
+
+<p>ゲームの一場面を <mark title="ステージやタイトルなど、一つの場面を保存する単位です。">Scene</mark> と呼びます。<br>
+そこに置く物が <mark title="場面に置く物の基本単位です。">GameObject</mark>、物に働きを加える部品が <mark title="物に見た目や動きなどを加える部品です。">Component</mark> です。</p>
+
+<details>
+<summary>用語の意味を確認する（6語）</summary>
+<ul>
+<li><strong>Scene</strong>　ステージやタイトルなど、一つの場面を保存する単位です。</li>
+<li><strong>GameObject</strong>　場面に置く物の基本単位です。</li>
+<li><strong>Component</strong>　物に見た目や動きなどを加える部品です。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+<li><strong>Transform</strong>　位置、角度、大きさを記録する部品です。</li>
+</ul>
+</details>
+
+<p>図解　場面の中に物を置き、物に部品を付ける。<br>
+<img src="diagrams/scene-parts.png" width="1280" height="600" alt="場面の中に物を置き、物に部品を付ける。同じ Player を選ぶと、右側に三つの部品が並ぶ。" /></p>
+
+<h2>四角い物の見た目だけを消す</h2>
+
+<p>練習用の 3D Scene で <mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> の空白を右クリックし、3D Object → Cube を選びます。<br>
+名前を Player に変え、選択したまま Scene ビューにマウスを置いて F キーを押します。</p>
+
+<p><mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> で位置を持つ <mark title="位置、角度、大きさを記録する部品です。">Transform</mark>、表面を描く Mesh Renderer、接触を調べる Box Collider を探します。<br>
+Mesh Renderer のチェックだけを外します。</p>
+
+<p>四角い物が消えても Hierarchy に Player が残っていれば成功です。<br>
+チェックを戻しましょう。</p>
+
+<h2>親子で動かしてみる</h2>
+
+<p>Hierarchy で Create Empty を選び、名前を Group にします。<br>
+Player を Group の名前に重ねて離し、Group の Position X を 1 増やします。</p>
+
+<p>Player も右に 1 動きます。<br>
+Player 自身の Position は親から見た位置なので変わりません。<br>
+動かなければ Group の三角を開き、Player が一段下にあるか調べます。</p>
+
+<p>次に試す　<a href="#CSharp-First">最初の一行を読む</a>　／　<a href="#Home">ホームに戻る</a></p>

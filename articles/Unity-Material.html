@@ -1,0 +1,33 @@
+<h1>色や模様を変えてコインを見つけやすくする</h1>
+
+<p><mark title="表面の色や光の反射などをまとめた設定です。">マテリアル</mark> は表面の設定です。<br>
+<mark title="物の表面に貼る画像です。">テクスチャ</mark>は貼る画像、<mark title="光や画像から表面の見え方を計算するプログラムです。">シェーダー</mark>は画像や光から色を決める処理です。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>マテリアル</strong>　表面の色や光の反射などをまとめた設定です。</li>
+<li><strong>テクスチャ</strong>　物の表面に貼る画像です。</li>
+<li><strong>シェーダー</strong>　光や画像から表面の見え方を計算するプログラムです。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+</ul>
+</details>
+
+<h2>二つの Cube で比較する</h2>
+
+<p>Universal 3D の場面で Cube を二つ作り、片方の Position X を 2 にします。<br>
+<mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> を右クリックし、Create → Material で Gold を作ります。</p>
+
+<p>Shader が Universal Render Pipeline/Lit なら Base Map 横の色を黄色にします。<br>
+両方に Gold をドラッグし、色をオレンジにすると両方が変わります。</p>
+
+<h2>一つだけ模様を変える</h2>
+
+<p>Project で Gold を複製し、Stripe と名付けます。<br>
+手元の利用可能な模様の PNG を Assets に入れ、Stripe の Base Map の四角い画像欄に入れます。<br>
+色を白に戻して片方にだけ適用します。</p>
+
+<p>模様が片方にだけ出れば成功です。<br>
+濃いピンクになったら Shader がプロジェクトの描画方式に対応しているか調べます。</p>
+
+<p><a href="#Home">ホームに戻る</a></p>

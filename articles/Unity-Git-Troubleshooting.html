@@ -1,0 +1,153 @@
+<h1>Unity・Git で困ったときの早見表</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#s0">環境構築</a> › <strong>Unity・Git で困ったときの早見表</strong></p>
+
+<p>症状に近い行から、最初に見る場所を選べます。<br>
+複数のエラーが出ているときは、最初の赤いエラーと、直前に変えたファイルを控えてから確認します。</p>
+
+<details>
+<summary>用語の意味を確認する（10語）</summary>
+<ul>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>Missing Script</strong>　取り付けたはずのプログラムを Unity が読み込めない状態です。</li>
+<li><strong>Console</strong>　プログラムのメッセージや、警告、エラーが表示される画面です。</li>
+<li><strong>Clone</strong>　プロジェクトを変更履歴ごと自分の PC にコピーする操作です。</li>
+<li><strong>Pull</strong>　共有先の変更を取得し、今の作業に取り込む操作です。</li>
+<li><strong>Push</strong>　手元に記録した変更を GitHub などの共有先へ送る操作です。</li>
+<li><strong>Conflict</strong>　複数の変更を自動でまとめられず、人が内容を確認する必要がある状態です。</li>
+<li><strong>NullReferenceException</strong>　使おうとした相手が設定されていないときなどに出るエラーです。</li>
+<li><strong>.meta</strong>　Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。</li>
+<li><strong>Git LFS</strong>　大きな画像や音声などを別に保管し、Git から管理できる仕組みです。</li>
+</ul>
+</details>
+
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>最初に見る場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub にプロジェクトを追加できない／Editor が見つからない</td>
+<td><a href="#Unity-Git-Troubleshooting/unity-hub-%E3%81%A7%E9%96%8B%E3%81%91%E3%81%AA%E3%81%84">Unity Hub で開けない</a></td>
+</tr>
+<tr>
+<td>Play が始まらない／<mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark> に <mark title="取り付けたはずのプログラムを Unity が読み込めない状態です。">Missing Script</mark> が出る</td>
+<td><a href="#Unity-Git-Troubleshooting/console-%E3%81%AB%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%8C%E5%87%BA%E3%82%8B"><mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> にエラーが出る</a></td>
+</tr>
+<tr>
+<td>動かない／キーやゲームパッドに反応しない</td>
+<td><a href="#Unity-Git-Troubleshooting/%E5%85%A5%E5%8A%9B%E3%81%97%E3%81%A6%E3%82%82%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84">入力しても動かない</a></td>
+</tr>
+<tr>
+<td>画像・モデル・音声が開けない／空に見える</td>
+<td><a href="#Unity-Git-Troubleshooting/%E7%B4%A0%E6%9D%90%E3%81%8C%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84">素材が表示されない</a></td>
+</tr>
+<tr>
+<td><mark title="プロジェクトを変更履歴ごと自分の PC にコピーする操作です。">Clone</mark>・<mark title="共有先の変更を取得し、今の作業に取り込む操作です。">Pull</mark>・<mark title="手元に記録した変更を GitHub などの共有先へ送る操作です。">Push</mark> が止まる／<mark title="複数の変更を自動でまとめられず、人が内容を確認する必要がある状態です。">Conflict</mark> が出る</td>
+<td><a href="#Unity-Git-Troubleshooting/git-%E3%81%A7%E6%AD%A2%E3%81%BE%E3%81%A3%E3%81%9F">Git で止まった</a></td>
+</tr>
+<tr>
+<td>自分で原因を絞れない</td>
+<td><a href="#Unity-Git-Troubleshooting/%E7%9B%B8%E8%AB%87%E3%81%99%E3%82%8B%E3%81%A8%E3%81%8D">相談するとき</a></td>
+</tr>
+</tbody>
+</table>
+
+<h2>例　最初の赤い行を解決する</h2>
+
+<p>CS1002 が出たら Console の行をダブルクリックします。<br>
+<code>int hp = 3</code> で終わっていたら末尾に ; を足し、保存して再生できるか確認します。</p>
+
+<p>再生後に NullReferenceException が出る場合は、<a href="#Unity-Errors">行番号と未設定の欄を探す手順</a>で原因を絞ります。</p>
+
+<h2><a name="unity-hub-で開けない"></a>Unity Hub で開けない</h2>
+
+<p>フォルダー名はプロジェクトによって変わります。<br>
+<img src="diagrams/unity-root.png" width="1280" height="600" alt="MyGame の直下に Assets、Packages、ProjectSettings が並ぶ例では、MyGame を選ぶ。" /></p>
+
+<ol>
+<li>Hub の <strong>Projects → Add</strong> で、<code>Assets</code>・<code>Packages</code>・<code>ProjectSettings</code> が直接入っているフォルダーを選びます。<br>
+Roll-a-Ball はリポジトリの中の <code>Roll-a-Ball/</code> が Unity プロジェクトです。</li>
+<li><code>ProjectSettings/ProjectVersion.txt</code> の <code>m_EditorVersion</code> を読み、Hub の <strong>Installs</strong> に同じバージョンがあるか確認します。</li>
+<li>初回はインポートが終わってから Console を確認します。<br>
+一部のビルド対象がない場合は、Editor のバージョンと必要なビルドモジュールを照合します。</li>
+</ol>
+
+<p><a href="#Team-Setup">実装を始めるまで</a></p>
+
+<h2><a name="console-にエラーが出る"></a>Console にエラーが出る</h2>
+
+<ul>
+<li><code>error CS…</code> がある場合は、Console の最初のコンパイルエラーを開き、ファイル名と行番号を確認します。<br>
+クラス名・ファイル名・不足しているパッケージの順に、メッセージに関係する箇所を確認します。</li>
+<li><mark title="使おうとした相手が設定されていないときなどに出るエラーです。"><code>NullReferenceException</code></mark> は、エラーを出した行の参照をたどります。<br>
+Inspector の未割り当て、Component の付け先、破棄済みのオブジェクトを確かめます。</li>
+<li><strong>Missing Script</strong> が出た場合は、先にコンパイルエラーを解消します。<br>
+残る場合は、そのスクリプトと <mark title="Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。"><code>.meta</code></mark> の移動・削除履歴を確認します。</li>
+</ul>
+
+<p><a href="#Script-Reference-Unity/%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%81%A8%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">Unity 共通のデバッグと動作確認</a></p>
+
+<h2><a name="入力しても動かない"></a>入力しても動かない</h2>
+
+<ol>
+<li>Play 中に <strong>Game</strong> ビューにフォーカスがあるか確認します。</li>
+<li><strong>Player Input</strong> の <strong>Actions</strong> と <strong>Default Map</strong> を確認します。<br>
+入力したい Move や Jump が有効な Action Map にあるか、キーボードまたはゲームパッドの Binding があるかを見ます。</li>
+<li>入力値は変わるのに動かない場合は、移動スクリプトの有効状態と参照先を確認します。<br>
+Rigidbody を使う場合は、Body Type や位置の固定設定も確認します。</li>
+</ol>
+
+<p><a href="#Script-Reference-Unity/input-system-%E3%81%A7%E7%A7%BB%E5%8B%95%E3%82%92%E8%A9%A6%E3%81%99">Unity 共通の Input System の動作例</a></p>
+
+<h2><a name="素材が表示されない"></a>素材が表示されない</h2>
+
+<ul>
+<li>PNG などがテキストのように見え、内容が <code>version https://git-lfs.github.com/spec/v1</code> で始まる場合は、実体の代わりに <mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark> のポインターが取得されています。<br>
+リポジトリのルートで <code>git lfs version</code> と <code>git lfs ls-files</code> を確認し、Git LFS が利用できる状態なら <code>git lfs pull</code> で実体を取得します。</li>
+<li>Project では見えるのにシーンに出ない場合は、各 Component の参照、インポート設定、表示順を確認します。<br>
+Tilemap のサイズが合わない場合は Sprite の <strong>Pixels Per Unit</strong> と Grid のセルサイズを見ます。</li>
+</ul>
+
+<p><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage">Git LFS の公式ガイド</a> · <a href="#Unity-Tilemap">Tilemap のタイルサイズを直す</a></p>
+
+<h2><a name="git-で止まった"></a>Git で止まった</h2>
+
+<table>
+<thead>
+<tr>
+<th>表示や状況</th>
+<th>確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>リポジトリが見つからない、認証に失敗する</td>
+<td>ブラウザーで対象 URL を開き、SourceTree と同じアカウントに閲覧権限があるか確認。</td>
+</tr>
+<tr>
+<td>Push が先行コミットを理由に拒否される</td>
+<td>作業ブランチ、相手側の差分、未コミットの変更を確認してから、チームの取り込み手順に従う。</td>
+</tr>
+<tr>
+<td>Conflict が出た</td>
+<td>ファイル名と担当を共有。<br>
+Scene・Prefab は双方の意図を確認してから解消し、Unity で開き直して動作を確認する。</td>
+</tr>
+</tbody>
+</table>
+
+<p><a href="#GitHub-SourceTree">GitHub と SourceTree の基本</a> · <a href="#Team-Scene-Prefab-Workflow">Scene・Prefab・.meta の共同編集</a></p>
+
+<h2><a name="相談するとき"></a>相談するとき</h2>
+
+<ul>
+<li>プロジェクト名、ブランチまたはコミット、Unity のバージョン。</li>
+<li>開いたシーンと、エラーが出る直前の手順。</li>
+<li>最初のエラー全文と、すでに試したこと。</li>
+<li>必要に応じて Console や Inspector の画面。<br>
+共有前に、認証情報、個人名を含むローカルパス、公開できない素材が写っていないか確認します。</li>
+</ul>

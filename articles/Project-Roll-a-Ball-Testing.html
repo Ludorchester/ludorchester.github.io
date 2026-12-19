@@ -1,0 +1,108 @@
+<h1>Roll-a-Ball の制作支援・検証・ビルド</h1>
+
+<p><a href="#Project-Roll-a-Ball">Roll-a-Ball の事例トップ</a></p>
+
+<details>
+<summary>用語の意味を確認する（7語）</summary>
+<ul>
+<li><strong>Scene View</strong>　ゲームの世界を見ながら、物の位置や向きを編集する画面です。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+<li><strong>グリッド</strong>　物の位置をそろえやすくするための格子状の目印です。</li>
+<li><strong>デバッグ</strong>　プログラムが思いどおりに動かない原因を探して直す作業です。</li>
+<li><strong>CI</strong>　変更を重ねるたびに、テストなどを自動で行って問題を早く見つける仕組みです。</li>
+<li><strong>ビルド</strong>　ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。</li>
+<li><strong>WebGL</strong>　ブラウザー上で立体的な画面などを描くための技術です。</li>
+</ul>
+</details>
+
+<h2>Unity 内で作ったチーム用ツール</h2>
+
+<table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>助けた工程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block Builder</td>
+<td><mark title="ゲームの世界を見ながら、物の位置や向きを編集する画面です。">Scene View</mark> で <mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark> を<mark title="物の位置をそろえやすくするための格子状の目印です。">グリッド</mark>に沿って配置・削除する。<br>
+ホットバー、Undo／Redo があり、後に配置済みブロックを拾うスポイトや 90 度回転を追加。<br>
+ステージを組み立てる人が Editor 上で位置や向きを調整できる。<br>
+<a href="https://github.com/R-production004682/Roll-a-Ball/pull/169">初版 PR #169</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/187">操作改善 PR #187</a></td>
+</tr>
+<tr>
+<td><mark title="プログラムが思いどおりに動かない原因を探して直す作業です。">デバッグ</mark>ツール</td>
+<td>F12 のメニューでテストデータを準備し、保存データの初期化やコイン付与を行う。<br>
+初回起動や所持金に応じた挙動を繰り返し確認できる。<br>
+<a href="https://github.com/Ludorchester/Roll-a-Ball/wiki/%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%83%84%E3%83%BC%E3%83%AB">プロジェクト Wiki のデバッグ手順</a></td>
+</tr>
+</tbody>
+</table>
+
+<h2>編集中と統合後の確認</h2>
+
+<p>機能単体は用途別のテスト用シーンで確認し、統合後は本番用シーンでプレイヤー操作・画面遷移・復帰などの組み合わせを確認しました。<br>
+たとえば UI を統一した PR では、タイトルからの遷移、ポーズ中の設定操作、環境音の調整、2 種類の解像度での表示を確認したと記録しています。<br>
+GitHub Actions には書式と <code>.meta</code> の検査を設定し、プレイ時の確認手順は各 PR に添付しました。</p>
+
+<p><a href="#Team-GitHub-Actions"><mark title="変更を重ねるたびに、テストなどを自動で行って問題を早く見つける仕組みです。">CI</mark> と <code>.meta</code> チェックの実行範囲</a></p>
+
+<details>
+<summary>当時の記録と関連資料（3件）</summary>
+<ul>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/tree/master/Roll-a-Ball/Assets/Scenes/TestScene">テストシーン一覧</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/213">UI の確認記録 PR #213</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/tree/master/.github/workflows">Actions の設定</a></li>
+</ul>
+</details>
+
+<p>別の制作で同じように確認する場合は、<a href="#Team-Playtest-Checklist">プレイテストと PR の確認チェックリスト</a>を使えます。</p>
+
+<h2>Windows とブラウザーでプレイを共有</h2>
+
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>確認方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Unity の <strong>Tools → Roll-a-Ball → Build Windows</strong> から 64 ビット・1920 × 1080 の<mark title="ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。">ビルド</mark>を作成。<br>
+標準の出力先は <code>Roll-a-Ball/Builds/Windows/</code>。</td>
+</tr>
+<tr>
+<td>ブラウザー</td>
+<td><strong>Tools → Roll-a-Ball → Build </strong><mark title="ブラウザー上で立体的な画面などを描くための技術です。">WebGL</mark><strong> and Publish</strong> から WebGL を生成。<br>
+Git と GitHub CLI で公開用の <code>webgl-builds</code> ブランチへ転送し、GitHub Pages で配信する。</td>
+</tr>
+<tr>
+<td>プレイ URL の通知</td>
+<td>公開ページとビルド情報の到達を確認してから、ローカル PowerShell で Discord の指定ロールに URL を通知する。</td>
+</tr>
+</tbody>
+</table>
+
+<p>当初の転送方式で大きなファイルの送信に失敗したため、公開専用の Git 作業領域から実行用の出力を送る方式に変更しました。<br>
+修正 PR には、移行前の環境で Pages の実デプロイと Discord のテスト通知に成功した記録があります。</p>
+
+<details>
+<summary>当時の記録と関連資料（3件）</summary>
+<ul>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/202">ビルド導入 PR #202</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/216">転送と通知の修正 PR #216</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/5d03eaa90ec043d9c4e01b97d527993dfd43a1de/Docs/WebGLPublishing.md">WebGL の公開と通知の操作手順</a></li>
+</ul>
+</details>
+
+<h2>環境ごとに同じ操作を比べる</h2>
+
+<p>例として開始、移動、落下、再開の順番をそろえます。<br>
+ブラウザーだけ反応しなければ、まずゲーム画面をクリックしてから同じキーを試します。</p>
+
+<p>図解　同じ操作を三つの環境で確かめる。<br>
+<img src="diagrams/case-build.png" width="1280" height="600" alt="同じ操作を三つの環境で確かめる。最初に違いが出た環境と操作を記録する。" /></p>

@@ -1,0 +1,46 @@
+"""Build the offline-capable article index. Run with Python 3.10+."""
+import json
+import re
+from pathlib import Path
+from urllib.parse import unquote
+from html import unescape
+
+root = Path(__file__).resolve().parent
+site = root / "docs"
+pages = json.loads((root / "articles.json").read_text(encoding="utf8"))
+entries = {}
+anchors = {}
+targets = []
+images = set()
+sections = ["common", "design", "engineering", "art", "sound", "projects", "planning", "tools"]
+
+for slug, label, section in pages:
+    if slug in entries or not re.fullmatch(r"[A-Za-z0-9-]+", slug):
+        raise ValueError(slug)
+    source = (root / "articles" / (slug + ".html")).read_text(encoding="utf8")
+    title = re.match(r"<h1>([^<]+)</h1>", source)
+    if not title or "Ludorchester/dev-wiki/wiki" in source:
+        raise ValueError("Invalid title or legacy link in " + slug)
+    body = source[title.end():].strip()
+    anchors[slug] = set(re.findall(r'<a name="([^"]+)"', body))
+    entries[slug] = dict(title=unescape(title[1]), label=label, cat=sections.index(section), body=body)
+    for href in re.findall(r'href="([^"]+)"', body):
+        if href.startswith("#"):
+            targets.append((slug, href[1:]))
+        elif not href.startswith("https://"):
+            raise ValueError((slug, href))
+    for image in re.findall(r'<img src="([^"]+)"', body):
+        if not re.fullmatch(r"(?:diagrams|images)/[\w.-]+\.png", image) or not (site / image).is_file():
+            raise ValueError((slug, image))
+        images.add(image)
+
+for slug, target in targets:
+    key, _, part = target.partition("/")
+    if key not in entries and key != "Home" and not re.fullmatch(r"s[0-7]", key):
+        raise ValueError((slug, target))
+    if part and unquote(part) not in anchors[key]:
+        raise ValueError((slug, target))
+
+data = json.dumps(entries, ensure_ascii=False, indent=1)
+(site / "library.js").write_bytes(("const library=" + data + ";\n").encode())
+print(len(entries), "articles,", len(targets), "internal links,", len(images), "images")

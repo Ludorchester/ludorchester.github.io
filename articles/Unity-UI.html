@@ -1,0 +1,60 @@
+<h1>画面の隅に得点を置き、ボタンで増やす</h1>
+
+<p><mark title="文字やボタンをまとめて配置する面です。">Canvas</mark> 上に <mark title="文字の形や大きさを調整して画面に表示する仕組みです。">TextMeshPro</mark> の文字を置き、<mark title="画面サイズが変わったときに位置の基準になる点や範囲です。">アンカー</mark> で位置を決めます。</p>
+
+<details>
+<summary>用語の意味を確認する（8語）</summary>
+<ul>
+<li><strong>Canvas</strong>　文字やボタンをまとめて配置する面です。</li>
+<li><strong>TextMeshPro</strong>　文字の形や大きさを調整して画面に表示する仕組みです。</li>
+<li><strong>アンカー</strong>　画面サイズが変わったときに位置の基準になる点や範囲です。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Transform</strong>　位置、角度、大きさを記録する部品です。</li>
+<li><strong>Pivot</strong>　位置や回転の基準になる、物の中の点です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Input System</strong>　キーボードなどの操作を読み取る Unity の仕組みです。</li>
+</ul>
+</details>
+
+<h2>画面の横幅を変えて試す</h2>
+
+<p><mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> を右クリックして UI → Text - TextMeshPro を選び、初回は Import TMP Essentials を押します。<br>
+Canvas の下の文字を Score と名付けます。<br>
+Score の Rect <mark title="位置、角度、大きさを記録する部品です。">Transform</mark> で Anchor Presets を開き、Shift と Alt（Mac は Option）を押しながら左上の一点を選びます。<br>
+<mark title="位置や回転の基準になる、物の中の点です。">Pivot</mark> が X 0、Y 1 になったら Pos X を 30、Pos Y を −30、幅を 320、高さを 80 にします。</p>
+
+<p>図解　画面の左上から同じ距離に得点を置く。<br>
+<img src="diagrams/score-anchor.png" width="1280" height="600" alt="画面の左上から同じ距離に得点を置く。Anchor と Pivot を左上にそろえ、右に 30、下に 30 ずらす。" /></p>
+
+<p>文字を 0 / 3 にして Game ビュー上部で 4:3 と 16:9 を切り替えます。<br>
+左上からの余白が保たれたら成功です。<br>
+中央に寄るなら Anchor と Pivot の両方を見ます。</p>
+
+<h2>ボタンのクリックをつなぐ</h2>
+
+<p>Canvas を右クリックして UI → Button - TextMeshPro を作り、中央に置きます。<br>
+<mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で ScoreButton を作り、保存後に Canvas へドラッグします。</p>
+
+<p><strong>完成コード</strong>　ScoreButton.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using TMPro;&#10;
+public sealed class ScoreButton : MonoBehaviour
+{
+    [SerializeField] private TMP_Text label;
+    private int count;&#10;
+    public void AddPoint()
+    {
+        count = Mathf.Min(count + 1, 3);
+        label.text = count + &quot; / 3&quot;;
+    }
+}
+</code></pre>
+
+<p>Canvas の Label 欄に Score を入れます。<br>
+Button の On Click () の ＋ を押し、空欄に Canvas を入れ、No Function → ScoreButton → AddPoint() を選びます。</p>
+
+<p>再生して一回押すごとに数字が増え、四回目も 3 / 3 で止まれば成功です。<br>
+反応しないときは Hierarchy の EventSystem が一つだけあり、<mark title="キーボードなどの操作を読み取る Unity の仕組みです。">Input System</mark> 利用時は Input System UI Input Module が付いているか確認します。</p>
+
+<p>次に試す　<a href="#Unity-Scenes">ボタンで場面を切り替える</a>　／　<a href="#Home">ホームに戻る</a></p>

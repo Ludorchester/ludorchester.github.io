@@ -1,0 +1,59 @@
+<h1>ScriptableObject でコインの点数を共有する</h1>
+
+<p><mark title="設定などを独立したデータとして保存できる Unity の型です。">ScriptableObject</mark> を使い、二つの物から同じ設定を読みます。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>ScriptableObject</strong>　設定などを独立したデータとして保存できる Unity の型です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>GameObject</strong>　場面に置く物の基本単位です。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+</ul>
+</details>
+
+<h2>設定の種類を作る</h2>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> に CoinSettings.cs を作ります。<br>
+このファイルは物に付けず、設定ファイルを作るために使います。</p>
+
+<p><strong>完成コード</strong>　CoinSettings.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[CreateAssetMenu(menuName = &quot;Practice/Coin Settings&quot;)]
+public sealed class CoinSettings : ScriptableObject
+{
+    public int points = 5;
+}
+</code></pre>
+
+<p>保存して Unity に戻り、Assets → Create → Practice → Coin Settings で Gold を作ります。</p>
+
+<p>図解　同じ設定を二つのコインから読む。<br>
+<img src="diagrams/shared-data.png" width="1280" height="600" alt="同じ設定を二つのコインから読む。Gold の値を一度変えると、次の再生で両方が 8 を読む。" /></p>
+
+<h2>二つの物から読む</h2>
+
+<p>Assets の Create → Scripting → MonoBehaviour Script で ReadCoin を作り、保存後に 空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
+
+<p><strong>完成コード</strong>　ReadCoin.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class ReadCoin : MonoBehaviour
+{
+    [SerializeField] private CoinSettings settings;&#10;
+    private void Start()
+    {
+        if (settings != null) Debug.Log(settings.points, this);
+    }
+}
+</code></pre>
+
+<p>Inspector の Settings 欄に Project の Gold を入れてから物を複製します。<br>
+<mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> の Collapse をオフにし、再生して 5 が二行出ることを確かめます。</p>
+
+<p>停止して Gold の Points を 8 に変えると次は両方が 8 です。<br>
+出ない場合はそれぞれの Settings を確認します。<br>
+プレイヤーごとの進行記録は共通設定と分けましょう。</p>
+
+<p>次に試す　<a href="#Unity-Save">進行記録を残す</a>　／　<a href="#Home">ホームに戻る</a></p>

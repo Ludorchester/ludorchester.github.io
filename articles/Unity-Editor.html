@@ -1,0 +1,108 @@
+<h1>Unity Editor の画面と基本操作</h1>
+
+<p><a href="#Unity-Windows">Windows</a> または <a href="#Unity-macOS">macOS</a> のセットアップが終わった方向けです。<br>
+ゲームを組み立てる <mark title="ゲームの世界を見ながら、物の位置や向きを編集する画面です。">Scene View</mark> と、プレイヤーに見える <mark title="ゲームのカメラを通して、プレイヤーにどう見えるかを確かめる画面です。">Game View</mark> の違いを押さえます。</p>
+
+<details>
+<summary>用語の意味を確認する（9語）</summary>
+<ul>
+<li><strong>Scene View</strong>　ゲームの世界を見ながら、物の位置や向きを編集する画面です。</li>
+<li><strong>Game View</strong>　ゲームのカメラを通して、プレイヤーにどう見えるかを確かめる画面です。</li>
+<li><strong>Hierarchy</strong>　今開いているシーンにある物を、親子関係が分かる一覧で表示する画面です。</li>
+<li><strong>Scene</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>GameObject</strong>　キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>スクリプト</strong>　ゲームの動きやルールを命令として書いたプログラムです。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+<li><strong>Console</strong>　プログラムのメッセージや、警告、エラーが表示される画面です。</li>
+</ul>
+</details>
+
+<p><img src="images/d99691a2-6f99-40b0-8ba1-d77c5caec440.png" width="1919" height="1079" alt="Unity Editor の全体像。Hierarchy、Scene、Game、Inspector、Project、Console、再生操作の位置を番号で示しています。" /></p>
+
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>場所</th>
+<th>何をするところか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><mark title="今開いているシーンにある物を、親子関係が分かる一覧で表示する画面です。">Hierarchy</mark></td>
+<td>開いている <mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark> 内の <mark title="キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。">GameObject</mark> を一覧で確認します。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Scene View</td>
+<td>ゲームの世界を編集し、ものを配置します。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Game View</td>
+<td>カメラからプレイヤーに見える画面を確認します。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark></td>
+<td>選んだ GameObject やファイルの設定を確認・編集します。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Project</td>
+<td>画像、<mark title="ゲームの動きやルールを命令として書いたプログラムです。">スクリプト</mark>、<mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark> などの素材を探します。</td>
+</tr>
+<tr>
+<td>6</td>
+<td><mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark></td>
+<td>ログ、警告、エラーを確認します。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>再生操作</td>
+<td>ゲームの実行、一時停止、停止を行います。</td>
+</tr>
+</tbody>
+</table>
+
+<p>タブはドラッグすると配置を変えられます。<br>
+配置を戻すには、Editor 上部のレイアウトメニュー、または <strong>Window → Layouts</strong> を確認します。</p>
+
+<h2>Scene View で配置する</h2>
+
+<ul>
+<li>ホイールを回すと、表示を拡大・縮小できます。</li>
+<li>ホイールを押してドラッグすると、表示を平行移動できます。</li>
+<li>右ボタンを押してドラッグすると、3D の視点を回転できます。</li>
+<li>右ボタンを押しながら <strong>W・A・S・D</strong> を押すと 3D の Scene 内を移動できます。</li>
+<li>GameObject を選び、<strong>F</strong> を押すと対象に視点を合わせられます。</li>
+</ul>
+
+<p>キャラクターや床の位置・角度・大きさを調整するときは、Scene View で対象を選びます。</p>
+
+<h2>Game View で見え方を確認する</h2>
+
+<p><strong>Play</strong> を押すと、カメラが捉えた見え方を Game View で確認できます。<br>
+何も映らない場合は、シーン内のカメラの位置・向き・撮影範囲を確認します。<br>
+Game View 上部で画面比率を切り替え、16:9 やスマートフォンの縦画面を比較できます。</p>
+
+<h2>再生、停止、保存</h2>
+
+<p><strong>Play</strong> をもう一度押すと再生を終了します。<br>
+途中で停止して状態を調べる場合は <strong>Pause</strong> を使います。<br>
+Play 中に動かした GameObject の位置や回転などは、通常、停止すると元に戻ります。<br>
+残したい編集は Play を止めてから Scene に適用して保存します。</p>
+
+<h2>実習　箱を置いて保存する</h2>
+
+<p>再生を停止して Hierarchy を右クリックし、3D Object → Cube を選びます。<br>
+Scene 上で F を押し、選択した箱を画面中央に映します。</p>
+
+<p>Inspector の Transform で Position X を 2、Rotation Y を 45、Scale Y を 2 にします。<br>
+右へ動き、斜めを向いた縦長の箱になります。</p>
+
+<p>File → Save で保存し、Cube を選んで Edit → Delete で消します。<br>
+Edit → Undo で戻し、保存し直します。<br>
+次は<a href="#Unity-Objects">箱の部品を一つずつ調べます</a>。</p>

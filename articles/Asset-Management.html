@@ -1,0 +1,123 @@
+<h1>GitHub と Google Drive の使い分け</h1>
+
+<p>ゲームを再現するために必要なデータは GitHub へ置きます。<br>
+編集用の原本や共有資料は Google Drive で管理します。</p>
+
+<details>
+<summary>用語の意味を確認する（7語）</summary>
+<ul>
+<li><strong>Git LFS</strong>　大きな画像や音声などを別に保管し、Git から管理できる仕組みです。</li>
+<li><strong>Scene</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+<li><strong>Material</strong>　物の表面の色や質感などをまとめた設定です。</li>
+<li><strong>API キー</strong>　外部のサービスが利用者やアプリを識別するために発行する文字列です。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>.meta</strong>　Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。</li>
+</ul>
+</details>
+
+<table>
+<thead>
+<tr>
+<th>データ</th>
+<th>置き場所</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ゲームで実際に使うデータ</td>
+<td>GitHub。<br>
+必要に応じて <mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark> を使います。</td>
+<td>書き出した PNG・FBX・WAV、<mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark>、<mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark>、<mark title="物の表面の色や質感などをまとめた設定です。">Material</mark></td>
+</tr>
+<tr>
+<td>制作用の原本・資料</td>
+<td>チームの Google Drive フォルダーです。</td>
+<td>PSD、AI、Blender ファイル、企画書、参考画像、動画、議事録</td>
+</tr>
+<tr>
+<td>認証情報や共有できないデータ</td>
+<td>どちらにも置きません。</td>
+<td><mark title="外部のサービスが利用者やアプリを識別するために発行する文字列です。">API キー</mark>、パスワード、秘密鍵、個人情報、ライセンスで共有できない素材</td>
+</tr>
+</tbody>
+</table>
+
+<h2>素材を作成して取り込む流れ</h2>
+
+<p>キャラクターの絵を修正するときの例です。<br>
+<img src="diagrams/asset-exports.png" width="1280" height="600" alt="編集用の PSD は Google Drive へ、書き出した PNG は Unity に取り込み、対応する .meta と一緒に GitHub へ送る。" /></p>
+
+<ol>
+<li>PSD や Blender などで制作し、編集できる元データを Google Drive に置きます。</li>
+<li>PNG・FBX・WAV など、ゲームが使う形式に書き出します。</li>
+<li>作業前に Pull し、作業ブランチを作ります。<br>
+Scene、Prefab、Map は先に担当を共有します。</li>
+<li>書き出した素材を Unity に取り込み、使われる画面やシーンで実際に確認します。</li>
+<li>差分を確認して Commit・Push し、<mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> に変更内容と影響する画面を書きます。</li>
+</ol>
+
+<h2>納品前のチェック</h2>
+
+<p>作業ブランチへ追加する前に、素材を使う画面やシーンを開いて確認します。<br>
+PR には、確認した箇所と素材の出所を書きます。</p>
+
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>書き出し時にそろえるもの</th>
+<th>Unity で見るところ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNG・UI 画像</td>
+<td>必要な解像度、透過の有無、命名</td>
+<td>Sprite のインポート設定、UI の表示範囲。<br>
+タイルや Sprite が揃わないときは Pixels Per Unit と Grid を確認。</td>
+</tr>
+<tr>
+<td>FBX・3D モデル</td>
+<td>スケール、前向き、ピボットの位置、必要なテクスチャ</td>
+<td>Unity 上のサイズと向き、Material の参照、Prefab に配置した位置。</td>
+</tr>
+<tr>
+<td>WAV などの音声</td>
+<td>用途が分かるファイル名、短い無音部分、ループで使うか</td>
+<td>実際のシーンで鳴るか、音量バランス、ループ境界に不自然な切れ目がないか。</td>
+</tr>
+<tr>
+<td>外部素材</td>
+<td>入手元、ライセンス、必要なクレジット</td>
+<td>リポジトリの閲覧範囲で共有できることと、指定の表記が入っていること。</td>
+</tr>
+</tbody>
+</table>
+
+<p>作業用の原本と Unity に入れた書き出し素材は、PR で区別できる名前と説明にします。<br>
+Unity に追加したファイルは、対応する <mark title="Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。"><code>.meta</code></mark> と一緒に差分を確認します。</p>
+
+<p><a href="#Team-Scene-Prefab-Workflow">Scene・Prefab・.meta の共同編集</a> · <a href="#Unity-Tilemap">Tilemap のタイルサイズを直す</a></p>
+
+<h2>運用のポイント</h2>
+
+<ul>
+<li>GitHub のクローン先は、Google Drive や OneDrive の同期フォルダーの外に置きます。</li>
+<li>同じファイルの正本を GitHub と Drive の両方で管理しないようにします。</li>
+<li>「最終」「最終2」とファイルを増やす前に、チームの命名ルールを確認します。</li>
+<li>Git LFS には容量と転送量の制限があります。<br>
+対象形式はチームのルールを確認します。</li>
+<li>保存先やライセンスが曖昧な素材は、アップロード前に相談します。</li>
+</ul>
+
+<p><a href="#GitHub-SourceTree">GitHub と SourceTree の作業手順へ</a></p>
+
+<h2>例　コイン画像を渡す</h2>
+
+<p>例として編集用の Coin.psd は Drive の制作素材フォルダー、ゲーム用の Coin.png は Unity の Assets/Art/Items に置きます。<br>
+実際の場所はチームの命名規則に合わせます。</p>
+
+<p>Unity で表示と透明部分を確認し、Coin.png と Coin.png.meta を一緒に提出します。<br>
+新しいフォルダーを作った場合はフォルダーの .meta も含めます。</p>

@@ -1,0 +1,34 @@
+<h1>Profiler で重い一瞬を調べる</h1>
+
+<p><mark title="処理にかかった時間や使ったメモリを測る道具です。">Profiler</mark> で、一つの <mark title="画面を一度描き直す単位です。">フレーム</mark> にどれだけ時間がかかったかを測ります。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>Profiler</strong>　処理にかかった時間や使ったメモリを測る道具です。</li>
+<li><strong>フレーム</strong>　画面を一度描き直す単位です。</li>
+<li><strong>CPU</strong>　プログラムの命令を実行する装置です。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+</ul>
+</details>
+
+<h2>操作の前後を比べる</h2>
+
+<p>Window → Analysis → Profiler を開き、計測先を Play Mode にします。<br>
+<mark title="プログラムの命令を実行する装置です。">CPU</mark> Usage を表示して録画をオンにし、ゲームを再生します。</p>
+
+<p>静止したまま数秒待ち、コインを取るなど気になる操作を一度だけ行って録画を止めます。<br>
+グラフの山とその前の平らな部分を順に選び、下の <mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> の Time ms を比べます。</p>
+
+<h2>数字を記録する</h2>
+
+<p>例として通常が 10 ms、拾った瞬間が 24 ms なら差は 14 ms です。<br>
+60 回毎秒を目指すと一回の目安は 1000 ÷ 60 で約 16.7 ms です。</p>
+
+<p>山の中で時間が長い処理を開き、同じ操作で三回再現するかを見ます。<br>
+待ち時間や Editor 自身の処理も含まれるので、山だけで原因は決められません。</p>
+
+<p>グラフが動かなければ録画ボタンと対象を確認します。<br>
+配布先での判断には Development Build と Autoconnect Profiler を使い、対象端末で再測定します。</p>
+
+<p><a href="#Home">ホームに戻る</a></p>

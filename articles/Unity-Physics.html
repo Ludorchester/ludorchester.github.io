@@ -1,0 +1,55 @@
+<h1>床で止まる物と通り抜ける物</h1>
+
+<p><mark title="物が触れたかどうかを調べるための形です。">Collider</mark> は当たり判定の形、<mark title="重力や力を使って物を動かす部品です。">Rigidbody</mark> は重力などで動く側に付ける部品です。<br>
+二つの設定を一つずつ変えて試します。</p>
+
+<details>
+<summary>用語の意味を確認する（7語）</summary>
+<ul>
+<li><strong>Collider</strong>　物が触れたかどうかを調べるための形です。</li>
+<li><strong>Rigidbody</strong>　重力や力を使って物を動かす部品です。</li>
+<li><strong>Trigger</strong>　物を通しながら出入りを検知する仕組みです。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+<li><strong>レイヤー</strong>　当たり判定などの対象を分けるグループです。</li>
+</ul>
+</details>
+
+<h2>同じ床で二回試す</h2>
+
+<p>空の 3D 場面で Cube の位置を (0, −0.5, 0)、Scale を (6, 1, 6) にします。<br>
+Sphere を (0, 2, 0) に置き、Add Component で Rigidbody を追加します。</p>
+
+<p>再生すると玉の中心が高さ約 0.5 で止まります。<br>
+停止し、床の Box Collider の Is <mark title="物を通しながら出入りを検知する仕組みです。">Trigger</mark> をオンにして再生します。<br>
+今度は通過します。<br>
+確認後は設定を戻します。</p>
+
+<p>図解　床の設定を変えると玉はどうなる？。<br>
+<img src="diagrams/trigger-floor.png" width="1280" height="600" alt="床の設定を変えると玉はどうなる？。床の Collider を残したまま、Is Trigger だけを切り替える。" /></p>
+
+<h2>通過したことを記録する</h2>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で FloorTest を作り、保存後に 床の Cube へドラッグします。</p>
+
+<p><strong>完成コード</strong>　FloorTest.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class FloorTest : MonoBehaviour
+{
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log(other.name);
+    }
+}
+</code></pre>
+
+<p>床をもう一度 Trigger にすると <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に Sphere と出ます。<br>
+何も出ない場合は両方の Collider と玉の Rigidbody を確かめます。<br>
+2D と 3D の部品は混ぜられません。</p>
+
+<p>さらに <mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> 上部で双方の <mark title="当たり判定などの対象を分けるグループです。">レイヤー</mark> を読み、Edit → Project Settings → Physics の Layer Collision Matrix で交点を確認します。<br>
+共有プロジェクトの全体設定を変える前に担当者に相談しましょう。</p>
+
+<p>次に試す　<a href="#First-Game">コインを拾う</a>　／　<a href="#Home">ホームに戻る</a></p>

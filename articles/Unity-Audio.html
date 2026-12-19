@@ -1,0 +1,48 @@
+<h1>BGM を繰り返し、効果音を一回鳴らす</h1>
+
+<p>音楽と効果音に別々の <mark title="音を出す場所と鳴らし方を決める部品です。">AudioSource</mark> を使うと、音量を別々に変えられます。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>AudioSource</strong>　音を出す場所と鳴らし方を決める部品です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Audio Listener</strong>　ゲーム内の音を聞く位置を決める部品です。</li>
+</ul>
+</details>
+
+<h2>再生開始と同時に音楽を流す</h2>
+
+<p>利用できる音楽と短い効果音の WAV を <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> に入れます。<br>
+<mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> で Create Empty を二回使い、Music と Effects にそれぞれ Audio Source を追加します。</p>
+
+<p>Music の Audio Resource（バージョンによっては AudioClip）に音楽を入れ、Play On Awake と Loop をオン、Volume を 0.2 にします。<br>
+Effects は Play On Awake をオフ、両方の Spatial Blend を 0 にします。</p>
+
+<h2>一秒後に効果音を重ねる</h2>
+
+<p>Assets の Create → Scripting → MonoBehaviour Script で PlayChime を作り、保存後に Effects へドラッグします。</p>
+
+<p><strong>完成コード</strong>　PlayChime.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class PlayChime : MonoBehaviour
+{
+    [SerializeField] private AudioClip chime;&#10;
+    private void Start()
+    {
+        Invoke(nameof(Ring), 1f);
+    }&#10;
+    private void Ring()
+    {
+        GetComponent&lt;AudioSource&gt;().PlayOneShot(chime);
+    }
+}
+</code></pre>
+
+<p>Effects を選び、Inspector の Chime に短い効果音を入れます。<br>
+再生して音楽が途切れず、一秒後に一度だけ効果音が重なれば成功です。<br>
+無音なら Game の消音ボタンと Main Camera の <mark title="ゲーム内の音を聞く位置を決める部品です。">Audio Listener</mark> が一つだけ有効かを確認します。</p>
+
+<p><a href="#Home">ホームに戻る</a></p>

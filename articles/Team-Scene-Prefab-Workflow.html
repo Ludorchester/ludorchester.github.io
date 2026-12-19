@@ -1,0 +1,110 @@
+<h1>Scene・Prefab・.meta の共同編集</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#s0">チーム開発</a> › <strong>Scene・Prefab・.meta の共同編集</strong></p>
+
+<p><mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark>、<mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark>、素材の<mark title="ある部品が、使う素材や別の部品を指定しているつながりです。">参照</mark>が壊れると、<mark title="変更前と変更後を比べたときの違いです。">差分</mark>が小さく見えても Unity 上で表示や動作が変わることがあります。<br>
+変更範囲を共有し、参照を保った状態で <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> に出す流れを整理します。</p>
+
+<details>
+<summary>用語の意味を確認する（9語）</summary>
+<ul>
+<li><strong>Scene</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+<li><strong>参照</strong>　ある部品が、使う素材や別の部品を指定しているつながりです。</li>
+<li><strong>差分</strong>　変更前と変更後を比べたときの違いです。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>ブランチ</strong>　他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。</li>
+<li><strong>Override</strong>　ひな形から配置した一つの物だけに加えた、元の設定との違いです。</li>
+<li><strong>.meta</strong>　Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。</li>
+<li><strong>GUID</strong>　ファイル名が変わっても Unity が同じ素材だと見分けるための識別子です。</li>
+</ul>
+</details>
+
+<h2>例　置き場所だけ変えるつもりだったら</h2>
+
+<p>一つの木箱を右にずらした後、Scene と木箱の Prefab が両方とも差分に出たら、提出前に止まります。<br>
+Overrides を開き、全体へ反映した設定がないか確認します。</p>
+
+<p>他の配置に影響していれば担当者と修正範囲を決めます。<br>
+迷うときは<a href="#Unity-Prefab">練習用の木箱二つで反映範囲を試します</a>。</p>
+
+<h2>作業を始める前</h2>
+
+<ol>
+<li>自分の作業<mark title="他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。">ブランチ</mark>を作り、変更する Scene と Prefab をチームに共有します。</li>
+<li>見た目と挙動を独立した Prefab や検証用シーンで試せる場合は、そこで先に確認します。</li>
+<li>本番シーンへ反映するタイミングを決め、他のメンバーが同じ Scene を編集している場合は差分の取り込み順を合わせます。</li>
+</ol>
+
+<h2>変更する対象を選ぶ</h2>
+
+<p>同じ箱を三つ置いた場面で比べます。<br>
+<img src="diagrams/prefab-scope.png" width="1280" height="600" alt="Scene で中央の箱を動かすとその箱だけが移動し、Prefab の色を変えると色を個別設定していない箱すべてに反映される。" /></p>
+
+<table>
+<thead>
+<tr>
+<th>変更したいもの</th>
+<th>編集する場所</th>
+<th>確認する差分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ステージ上の1個だけ位置を変える</td>
+<td>Scene 内の Prefab インスタンス</td>
+<td>Scene の差分と、位置などの <mark title="ひな形から配置した一つの物だけに加えた、元の設定との違いです。">Override</mark>。</td>
+</tr>
+<tr>
+<td>同じ種類のオブジェクト全体を変更する</td>
+<td>Prefab アセット</td>
+<td>Prefab の差分と、それを使う別シーンへの影響。</td>
+</tr>
+<tr>
+<td>一部の派生形だけ挙動や外見を変える</td>
+<td>チームが使っている Prefab Variant や個別設定</td>
+<td>元の Prefab、差分を持つ派生形、参照している Scene。</td>
+</tr>
+<tr>
+<td>素材・スクリプトを移動または改名する</td>
+<td>Unity の Project ウィンドウ</td>
+<td>ファイルと対応する <mark title="Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。"><code>.meta</code></mark> の変更。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>.meta と参照を守る</h2>
+
+<p>Unity の <code>.meta</code> には、アセットの識別に使う <mark title="ファイル名が変わっても Unity が同じ素材だと見分けるための識別子です。">GUID</mark> と、インポートの設定が入っています。<br>
+同じ素材をインポートし直して別の GUID が付くと、既存の Scene や Prefab が元の参照を解決できなくなります。</p>
+
+<ul>
+<li>移動や改名は Unity の Project ウィンドウから行い、Git の差分でファイルと <code>.meta</code> が対になっているか確認します。</li>
+<li><code>.meta</code> の欠落で参照が外れた場合は、作業中の差分を確認してから、対応する元の <code>.meta</code> を Git の履歴で探します。<br>
+元の GUID と、どの参照を維持するかを確認したうえで復旧します。</li>
+<li>Missing Script が見つかった場合は、コンパイルエラーの有無を先に確認します。<br>
+その後、スクリプトのパスと <code>.meta</code> の履歴をたどります。</li>
+</ul>
+
+<p><a href="https://docs.unity.com/en-us/engine/6000.3/manual/assets-and-media/import-assets/asset-metadata">Unity 6.3 の Asset Metadata</a></p>
+
+<h2>Scene や Prefab が競合したとき</h2>
+
+<ol>
+<li>競合したファイルと、両方のブランチで変えた理由を共有します。</li>
+<li>テキストで管理している Scene／Prefab の場合は、チームが使うマージ手順で差分を照合します。<br>
+UnityYAMLMerge を設定している場合は、その結果も確認します。</li>
+<li>意図を判断できない変更は担当者と確認します。<br>
+片方のファイルを丸ごと採用すると、もう片方の変更が消える可能性があります。</li>
+<li>Unity で開き直し、対象の Scene、Prefab の参照、Missing Script、変更した機能を確認します。</li>
+</ol>
+
+<p><a href="https://docs.unity.com/en-us/engine/6000.3/manual/get-started/project-configuration/version-control/smart-merge">Unity 6.3 の Smart Merge</a></p>
+
+<h2>Roll-a-Ball の実例</h2>
+
+<p>チェックポイントの PR では、旧スクリプトの改名で GUID を維持しました。<br>
+本番シーンにはチェックポイントの配置・置換だけを含め、別作業のステージ編集やゴール処理を差分から外しました。<br>
+提出時には、検証用シーンで初回接触、二地点の切り替え、落下復帰、再挑戦による初期化を確認した記録があります。</p>
+
+<p><a href="https://github.com/R-production004682/Roll-a-Ball/pull/190">チェックポイントの PR #190</a> · <a href="#Team-Playtest-Checklist">プレイテストと PR の確認チェックリスト</a></p>

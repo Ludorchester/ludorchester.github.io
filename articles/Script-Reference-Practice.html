@@ -1,0 +1,229 @@
+<h1>Unity と C# の練習問題</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <strong>練習問題</strong></p>
+
+<details>
+<summary>用語の意味を確認する（9語）</summary>
+<ul>
+<li><strong>Console</strong>　プログラムのメッセージや、警告、エラーが表示される画面です。</li>
+<li><strong>配列</strong>　複数の値を順に並べ、番号で取り出せるようにしたものです。</li>
+<li><strong>foreach</strong>　並んだデータを一つずつ取り出し、同じ処理を繰り返す命令です。</li>
+<li><strong>continue</strong>　今回の残りの処理を飛ばして、次の繰り返しに進む命令です。</li>
+<li><strong>break</strong>　今の繰り返しなどをその場で終える命令です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>Rigidbody</strong>　重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。</li>
+<li><strong>Is Kinematic</strong>　重力などに任せず、プログラムやアニメーションで動かすための設定です。</li>
+<li><strong>Trigger</strong>　物を押し返さずに、範囲への出入りなどを検知する設定です。</li>
+</ul>
+</details>
+
+<p><strong>このページの目次</strong><br>
+<a href="#Script-Reference-Practice/%E7%B7%B4%E7%BF%92%E5%95%8F%E9%A1%8C">練習問題</a> · <a href="#Script-Reference-Practice/%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89">サンプルコード</a></p>
+
+<h2>難易度で選ぶ</h2>
+
+<p>★3 の問1は数の変化を紙で追えれば始められます。<br>
+★4 の問2と問3は場面の設定とコードを組み合わせます。<br>
+難しければ<a href="#Practice-Start">★1・★2 の短い四問</a>から試します。</p>
+
+<h2><a name="練習問題"></a>練習問題</h2>
+
+<h3>問1　コインを数えてゴールを解放する</h3>
+
+<p><code>1, 2, 0, 1, 3, 2</code> 枚の受け取りを順に処理し、有効な加算のたびに合計を <mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> に表示してください。<br>
+0 以下は飛ばし、5 枚以上になる加算は 5 に切り詰めて「ゴール解放」を一度表示し、処理を終えます。</p>
+
+<p><strong>ヒント</strong>　<mark title="複数の値を順に並べ、番号で取り出せるようにしたものです。">配列</mark>と <mark title="並んだデータを一つずつ取り出し、同じ処理を繰り返す命令です。"><code>foreach</code></mark>、<mark title="今回の残りの処理を飛ばして、次の繰り返しに進む命令です。"><code>continue</code></mark>、<code>Mathf.Min</code>、<mark title="今の繰り返しなどをその場で終える命令です。"><code>break</code></mark> を使えます。<br>
+<strong>確認すること</strong>　合計は 1 → 3 → 4 → 5 と進みます。</p>
+
+<details>
+<summary>コインの合計を図で確かめる</summary>
+<p>左から一列ずつ、上の入力と下の合計を見比べます。<br>
+<img src="diagrams/coin-loop.png" width="1280" height="600" alt="1、2、0、1、3、2 の順に受け取り、0 は飛ばす。合計が 5 に達したら最後の 2 は処理しない。" /></p>
+</details>
+
+<h3>問2　2点の間を往復する足場を作る</h3>
+
+<p>Cube の足場を、シーン上の固定された2つの目印 A と B の間で一定速度で往復させてください。<br>
+目印と速度は <mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark> で設定し、足場の <mark title="重力や力を受けたときの動きを Unity に計算させる 3D 用の部品です。">Rigidbody</mark> は <mark title="重力などに任せず、プログラムやアニメーションで動かすための設定です。">Is Kinematic</mark> をオンにします。</p>
+
+<p><strong>ヒント</strong>　<code>FixedUpdate()</code>、<code>Vector3.MoveTowards</code>、<code>Rigidbody.MovePosition</code> を組み合わせます。<br>
+<strong>確認すること</strong>　目印を通り過ぎず、そこへ到着したら次の目印へ向かいます。</p>
+
+<h3>問3　玉が触れたコインを一度だけ加算する</h3>
+
+<p>斜面を転がる玉にコインを3枚拾わせてください。<br>
+玉が各コインの <mark title="物を押し返さずに、範囲への出入りなどを検知する設定です。">Trigger</mark> に触れると、コインを消して合計を1増やします。<br>
+3枚目で「ゴール解放」を表示します。<br>
+コインが破棄されるまでに判定が再度走っても、同じコインを一度だけ数えてください。</p>
+
+<p><strong>ヒント</strong>　玉のスクリプトで <code>OnTriggerEnter</code> を受け取り、コイン側で取得済みかどうかを持たせます。<br>
+<strong>確認すること</strong>　コイン数は 1、2、3 の順で増え、「ゴール解放」は一度だけ表示されます。</p>
+
+<p><a href="#Unity-CSharp-Exercises">3問の回答例とシーンの設定手順</a></p>
+
+<h2><a name="サンプルコード"></a>サンプルコード</h2>
+
+<p>HP、ループ、配列、メソッドの使い方を、Unity 上で試せる既存のサンプルです。<br>
+<a href="#Unity-Input">Input System の準備</a>を済ませ、下の例5でキーの反応を確かめます。</p>
+
+<h3>1. if 文で HP を判定する</h3>
+
+<p>ここでは、キーが押された後の HP の判定部分を取り出します。<br>
+実際にキーで試すには、このページの例5を使います。<br>
+HP を引いた結果がマイナスにならないように、<code>Mathf.Max(hp - damage, 0)</code> を使います。</p>
+
+<p><strong>部分コード</strong>　TakeDamage の中で hp と damage を使います。</p>
+
+<pre><code class="language-csharp">hp = Mathf.Max(hp - damage, 0);&#10;
+if (hp &lt;= 0)
+{
+    Debug.Log(&quot;ゲームオーバー！&quot;);
+}
+else if (hp &lt;= 30)
+{
+    Debug.Log(&quot;ピンチ！&quot;);
+}
+else
+{
+    Debug.Log(&quot;まだ大丈夫&quot;);
+}
+</code></pre>
+
+<p><code>==</code> は「等しいかの比較」、<code>=</code> は「値を入れる代入」です。<br>
+<code>!=</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code> も条件式でよく使います。</p>
+
+<p>元のサンプルでは空の <code>GameManager</code> に <code>PlayerDamageController</code> を追加し、Inspector の <strong>Target Renderer</strong> に Cube を割り当てます。<br>
+Cube を赤く点滅させる仕組みは任意です。<br>
+<code>StartCoroutine(Blink())</code> で色を変え、少し待って元に戻す流れを確認できます。</p>
+
+<p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/IF/Script/PlayerDamageController.cs">元の教材のコード</a></p>
+
+<h3>2. bool 型でゲームオーバーを記録する</h3>
+
+<p><code>bool</code> 型は <code>true</code> または <code>false</code> を持ちます。<br>
+<code>private bool isGameOver = false;</code> なら、開始時はゲームオーバーではない状態です。</p>
+
+<p><strong>部分コード</strong>　isGameOver を宣言したクラスの Update の先頭です。</p>
+
+<pre><code class="language-csharp">if (isGameOver)
+{
+    return;
+}
+</code></pre>
+
+<p>この条件を <code>Update()</code> の先頭に置くと、ゲームオーバー後は被弾処理に進みません。<br>
+HP が 0 以下になった時点で <code>isGameOver = true;</code> に切り替えます。</p>
+
+<ul>
+<li><code>if (isGameOver)</code> は「ゲームオーバーなら」です。</li>
+<li><code>if (!isGameOver)</code> は「ゲームオーバーではないなら」です。</li>
+<li><code>!isGameOver &amp;&amp; Keyboard.current != null &amp;&amp; Keyboard.current.spaceKey.wasPressedThisFrame</code> は「ゲーム中であり、スペースキーを押したなら」です。</li>
+</ul>
+
+<p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/Bool_If/Script/PlayerDamageController_ForBool.cs">元の教材のコード</a></p>
+
+<h3>3. for 文で同じ処理を繰り返す</h3>
+
+<p><code>for (int i = 0; i &lt; 3; i++)</code> は、<code>i</code> を 0 から始め、3 未満の間だけ処理し、実行後に 1 ずつ増やします。<br>
+<code>i</code> は 0、1、2 と進むので、処理は 3 回実行されます。<br>
+空の GameObject にスクリプトを付け、ループの中で <code>Debug.Log(i);</code> を呼ぶと確認できます。</p>
+
+<p><strong>部分コード</strong>　enemyCount と enemyPrefab を用意して Start に入れます。</p>
+
+<pre><code class="language-csharp">for (int i = 0; i &lt; enemyCount; i++)
+{
+    Vector3 position = new Vector3(i * 2, 0, 0);
+    Instantiate(enemyPrefab, position, Quaternion.identity);
+}
+</code></pre>
+
+<p>Cube から敵の Prefab を作り、<code>EnemySpawner</code> の <strong>Enemy Prefab</strong> に割り当てます。<br>
+<code>enemyCount</code> を 3 にすると、X 座標 0、2、4 に 1 体ずつ生成されます。<br>
+元の発展例では生成数を <code>[SerializeField]</code> にして、Inspector で変えられるようにしています。</p>
+
+<p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/For/Script/EnemySpawner.cs">元の教材のコード</a></p>
+
+<h3>4. 配列で複数の出現位置を扱う</h3>
+
+<p><code>int[] numbers = { 10, 20, 30 };</code> のように、配列には同じ型の値をまとめて入れられます。<br>
+先頭は <code>numbers[0]</code>、要素の数は <code>numbers.Length</code> で取得します。</p>
+
+<p><strong>部分コード</strong>　EnemyArraySpawner クラス内で Start ごと置き換えます。</p>
+
+<pre><code class="language-csharp">[SerializeField] private GameObject enemyPrefab;
+[SerializeField] private Transform[] spawnPoints;&#10;
+private void Start()
+{
+    for (int i = 0; i &lt; spawnPoints.Length; i++)
+    {
+        Instantiate(enemyPrefab, spawnPoints[i].position, Quaternion.identity);
+    }
+}
+</code></pre>
+
+<ol>
+<li>Cube を敵の Prefab にします。</li>
+<li>空の GameObject を複数作成し、<code>SpawnPoint_1</code> などと名前を付けて出現位置に置きます。</li>
+<li><code>EnemyArraySpawner</code> を付けた GameObject の Inspector で Prefab を割り当て、<strong>Spawn Points</strong> に各出現位置を登録します。</li>
+<li>Play を押して、登録した位置に 1 体ずつ出ることを確認します。</li>
+</ol>
+
+<p>配列の長さまで繰り返すため、出現位置は Inspector から増やせます。</p>
+
+<p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/Array/Script/EnemyArraySpawner.cs">元の教材のコード</a></p>
+
+<h3>5. メソッドでダメージと回復をまとめる</h3>
+
+<p>メソッドは、処理に名前を付けて、必要なときに呼び出せるようにしたものです。<br>
+たとえば <code>TakeDamage(10)</code> と書くと、メソッドが受け取る <code>damage</code> に 10 が入ります。<br>
+渡す値を変えれば、同じ処理を別のダメージ量で使えます。</p>
+
+<p><strong>完成コード</strong>　PlayerHealthController.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.InputSystem;&#10;
+public class PlayerHealthController : MonoBehaviour
+{
+    [SerializeField] private int maxHp = 100;
+    private int hp;&#10;
+    private void Start()
+    {
+        hp = maxHp;
+        Debug.Log($&quot;現在のHP: {hp}&quot;);
+    }&#10;
+    private void Update()
+    {
+        if (Keyboard.current != null &amp;&amp; Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            TakeDamage(10);
+        }&#10;
+        if (Keyboard.current != null &amp;&amp; Keyboard.current.hKey.wasPressedThisFrame)
+        {
+            Heal(20);
+        }
+    }&#10;
+    private void TakeDamage(int damage)
+    {
+        hp = Mathf.Clamp(hp - damage, 0, maxHp);
+        Debug.Log($&quot;ダメージを受けた！残りHP: {hp}&quot;);
+    }&#10;
+    private void Heal(int amount)
+    {
+        hp = Mathf.Clamp(hp + amount, 0, maxHp);
+        Debug.Log($&quot;回復した！現在のHP: {hp}&quot;);
+    }
+}
+</code></pre>
+
+<p><code>PlayerHealthController.cs</code> を空の <code>GameManager</code> に追加し、Play してスペースキーで被弾、H キーで回復を確かめます。<br>
+<code>Start()</code> と <code>Update()</code> は Unity が呼びます。<br>
+<code>TakeDamage()</code> と <code>Heal()</code> は自分で呼び出すまで実行されません。<br>
+<code>Mathf.Clamp</code> があるため、HP 95 から 20 回復しても最大 HP が 100 なら 100 で止まります。</p>
+
+<details>
+<summary>元の教材で旧入力方式を使っている場合</summary>
+<p>外部の例にある Input.GetKeyDown は旧 Input Manager の機能です。<br>
+このページの例5では Input System でキーを読みます。</p>
+<p><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/input/getkeydown">Unity 6.3 の旧 Input Manager キー入力</a></p>
+</details>

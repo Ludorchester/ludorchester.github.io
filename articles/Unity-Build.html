@@ -1,0 +1,42 @@
+<h1>Windows と Web で起動を確かめる</h1>
+
+<p><mark title="ゲームを編集画面の外で遊べる形にまとめる作業です。">ビルド</mark> したゲームを初めて遊ぶ人と同じ手順で開きます。<br>
+まず再生を停止し、使う <mark title="ステージやタイトルなど、一つの場面を保存する単位です。">Scene</mark> を保存します。</p>
+
+<details>
+<summary>用語の意味を確認する（3語）</summary>
+<ul>
+<li><strong>ビルド</strong>　ゲームを編集画面の外で遊べる形にまとめる作業です。</li>
+<li><strong>Scene</strong>　ステージやタイトルなど、一つの場面を保存する単位です。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+</ul>
+</details>
+
+<h2>開始する場面を決める</h2>
+
+<p>Unity Hub の Installs で使用中の Editor の歯車から Add modules を開きます。<br>
+Web 向けには Web Build Support を追加します。</p>
+
+<p>Unity に戻ります。<br>
+以下では対象が一覧になければ Add Build Profile から Windows または Web を追加します。<br>
+File → Build Profiles で対象のプロファイルを選び、必要なら Switch Profile で切り替えます。<br>
+Scene List で Add Open Scenes を押し、遊びたい場面にチェックを入れて有効な一覧の先頭に置きます。</p>
+
+<h2>Windows の場合</h2>
+
+<p>Windows PC で Windows を選び、Build を押してプロジェクト外の新しい空フォルダーを選びます。<br>
+中の .exe を開き、最初の場面とキー操作を確認します。</p>
+
+<p>別の PC に渡す場合は _Data や DLL を含む出力フォルダー全体を圧縮します。<br>
+展開先から起動できるか試します。</p>
+
+<h2>Web（WebGL）の場合</h2>
+
+<p>Web に切り替え、Windows とは別の空フォルダーに Build And Run で書き出します。<br>
+自動で開いたブラウザーで画面を一度クリックし、キーと音を確認します。</p>
+
+<p>index.html を直接開くと読み込めない場合があります。<br>
+まず Build And Run のローカルサーバーで確かめます。<br>
+公開先だけで止まるときはブラウザーの開発者ツールの <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> で、ファイルの不足や圧縮設定のエラーを記録します。</p>
+
+<p>次に試す　<a href="#Team-Playtest-Checklist">結果を記録する</a>　／　<a href="#Home">ホームに戻る</a></p>

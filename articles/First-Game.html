@@ -1,0 +1,172 @@
+<h1>初めての 3D ゲーム制作　コインの小径</h1>
+
+<p>キーボードで玉を動かし、コインを三枚集めたら CLEAR と表示するゲームを作ります。<br>
+Unity 6 と Windows PC を使います。<br>
+床や玉には Unity 標準の形を使います。</p>
+
+<details>
+<summary>用語の意味を確認する（15語）</summary>
+<ul>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Input System</strong>　キーボードなどの操作を読み取る Unity の仕組みです。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+<li><strong>Transform</strong>　位置、角度、大きさを記録する部品です。</li>
+<li><strong>Rigidbody</strong>　重力や力を使って物を動かす部品です。</li>
+<li><strong>Collider</strong>　物が触れたかどうかを調べるための形です。</li>
+<li><strong>Trigger</strong>　物を通しながら出入りを検知する仕組みです。</li>
+<li><strong>Tag</strong>　物の種類を見分けるための名前です。</li>
+<li><strong>TextMeshPro</strong>　文字の形や大きさを調整して画面に表示する仕組みです。</li>
+<li><strong>Canvas</strong>　文字やボタンをまとめて配置する面です。</li>
+<li><strong>Pivot</strong>　位置や回転の基準になる、物の中の点です。</li>
+<li><strong>Update</strong>　再生中に画面の更新ごとに呼ばれる処理です。</li>
+<li><strong>FixedUpdate</strong>　物理計算のために一定の時間間隔で呼ばれる処理です。</li>
+<li><strong>LateUpdate</strong>　通常の更新処理の後で呼ばれる処理です。</li>
+<li><strong>ビルド</strong>　ゲームを編集画面の外で遊べる形にまとめる作業です。</li>
+</ul>
+</details>
+
+<h2>1　空の庭を保存する</h2>
+
+<p>Unity Hub の Projects → New project で Universal 3D を選び、CoinGarden という新しい練習用プロジェクトを作ります。<br>
+開いたら File → Save As で <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> に Garden.unity として保存します。</p>
+
+<p>Hierarchy は今の場面の一覧、Project は保存した素材の一覧です。<br>
+入力には <mark title="キーボードなどの操作を読み取る Unity の仕組みです。">Input System</mark> を使います。<br>
+Window → Package Manager で Unity Registry を選び、Input System を検索してインストールします。<br>
+入力の切り替えを求められたら保存して再起動します。<br>
+Edit → Project Settings → Player → Other Settings の Active Input Handling が Input System Package (New) または Both か確認します。</p>
+
+<h2>2　床と壁を作る</h2>
+
+<p>再生を止めたまま Hierarchy の空白で右クリックし、3D Object → Cube を選びます。<br>
+名前を Floor にし、<mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> の <mark title="位置、角度、大きさを記録する部品です。">Transform</mark> に次の値を入れます。<br>
+各組の順番は X、Y、Z です。</p>
+
+<table>
+<tr><th>Cube の名前</th><th>Position（位置）</th><th>Scale（大きさ）</th></tr>
+<tr><td>Floor</td><td>0, −0.5, 0</td><td>10, 1, 10</td></tr>
+<tr><td>North</td><td>0, 0.5, 5</td><td>10, 1, 0.2</td></tr>
+<tr><td>South</td><td>0, 0.5, −5</td><td>10, 1, 0.2</td></tr>
+<tr><td>West</td><td>−5, 0.5, 0</td><td>0.2, 1, 10</td></tr>
+<tr><td>East</td><td>5, 0.5, 0</td><td>0.2, 1, 10</td></tr>
+</table>
+
+<p>Floor を選んで Ctrl + D で複製し、残りの四つも表に合わせます。<br>
+Rotation はすべて 0 のままです。<br>
+床の上面が高さ 0 になります。</p>
+
+<h2>3　玉を置き、落ちないことを確認する</h2>
+
+<p>3D Object → Sphere を作り、Player と名付けます。<br>
+Position を (0, 0.5, −3) にして Add Component から <mark title="重力や力を使って物を動かす部品です。">Rigidbody</mark> を追加します。<br>
+Use Gravity はオン、Is Kinematic はオフにします。</p>
+
+<p>Main Camera を Hierarchy で選びます。<br>
+Main Camera の Position を (0, 6.5, −8)、Rotation を (50, 0, 0) にします。<br>
+再生して玉が床に残るのを確認し、停止します。<br>
+落ちる場合は Floor の Box <mark title="物が触れたかどうかを調べるための形です。">Collider</mark> が有効か調べます。</p>
+
+<p>図解　コインの小径を真上から見る。<br>
+<img src="diagrams/garden-map.png" width="1280" height="600" alt="コインの小径を真上から見る。W で奥へ、D で右へ進む。数字は配置例で、取る順番は自由。" /></p>
+
+<h2>4　コインと得点欄を用意する</h2>
+
+<p>3D Object → Cylinder を作って Coin1 と名付け、Rotation を (90, 0, 0)、Scale を (0.8, 0.08, 0.8) にします。<br>
+Capsule Collider の Is <mark title="物を通しながら出入りを検知する仕組みです。">Trigger</mark> をオンにすると、玉が通り抜けた瞬間を拾えます。</p>
+
+<p>Inspector 上部の <mark title="物の種類を見分けるための名前です。">Tag</mark> → Add Tag で ＋ を押し、Coin と入力して保存します。<br>
+Coin1 を選び直して Tag を Coin にします。<br>
+Assets の Create → Material で Gold を作り、Base Map の色を黄色にして Coin1 にドラッグします。</p>
+
+<p>Coin1 を二回複製し、名前を Coin2、Coin3 にします。<br>
+順に位置を (−2, 0.5, −1)、(2, 0.5, 1)、(0, 0.5, 3) にします。</p>
+
+<p>Hierarchy を右クリックして UI → Text - <mark title="文字の形や大きさを調整して画面に表示する仕組みです。">TextMeshPro</mark> を選び、初回は Import TMP Essentials を押します。<br>
+<mark title="文字やボタンをまとめて配置する面です。">Canvas</mark> の下の文字を Score と名付けます。<br>
+Score の Rect Transform で Anchor Presets を開き、Shift と Alt（Mac は Option）を押しながら左上の一点を選びます。<br>
+<mark title="位置や回転の基準になる、物の中の点です。">Pivot</mark> が X 0、Y 1 になったら Pos X を 30、Pos Y を −30、幅を 320、高さを 80 にします。<br>
+文字色を濃い紺にし、Font Size を 36 にします。</p>
+
+<p>図解　画面の左上から同じ距離に得点を置く。<br>
+<img src="diagrams/score-anchor.png" width="1280" height="600" alt="画面の左上から同じ距離に得点を置く。Anchor と Pivot を左上にそろえ、右に 30、下に 30 ずらす。" /></p>
+
+<h2>5　玉に操作と得点の処理を付ける</h2>
+
+<p>Assets の Create → Scripting → MonoBehaviour Script で GardenPlayer を作り、保存後に Player へドラッグします。</p>
+
+<p><strong>完成コード</strong>　GardenPlayer.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.InputSystem;
+using TMPro;&#10;
+public sealed class GardenPlayer : MonoBehaviour
+{
+    [SerializeField] private TMP_Text score;
+    [SerializeField] private Transform view;
+    private Rigidbody body;
+    private Vector3 direction;
+    private int coins;&#10;
+    private void Start()
+    {
+        body = GetComponent&lt;Rigidbody&gt;();
+        score.text = &quot;0 / 3&quot;;
+    }&#10;
+    private void Update()
+    {
+        var key = Keyboard.current;
+        direction = Vector3.zero;
+        if (key == null || coins &gt;= 3) return;&#10;
+        if (key.wKey.isPressed) direction.z += 1;
+        if (key.sKey.isPressed) direction.z -= 1;
+        if (key.dKey.isPressed) direction.x += 1;
+        if (key.aKey.isPressed) direction.x -= 1;
+    }&#10;
+    private void FixedUpdate()
+    {
+        Vector3 speed = direction.normalized * 4f;
+        speed.y = body.linearVelocity.y;
+        body.linearVelocity = speed;
+    }&#10;
+    private void LateUpdate()
+    {
+        view.position = transform.position + new Vector3(0, 6, -5);
+    }&#10;
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag(&quot;Coin&quot;) || !other.gameObject.activeSelf) return;&#10;
+        other.gameObject.SetActive(false);
+        coins++;
+        score.text = coins == 3 ? &quot;CLEAR  3 / 3&quot; : coins + &quot; / 3&quot;;
+        if (coins == 3) direction = Vector3.zero;
+    }
+}
+</code></pre>
+
+<p>コードを保存して Unity に戻り、Console に赤いエラーがないことを確認します。<br>
+Player の Garden Player にある Score 欄に Hierarchy の Score を、View 欄に Main Camera を入れて保存します。<br>
+カメラは Player の子にせず、独立させます。</p>
+
+<p><mark title="再生中に画面の更新ごとに呼ばれる処理です。">Update</mark> で向きを読み、<mark title="物理計算のために一定の時間間隔で呼ばれる処理です。">FixedUpdate</mark> で上下の速度を残したまま横と奥の速さを変えます。<br>
+<mark title="通常の更新処理の後で呼ばれる処理です。">LateUpdate</mark> は移動後にカメラを合わせます。<br>
+OnTriggerEnter は拾った物をすぐ無効にするので、同じ場所を通っても点が増えません。<br>
+三枚目で方向をゼロにし、その後のキー入力を受け付けないようにしています。</p>
+
+<h2>6　完成を確かめて持ち出す</h2>
+
+<p>再生して Game 画面をクリックします。<br>
+W で奥、S で手前、A と D で左右へ動きます。<br>
+一枚取って引き返し、表示が 1 / 3 のままなら成功です。<br>
+三枚で CLEAR と表示されます。<br>
+停止して再生し直すと 0 / 3 に戻ります。</p>
+
+<p>動かなければ入力設定、通り抜けても点が入らなければ三枚の Tag と Is Trigger、赤いエラーなら Score と View の順に確認します。</p>
+
+<p>停止して保存します。<br>
+Windows 用に<mark title="ゲームを編集画面の外で遊べる形にまとめる作業です。">ビルド</mark>します。<br>
+File → Build Profiles で対象のプロファイルを選び、必要なら Switch Profile で切り替えます。<br>
+Scene List で Add Open Scenes を押し、遊びたい場面にチェックを入れて有効な一覧の先頭に置きます。<br>
+Windows がなければ Add Build Profile で追加し、切り替えます。<br>
+Windows を選んだ状態で Build And Run を押し、プロジェクト外の空フォルダーを指定します。<br>
+別のウィンドウでも三枚集められたら完成です。</p>
+
+<p>次に試す　<a href="#Unity-Build">Windows と Web で配る準備</a>　／　<a href="#Home">ホームに戻る</a></p>

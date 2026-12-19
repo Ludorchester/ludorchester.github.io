@@ -1,0 +1,61 @@
+<h1>初めての C#　コインを一枚増やす</h1>
+
+<p>数を覚える <mark title="値を覚えておくために名前を付けた入れ物です。">変数</mark> と、処理をまとめる <mark title="いくつかの処理に名前を付けて呼び出せるようにしたものです。">メソッド</mark> を使います。<br>
+再生すると <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に 4 が一度だけ出る例です。</p>
+
+<details>
+<summary>用語の意味を確認する（6語）</summary>
+<ul>
+<li><strong>変数</strong>　値を覚えておくために名前を付けた入れ物です。</li>
+<li><strong>メソッド</strong>　いくつかの処理に名前を付けて呼び出せるようにしたものです。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>クラス</strong>　データや処理をひとまとめにする設計図です。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+</ul>
+</details>
+
+<p>図解　int coins = 3; を左から読む。<br>
+<img src="diagrams/first-line.png" width="1280" height="600" alt="int coins = 3; を左から読む。最後の ; は文の終わりを表す。" /></p>
+
+<p>coins と Coins は別の名前です。<br>
+半角の記号を使い、命令の終わりには ; を置きます。</p>
+
+<h2>一行を動く形にする</h2>
+
+<p>Project の <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> で Create → Scripting → MonoBehaviour Script を選び、FirstCount と名付けて開きます。</p>
+
+<p><strong>完成コード</strong>　FirstCount.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class FirstCount : MonoBehaviour
+{
+    private void Start()
+    {
+        int coins = 3;
+        coins = coins + 1; // 拾った一枚を足す
+        Debug.Log(coins);
+    }
+}
+</code></pre>
+
+<p>using は使う道具の名前を短く書くための宣言です。<br>
+class の後が <mark title="データや処理をひとまとめにする設計図です。">クラス</mark> の名前で、ファイル名の .cs の前と合わせます。<br>
+MonoBehaviour を継ぐと Unity の物に付けられます。</p>
+
+<p>private はこのクラスの内側で使う指定で、public は外からも使える指定です。<br>
+void は結果の値を呼び出し元へ返さない意味です。<br>
+Start() の丸括弧は受け取る値の欄で、ここは空です。</p>
+
+<p>波括弧で処理の範囲を囲み、中身を一段下げるとまとまりが見えます。<br>
+// から行末までは人向けのメモです。</p>
+
+<h2>予想してから試す</h2>
+
+<p>保存して Unity に戻り、<mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> で Create Empty を選びます。<br>
+できた物へ FirstCount.cs をドラッグし、Window → General → Console を開いて再生します。</p>
+
+<p>4 が出たら停止して 3 を 8 に変え、もう一度再生します。<br>
+9 が出なければ、保存したファイル名と Console の赤い行を確認します。</p>
+
+<p>次に試す　<a href="#Unity-Inspector">物を指定して座標を読む</a>　／　<a href="#Home">ホームに戻る</a></p>

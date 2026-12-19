@@ -1,0 +1,36 @@
+<h1>Prefab でまとめて直す範囲を選ぶ</h1>
+
+<p>同じ木箱を二つ並べ、片方だけ変える場合と、<mark title="部品や設定ごと保存して繰り返し使えるひな形です。">Prefab</mark> 全体に反映する場合を比べます。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>Prefab</strong>　部品や設定ごと保存して繰り返し使えるひな形です。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+</ul>
+</details>
+
+<h2>二つ並べる</h2>
+
+<p><mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> で 3D Object → Cube を作って Crate と名付け、Project の <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> にドラッグします。<br>
+Assets の Crate を Hierarchy にもう一つドラッグし、二つ目の Position X を 2 にします。</p>
+
+<p>ひな形と配置した物の関係です。<br>
+<img src="diagrams/prefab-scope.png" width="1280" height="600" alt="ひな形から配置した物に共通設定が伝わり、個別に変更した値はその物に残ります。" /></p>
+
+<h2>差を戻すか、全体へ反映するか</h2>
+
+<p>一つ目だけ Box Collider の Is Trigger をオンにします。<br>
+<mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> の太字になった項目を右クリックし、Revert を選びます。<br>
+二つともオフになれば、個別の変更を取り消せました。</p>
+
+<p>もう一度同じ項目をオンにし、右クリックで Apply to Prefab を選びます。<br>
+二つ目もオンなら共通の変更ができています。<br>
+練習後は同じ手順でオフを反映します。</p>
+
+<p>変わらない場合は二つ目の Overrides に個別の変更がないか調べます。<br>
+Apply All は他の設定にも及ぶため、一項目ずつ確認します。</p>
+
+<p>次に試す　<a href="#Team-Scene-Prefab-Workflow">共同編集で気を付けること</a>　／　<a href="#Home">ホームに戻る</a></p>

@@ -1,0 +1,59 @@
+<h1>スクリプトに相手を指定する</h1>
+
+<p><mark title="ゲームの動きやルールを書いたファイルです。">スクリプト</mark> を動かす物と、座標を知りたい物を分けます。<br>
+<mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> で相手への <mark title="どの物や部品を使うかを示すつながりです。">参照</mark> を設定します。</p>
+
+<details>
+<summary>用語の意味を確認する（6語）</summary>
+<ul>
+<li><strong>スクリプト</strong>　ゲームの動きやルールを書いたファイルです。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+<li><strong>参照</strong>　どの物や部品を使うかを示すつながりです。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+</ul>
+</details>
+
+<p>図解　スクリプトを付ける相手と、調べる相手。<br>
+<img src="diagrams/script-wire.png" width="1280" height="600" alt="スクリプトを付ける相手と、調べる相手。Target 欄に入れるのは、座標を知りたい Cube。" /></p>
+
+<h2>二つの物を用意する</h2>
+
+<p><mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> の右クリックから Create Empty で Manager、3D Object → Cube で Cube を作ります。<br>
+Cube を Group のような親の下に入れず、Position X を 2 にします。</p>
+
+<p>Project の <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> を右クリックして Create → Scripting → MonoBehaviour Script を選び、ReadTarget と名付けます。</p>
+
+<p><strong>完成コード</strong>　ReadTarget.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class ReadTarget : MonoBehaviour
+{
+    [SerializeField] private Transform target;&#10;
+    private void Start()
+    {
+        if (target == null)
+        {
+            Debug.LogWarning(&quot;Target is empty&quot;);
+            return;
+        }
+        Debug.Log(target.position.x);
+    }
+}
+</code></pre>
+
+<p>保存後、Manager の Add Component で ReadTarget を検索して追加します。<br>
+SerializeField を付けたので、private でも Target 欄が出ます。</p>
+
+<h2>未設定のときと比べる</h2>
+
+<p>一度再生し、<mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に Target is empty が出たら停止します。<br>
+Manager を選択し、Hierarchy の Cube を Target 欄へドラッグします。<br>
+再生して 2 が出れば成功です。</p>
+
+<p>None は未設定、Missing は以前の相手が見つからない印です。<br>
+どちらも停止中に相手を入れ直します。<br>
+部品自体が検索できない場合は、赤いエラーとクラス名を先に確認します。</p>
+
+<p>次に試す　<a href="#Unity-Errors">エラーを一つずつ読む</a>　／　<a href="#Home">ホームに戻る</a></p>

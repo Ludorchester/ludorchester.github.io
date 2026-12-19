@@ -1,0 +1,120 @@
+<h1>GitHub Actions と CI — Roll-a-Ball の実例</h1>
+
+<p><a href="#s0">チーム開発の目次</a> · <a href="#Project-Roll-a-Ball">Roll-a-Ball の開発事例</a></p>
+
+<p><mark title="変更を重ねるたびに、テストなどを自動で行って問題を早く見つける仕組みです。">CI</mark>（継続的インテグレーション）は、変更を取り込む前後に、決めた検査を自動で実行する仕組みです。<br>
+Roll-a-Ball では <mark title="コードを送ったときなどに、検査や通知を自動で実行する GitHub の機能です。">GitHub Actions</mark> でコードの書式チェックを実行し、Unity の <mark title="Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。"><code>.meta</code></mark> を検査する設定も用意しました。<br>
+同じ GitHub Actions で、<mark title="やることや不具合、担当者などを記録して相談する場所です。">Issue</mark> と <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> の動きを Discord に知らせ、担当者やレビュワーが GitHub の該当ページへ進めるようにしました。</p>
+
+<details>
+<summary>用語の意味を確認する（8語）</summary>
+<ul>
+<li><strong>CI</strong>　変更を重ねるたびに、テストなどを自動で行って問題を早く見つける仕組みです。</li>
+<li><strong>GitHub Actions</strong>　コードを送ったときなどに、検査や通知を自動で実行する GitHub の機能です。</li>
+<li><strong>.meta</strong>　Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。</li>
+<li><strong>Issue</strong>　やることや不具合、担当者などを記録して相談する場所です。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>ワークフロー</strong>　自動で行う作業と、それを始める条件をまとめたものです。</li>
+<li><strong>ジョブ</strong>　自動で実行する複数の手順をひとまとめにした作業単位です。</li>
+<li><strong>ログ</strong>　アプリや自動処理が、何をしたかやどこで失敗したかを残す記録です。</li>
+</ul>
+</details>
+
+<h2>独立した4つの<mark title="自動で行う作業と、それを始める条件をまとめたものです。">ワークフロー</mark></h2>
+
+<table>
+<thead>
+<tr>
+<th>ワークフロー</th>
+<th>実行のきっかけ</th>
+<th>確認できること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/.github/workflows/format-check.yaml">C# Code Format Check</a></td>
+<td><code>master</code> を対象にした PR、<code>master</code> への push</td>
+<td><code>Assets/Script</code> と <code>Assets/Effect</code> の C# を一時的な .NET プロジェクトに集め、<code>dotnet format --verify-no-changes</code> で書式を確認します。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/.github/workflows/meta-check.yaml">Unity Meta Check</a></td>
+<td><code>master</code> を対象にした PR、<code>master</code> への push</td>
+<td>アセットと <code>.meta</code> が対になっているか、実体のない <code>.meta</code> が残っていないかを検査する設定です。<br>
+現行の走査先には下記の課題があります。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/.github/workflows/merge-notification.yaml">Discord PR Notification</a></td>
+<td>PR の作成、マージを伴うクローズ</td>
+<td>PR のリンクを送り、レビュー依頼や取り込み完了を知らせます。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/.github/workflows/discord-issue-notification.yaml">Issue の Discord 通知</a></td>
+<td>Issue の作成・担当割り当て・クローズ</td>
+<td>チケットの概要、担当者、GitHub へのリンクを知らせます。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>PR を出した人とレビューする人が見る場所</h2>
+
+<ol>
+<li><strong>作成者</strong>は、PR に変更理由と確認手順を書きます。<br>
+Unity で変更を試し、必要に応じてスクリーンショットや動画を添えます。</li>
+<li><strong>レビュワー</strong>は、PR の <strong>Checks</strong> で失敗した<mark title="自動で実行する複数の手順をひとまとめにした作業単位です。">ジョブ</mark>を開き、どのファイル・ステップで失敗したか<mark title="アプリや自動処理が、何をしたかやどこで失敗したかを残す記録です。">ログ</mark>を確認します。<br>
+PR に記載されたシーンで、操作や画面遷移などの動作も確認します。</li>
+<li><strong>修正した人</strong>は、同じ作業ブランチへ修正を push し、更新分の結果を確認します。<br>
+<code>.meta</code> を直す場合は、既存の GUID を維持できるよう元のファイルを履歴から確認します。</li>
+</ol>
+
+<p>書式チェックで分かるのは、対象コードが書式の規則に合うかどうかです。<br>
+Unity Editor でのコンパイル、Play モードでの挙動、Windows／WebGL のビルド結果は、それぞれの手順で確認します。</p>
+
+<details>
+<summary>関連する資料（3件）</summary>
+<ul>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/.github/PULL_REQUEST_TEMPLATE.md">Roll-a-Ball の PR テンプレート</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/pull/2/checks">実際の PR のチェック結果</a></li>
+<li><a href="https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs">GitHub 公式のログ確認手順</a></li>
+</ul>
+</details>
+
+<h2>実例　成功ログを検査パスと照合する</h2>
+
+<p>現在の Meta Check は、リポジトリ直下から <code>Assets</code> を走査します。<br>
+Roll-a-Ball の実際のアセットは <code>Roll-a-Ball/Assets</code> にあります。<br>
+Python の <code>os.walk</code> は対象ディレクトリが存在しない場合に、このコードでは検査ループに入らないため、ファイルを1件も検査せずに成功できます。</p>
+
+<p>検査の開始位置と、実際にファイルが入っている場所を比べます。<br>
+<img src="diagrams/ci-path.png" width="1280" height="600" alt="検査は直下の Assets を探したが、実際の素材は Roll-a-Ball の下の Assets にあった。" /></p>
+
+<p>別プロジェクトで同じ検査を使うときは、実際のアセットパスと実行ディレクトリを合わせ、対象ディレクトリが存在することを最初に確認します。<br>
+また、検査対象のサンプルに <code>.meta</code> の不足を用意し、検査が失敗することまで確かめると設定を確認できます。</p>
+
+<details>
+<summary>関連する資料（3件）</summary>
+<ul>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/.github/workflows/meta-check.yaml">現行の Meta Check</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/tree/master/Roll-a-Ball/Assets">実際の Assets フォルダー</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/actions/runs/48051881471">例にした Meta Check の実行</a></li>
+</ul>
+</details>
+
+<h2>別の制作で使い回せる部分</h2>
+
+<ul>
+<li><strong>レビューの前に機械で確認できるものを置く。</strong><br>
+書式やアセットの整合性を先にそろえ、レビューでは操作感と変更の意図に時間を使えます。</li>
+<li><strong>通知から元の Issue や PR を開けるようにする。</strong><br>
+Discord で気づいた人が、GitHub に残したタスク・確認手順へそのまま進めます。</li>
+<li><strong>ブラウザーで遊べるビルドの配布は別の工程として記録する。</strong><br>
+Roll-a-Ball では、Unity のメニューから WebGL を生成し、Pages の到達確認後に Discord へ URL を通知しました。<br>
+<a href="#Project-Roll-a-Ball-Testing">制作支援・検証・ビルド</a></li>
+</ul>
+
+<h2>赤い印が出たときの読み方</h2>
+
+<p>PR の Checks を開き、失敗したジョブを選びます。<br>
+赤い印の工程を開き、最後の終了番号より前にある最初のエラーと対象パスを読みます。</p>
+
+<p>例として画像の規約違反なら、指摘されたファイル名と規約を比べます。<br>
+同じ枝へ修正を Push し、新しいコミットの検査結果で直ったか確認します。</p>

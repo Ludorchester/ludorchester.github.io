@@ -1,0 +1,379 @@
+<h1>Unity 2D のスクリプト</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <strong>Unity 2D のスクリプト</strong></p>
+
+<details>
+<summary>用語の意味を確認する（8語）</summary>
+<ul>
+<li><strong>Sprite</strong>　キャラクターや背景の一部など、ゲームで使う平面の絵です。</li>
+<li><strong>Rigidbody2D</strong>　重力や力を受けたときの動きを Unity に計算させる 2D 用の部品です。</li>
+<li><strong>Trigger</strong>　物を押し返さずに、範囲への出入りなどを検知する設定です。</li>
+<li><strong>Raycast</strong>　見えない直線を飛ばして、その先に床や壁などがあるか調べる方法です。</li>
+<li><strong>Tilemap</strong>　マス目にタイルを並べて、地面や壁などを作る仕組みです。</li>
+<li><strong>GameObject</strong>　キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認したり変更したりする画面です。</li>
+<li><strong>Collider2D</strong>　平面のゲームで、物同士が触れたかを調べるための見えない形です。</li>
+</ul>
+</details>
+
+<h2>2D の実験で区別する三つの設定</h2>
+
+<p>2D Object → Sprites → Square で四角を作ります。<br>
+Sprite Renderer は見た目、Tag は名前による識別、Layer は当たる相手の分類に使います。</p>
+
+<p>コインを試すときは玉側の Tag を Player にします。<br>
+ジャンプを試すときは床の Layer を Ground にし、足元に置いた子を Feet、Ground Mask に Ground を指定します。</p>
+
+<h2>ページ内目次</h2>
+
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>キャラクターの絵と向きを変える</td>
+<td><a href="#Script-Reference-2D/sprite-%E3%81%A8-2d-%E3%81%AE%E5%BA%A7%E6%A8%99"><mark title="キャラクターや背景の一部など、ゲームで使う平面の絵です。">Sprite</mark> と 2D の座標</a></td>
+</tr>
+<tr>
+<td>横スクロールで左右に移動する</td>
+<td><a href="#Script-Reference-2D/rigidbody2d-%E3%81%A7%E6%A8%AA%E3%81%B8%E7%A7%BB%E5%8B%95%E3%81%99%E3%82%8B"><mark title="重力や力を受けたときの動きを Unity に計算させる 2D 用の部品です。">Rigidbody2D</mark> で横へ移動する</a></td>
+</tr>
+<tr>
+<td>X・Y 平面を自由に移動する</td>
+<td><a href="#Script-Reference-2D/%E8%A6%8B%E4%B8%8B%E3%82%8D%E3%81%97%E5%9E%8B%E3%81%A7%E4%B8%8A%E4%B8%8B%E5%B7%A6%E5%8F%B3%E3%81%AB%E7%A7%BB%E5%8B%95%E3%81%99%E3%82%8B">見下ろし型で上下左右に移動する</a></td>
+</tr>
+<tr>
+<td>プレイヤーがコインに触れたか調べる</td>
+<td><a href="#Script-Reference-2D/%E3%82%B3%E3%82%A4%E3%83%B3%E3%82%92-trigger-%E3%81%A7%E6%8B%BE%E3%81%86">コインを <mark title="物を押し返さずに、範囲への出入りなどを検知する設定です。">Trigger</mark> で拾う</a></td>
+</tr>
+<tr>
+<td>床にいるときだけジャンプする</td>
+<td><a href="#Script-Reference-2D/%E8%B6%B3%E5%85%83%E3%81%AE-raycast-%E3%81%A7%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%97%E3%82%92%E8%A8%B1%E5%8F%AF%E3%81%99%E3%82%8B">足元の <mark title="見えない直線を飛ばして、その先に床や壁などがあるか調べる方法です。">Raycast</mark> でジャンプを許可する</a></td>
+</tr>
+<tr>
+<td>指定位置にタイルがあるか調べる</td>
+<td><a href="#Script-Reference-2D/tilemap-%E3%81%AE%E3%83%9E%E3%82%B9%E3%82%92%E8%AA%AD%E3%82%80"><mark title="マス目にタイルを並べて、地面や壁などを作る仕組みです。">Tilemap</mark> のマスを読む</a></td>
+</tr>
+</tbody>
+</table>
+
+<p>Unity 6.3 の練習用シーンを使い、例は1つずつ試してください。<br>
+各例は、記載したファイル名で保存して対象の <mark title="キャラクターや床、カメラなど、ゲームの中に置くものの基本単位です。">GameObject</mark> に付けます。</p>
+
+<h2><a name="sprite-と-2d-の座標"></a>Sprite と 2D の座標</h2>
+
+<p><strong>使う場面</strong><br>
+一般的な2Dシーンでは、X が左右、Y が上下です。<br>
+左右に移動するキャラクターには、<code>SpriteRenderer.flipX</code> で絵を反転させる方法があります。</p>
+
+<p><strong>コード例</strong><br>
+<code>FaceDirection2D.cs</code></p>
+
+<p>Sprite Renderer の付いた GameObject にスクリプトを付けます。<br>
+Play して <mark title="選んだ物の設定を確認したり変更したりする画面です。">Inspector</mark> の <strong>Horizontal</strong> を負の値にすると絵が反転し、正の値に戻すと元の向きになります。<br>
+0 にすると直前の向きを保ちます。</p>
+
+<p><strong>完成コード</strong>　FaceDirection2D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(SpriteRenderer))]
+public sealed class FaceDirection2D : MonoBehaviour
+{
+    [SerializeField, Range(-1f, 1f)] private float horizontal = 1f;
+    private SpriteRenderer sprite;&#10;
+    private void Awake()
+    {
+        sprite = GetComponent&lt;SpriteRenderer&gt;();
+    }&#10;
+    private void Update()
+    {
+        if (horizontal != 0f)
+        {
+            sprite.flipX = horizontal &lt; 0f;
+        }
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>この例は元の絵が右向きの前提です。</li>
+<li><strong>Sorting Layer</strong> と <strong>Order in Layer</strong> は描画順の設定です。<br>
+物理の組み合わせは GameObject の <strong>Layer</strong> と <strong>Physics 2D</strong> の設定で調整します。</li>
+<li><code>flipX</code> は描画を反転します。<br>
+当たり判定の位置や形も変えたい場合は、<mark title="平面のゲームで、物同士が触れたかを調べるための見えない形です。">Collider2D</mark> を個別に設定します。</li>
+<li>カメラを <strong>Orthographic</strong> にすると、奥行きによる見かけの大きさの変化を抑えられます。</li>
+</ul>
+
+<h2><a name="rigidbody2d-で横へ移動する"></a>Rigidbody2D で横へ移動する</h2>
+
+<p><strong>使う場面</strong><br>
+ジャンプや落下のあるキャラクターでは、横移動に使う X 成分と、重力で変わる Y 成分を分けて扱います。</p>
+
+<p><strong>コード例</strong><br>
+<code>MoveSideways2D.cs</code></p>
+
+<p>2D の Square を横長の床にし、Box Collider 2D を付けます。<br>
+プレイヤー用 Sprite に Box Collider 2D とスクリプトを付けます。<br>
+プレイヤーの Rigidbody2D は <strong>Dynamic</strong> にし、<strong>Freeze Rotation Z</strong> をオンにします。<br>
+Play して <strong>Horizontal</strong> を <code>1</code>、<code>-1</code>、<code>0</code> に変えると、右、左、停止を試せます。</p>
+
+<p><strong>完成コード</strong>　MoveSideways2D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class MoveSideways2D : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float speed = 3f;
+    [SerializeField, Range(-1f, 1f)] private float horizontal = 1f;
+    private Rigidbody2D body;&#10;
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody2D&gt;();
+    }&#10;
+    private void FixedUpdate()
+    {
+        Vector2 velocity = body.linearVelocity;
+        velocity.x = horizontal * speed;
+        body.linearVelocity = velocity;
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>この例は X 成分だけを書き換えます。<br>
+Y 成分を書き換えないため、落下やジャンプの速度を保てます。</li>
+<li><code>linearVelocity</code> には毎秒の速度を代入します。<br>
+<code>Time.fixedDeltaTime</code> を掛けるのは、速度から移動量を計算するときです。</li>
+<li>床もプレイヤーも 2D の Collider を使い、床の <strong>Is Trigger</strong> をオフにします。</li>
+</ul>
+
+<h2><a name="見下ろし型で上下左右に移動する"></a>見下ろし型で上下左右に移動する</h2>
+
+<p><strong>使う場面</strong><br>
+見下ろし型では、横と縦の2方向に移動します。<br>
+2軸の入力を <code>Vector2</code> で受け取り、最大の大きさを1に制限すると、斜め移動の速さをそろえられます。</p>
+
+<p><strong>コード例</strong><br>
+<code>TopDownMove2D.cs</code></p>
+
+<p>プレイヤー用 Sprite に Collider 2D とスクリプトを付けます。<br>
+Rigidbody2D は <strong>Dynamic</strong> にし、<strong>Gravity Scale</strong> を <code>0</code>、<strong>Freeze Rotation Z</strong> をオンにします。<br>
+Play 中に Inspector の <strong>Direction</strong> を <code>(1, 0)</code> や <code>(1, 1)</code> に変えて、移動する向きを確認します。</p>
+
+<p><strong>完成コード</strong>　TopDownMove2D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class TopDownMove2D : MonoBehaviour
+{
+    [SerializeField, Min(0f)] private float speed = 3f;
+    [SerializeField] private Vector2 direction = Vector2.right;
+    private Rigidbody2D body;&#10;
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody2D&gt;();
+    }&#10;
+    private void FixedUpdate()
+    {
+        body.linearVelocity = Vector2.ClampMagnitude(direction, 1f) * speed;
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>横移動用のスクリプトと、この例を同じ Rigidbody2D に同時に付けると、どちらも速度を書き換えます。<br>
+練習では片方ずつ試します。</li>
+<li>Gravity Scale が <code>0</code> より大きいと、重力の影響を受けます。</li>
+<li><code>ClampMagnitude</code> は、長さ1以下の細かな入力をそのまま保ちます。<br>
+Input System をつなぐときも、読み取った <code>Vector2</code> を同じように使えます。</li>
+</ul>
+
+<h2>コインの Trigger と足元の Raycast</h2>
+
+<h3><a name="コインを-trigger-で拾う"></a>コインを Trigger で拾う</h3>
+
+<p><strong>使う場面</strong><br>
+プレイヤーが通り抜けられるコインには、<strong>Is Trigger</strong> をオンにした Collider 2D を使います。<br>
+接触の通知からスコアの更新や効果音につなげられます。</p>
+
+<p><strong>コード例</strong><br>
+<code>CoinPickup2D.cs</code></p>
+
+<p>コイン用 Sprite に Circle Collider 2D とスクリプトを付けます。<br>
+コインの Collider で <strong>Is Trigger</strong> をオンにします。<br>
+プレイヤー側には Rigidbody2D と Collider 2D を付け、Collider のある GameObject に <strong>Player</strong> タグを設定します。<br>
+プレイヤーがコインに触れると、Console に取得が表示され、コインが消えます。</p>
+
+<p><strong>完成コード</strong>　CoinPickup2D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class CoinPickup2D : MonoBehaviour
+{
+    private bool collected;&#10;
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (collected || !other.CompareTag(&quot;Player&quot;))
+        {
+            return;
+        }&#10;
+        collected = true;
+        Debug.Log(&quot;コインを取得しました。&quot;, this);
+        Destroy(gameObject);
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>2D の判定には <code>OnTriggerEnter2D(Collider2D other)</code> を使います。<br>
+物体がぶつかった瞬間を受け取る場合は <code>OnCollisionEnter2D(Collision2D collision)</code> です。</li>
+<li>少なくとも片方には Rigidbody2D が必要です。<br>
+この例ではプレイヤーに付けます。</li>
+<li><code>Destroy</code> が実行されるまで同じコインを数え直さないよう、先に <code>collected</code> を立てます。</li>
+</ul>
+
+<h3><a name="足元の-raycast-でジャンプを許可する"></a>足元の Raycast でジャンプを許可する</h3>
+
+<p><strong>使う場面</strong><br>
+足元から下へ短い Raycast を飛ばし、床が検出できたときだけジャンプさせます。<br>
+移動入力の取得と、物理ステップで速度を変える処理を分ける例です。</p>
+
+<p>図の線は、コードが床を探す範囲を表しています。<br>
+<img src="diagrams/feet-ray.png" width="1280" height="600" alt="Feet から下へ 0.15 単位の範囲を調べ、Ground の床に届くときだけ接地とみなす。" /></p>
+
+<p><strong>コード例</strong><br>
+<code>GroundJump2D.cs</code></p>
+
+<p>Dynamic の Rigidbody2D と Collider 2D があるプレイヤーにスクリプトを付けます。<br>
+プレイヤーの子に空の GameObject を作り、Collider の下端付近に置いて <strong>Feet</strong> に割り当てます。<br>
+Collider のある床に <strong>Ground</strong> レイヤーを設定し、<strong>Ground Mask</strong> で Ground を選びます。<br>
+Play 中にコンポーネントのメニューから <strong>Request Jump</strong> を選ぶと、接地時だけ跳びます。</p>
+
+<p><strong>完成コード</strong>　GroundJump2D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class GroundJump2D : MonoBehaviour
+{
+    [SerializeField] private Transform feet;
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField, Min(0f)] private float jumpSpeed = 6f;
+    private Rigidbody2D body;
+    private bool jumpRequested;&#10;
+    private void Awake()
+    {
+        body = GetComponent&lt;Rigidbody2D&gt;();
+    }&#10;
+    [ContextMenu(&quot;Request Jump&quot;)]
+    public void RequestJump()
+    {
+        jumpRequested = true;
+    }&#10;
+    private void FixedUpdate()
+    {
+        if (!jumpRequested)
+        {
+            return;
+        }&#10;
+        jumpRequested = false;
+        if (feet == null)
+        {
+            return;
+        }&#10;
+        RaycastHit2D hit = Physics2D.Raycast(feet.position, Vector2.down, 0.15f, groundMask);
+        if (hit.collider != null)
+        {
+            Vector2 velocity = body.linearVelocity;
+            velocity.y = jumpSpeed;
+            body.linearVelocity = velocity;
+        }
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>床とプレイヤーのレイヤーを分けます。<br>
+自分自身を拾わないよう、<strong>Ground Mask</strong> には床のレイヤーだけを入れます。</li>
+<li>Feet が高い位置にあると、0.15ユニットの Ray が床まで届きません。<br>
+Scene ビューで足元の位置を確認します。</li>
+<li>空中で受けた入力は次の物理ステップで消費します。<br>
+Input System を使うときは、Jump アクションから <code>RequestJump()</code> を呼べます。</li>
+</ul>
+
+<h2><a name="tilemap-のマスを読む"></a>Tilemap のマスを読む</h2>
+
+<p><strong>使う場面</strong><br>
+マス目で作った床や壁を調べるときは、ワールド座標から Grid のセル座標へ変換します。<br>
+セルにタイルが入っているかは <code>GetTile</code> で確認できます。</p>
+
+<p><strong>コード例</strong><br>
+<code>TileProbe2D.cs</code></p>
+
+<p>Grid の下に Tilemap を用意し、タイルを1枚以上置きます。<br>
+確認したいマスの上に空の GameObject を置き、スクリプトの <strong>Tilemap</strong> 欄に調べる Tilemap を設定します。<br>
+Play するとセルの座標と、タイルがあるかどうかが表示されます。</p>
+
+<p><strong>完成コード</strong>　TileProbe2D.cs の全体です。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.Tilemaps;&#10;
+public sealed class TileProbe2D : MonoBehaviour
+{
+    [SerializeField] private Tilemap tilemap;&#10;
+    private void Start()
+    {
+        if (tilemap == null)
+        {
+            Debug.LogWarning(&quot;Tilemap を割り当ててください。&quot;, this);
+            return;
+        }&#10;
+        Vector3Int cell = tilemap.WorldToCell(transform.position);
+        bool hasTile = tilemap.GetTile(cell) != null;
+        Debug.Log($&quot;セル {cell}: {hasTile}&quot;, this);
+    }
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>表示用の Tilemap と壁用の Tilemap が分かれている場合は、調べたい方を割り当てます。</li>
+<li><code>GetTile</code> はタイルの配置を調べます。<br>
+タイルを物理的な床や壁にするには、<strong>Tilemap Collider 2D</strong> も設定します。</li>
+<li>ワールド座標を整数に丸めると、Grid の原点やセルの大きさが反映されません。<br>
+<code>WorldToCell</code> にワールド座標を渡します。</li>
+</ul>
+
+<h2>参考資料</h2>
+
+<details>
+<summary>この項目の API と使い方（4件）</summary>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/spriterenderer/flipx">Unity 6.3 の SpriteRenderer.flipX</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rigidbody2d/linearvelocity">Rigidbody2D.linearVelocity</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/ontriggerenter2d">OnTriggerEnter2D</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics2d/raycast">Physics2D.Raycast</a></li>
+</ul>
+</details>
+
+<details>
+<summary>この項目の API と使い方（3件）</summary>
+<ul>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gridlayout/worldtocell">Unity 6.3 の GridLayout.WorldToCell</a></li>
+<li><a href="https://docs.unity.com/en-us/engine/6000.3/manual/unity2d/tilemaps/reference/tilemap">Tilemap のコンポーネント</a></li>
+<li><a href="#Unity-Tilemap">Tilemap のタイルサイズを直す</a></li>
+</ul>
+</details>

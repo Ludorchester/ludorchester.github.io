@@ -1,0 +1,73 @@
+<h1>macOS 版 Unity 導入</h1>
+
+<p><mark title="Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。">Unity Hub</mark> を入れ、Mac で対象<mark title="一つのゲームを作るための素材、プログラム、設定をまとめたものです。">プロジェクト</mark>と同じ<mark title="ソフトの新旧や違いを見分けるための番号です。">バージョン</mark>の <mark title="ゲームの画面を組み立てたり、実際に動かしたりする編集ソフトです。">Unity Editor</mark> を開ける状態にします。</p>
+
+<details>
+<summary>用語の意味を確認する（10語）</summary>
+<ul>
+<li><strong>Unity Hub</strong>　Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。</li>
+<li><strong>プロジェクト</strong>　一つのゲームを作るための素材、プログラム、設定をまとめたものです。</li>
+<li><strong>バージョン</strong>　ソフトの新旧や違いを見分けるための番号です。</li>
+<li><strong>Unity Editor</strong>　ゲームの画面を組み立てたり、実際に動かしたりする編集ソフトです。</li>
+<li><strong>Apple Silicon</strong>　Apple が設計した M シリーズなどのチップの総称です。</li>
+<li><strong>インストーラー</strong>　アプリを PC で使える状態にするためのプログラムです。</li>
+<li><strong>Unity ID</strong>　Unity の各サービスにサインインするためのアカウントです。</li>
+<li><strong>ビルド</strong>　ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。</li>
+<li><strong>モジュール</strong>　使いたい機能に合わせて後から追加できる部品です。</li>
+<li><strong>C#</strong>　Unity でゲームの動きやルールを書くために使うプログラミング言語です。</li>
+</ul>
+</details>
+
+<h2>1. Mac の種類を確認する</h2>
+
+<p>Apple メニューの <strong>この Mac について</strong> を開きます。<br>
+「チップ」に Apple M シリーズなどが表示される場合は <mark title="Apple が設計した M シリーズなどのチップの総称です。">Apple Silicon</mark> を、「プロセッサ」に Intel が表示される場合は <strong>Intel</strong> を選びます。<br>
+画面で自動判別される場合もあります。</p>
+
+<h2>2. Unity Hub を入れる</h2>
+
+<ol>
+<li><a href="https://unity.com/download">Unity 公式ダウンロード</a>から Mac 用の Hub を取得します。</li>
+<li><mark title="アプリを PC で使える状態にするためのプログラムです。">インストーラー</mark>を開き、画面の指示に沿って Unity Hub を <strong>アプリケーション</strong> へ移します。</li>
+<li>Hub を起動して <mark title="Unity の各サービスにサインインするためのアカウントです。">Unity ID</mark> でサインインします。<br>
+ID がなければ画面の案内から作成します。</li>
+</ol>
+
+<details>
+<summary>Unity 公式サイトから Unity Hub を入れる画面</summary>
+<p><img src="images/98169a64-0d2b-4f84-bd82-72f73197756a.png" width="1900" height="836" alt="公式サイトのダウンロード入口。" /></p>
+<p><img src="images/72f74f35-9db3-4d0a-ba25-30c3100ba736.png" width="1904" height="824" alt="ダウンロードページの macOS 用インストーラー選択。" /></p>
+<p><img src="images/56ca1e09-7d28-407f-a33f-17b1f9aef1a7.png" width="331" height="195" alt="Unity Hub のアイコンをアプリケーションフォルダーへドラッグする画面。" /></p>
+</details>
+
+<h2>3. Unity Editor を入れる</h2>
+
+<ol>
+<li>Hub の <strong>Installs → Install Editor</strong> を開きます。</li>
+<li>チーム指定の Editor バージョンを選びます。<br>
+保存先と、必要な<mark title="ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。">ビルド</mark>対象の<mark title="使いたい機能に合わせて後から追加できる部品です。">モジュール</mark>を確認します。</li>
+<li>インストールが終わったら <strong>Projects</strong> から目的のプロジェクトを開きます。</li>
+</ol>
+
+<details>
+<summary>Unity Editor のインストール画面</summary>
+<p><img src="images/4cc8a60e-a23e-468e-a5f1-77a3ca3fcadd.png" width="683" height="363" alt="Unity Hub の Install Unity Editor ボタンが示された画面。" /></p>
+<p>画像は撮影当時の画面です。<br>
+実際に導入する Editor はチームの指定に合わせてください。</p>
+</details>
+
+<p>Mac で <mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark> を書く場合は、チームで使う外部エディターを確認します。<br>
+Visual Studio for Mac のサポートは終了しているため、Visual Studio Code など現在サポートされているエディターが使えます。</p>
+
+<p><a href="https://docs.unity.com/en-us/hub/install-hub-win-mac">Unity Hub の公式手順</a> · <a href="https://learn.microsoft.com/lifecycle/announcements/visual-studio-mac-end-of-servicing">Microsoft のエディター案内</a></p>
+
+<h2>4. Mac から最初のコードを実行する</h2>
+
+<p>Hub の New project から Universal 3D で練習用の場面を開きます。<br>
+Unity → Settings（または Preferences）→ External Tools の External Script Editor に使うアプリを指定します。</p>
+
+<p>Assets の Create → Scripting → MonoBehaviour Script で MacTest を作り、ダブルクリックします。<br>
+クラスの波括弧の中に <code>void Start() { Debug.Log("Mac OK"); }</code> を一つだけ置き、Command + S で保存します。</p>
+
+<p>空の GameObject に MacTest を付けて再生し、Window → General → Console に Mac OK と出れば成功です。<br>
+<a href="#Unity-Editor">画面の基本操作を試す</a>。</p>

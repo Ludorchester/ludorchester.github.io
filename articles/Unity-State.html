@@ -1,0 +1,55 @@
+<h1>GameManager で開始待ちとクリアを分ける</h1>
+
+<p>今の <mark title="ゲームが今どの段階にいるかを表す値です。">状態</mark> を一つだけ覚え、遊んでいる間だけ得点が入るようにします。</p>
+
+<details>
+<summary>用語の意味を確認する（3語）</summary>
+<ul>
+<li><strong>状態</strong>　ゲームが今どの段階にいるかを表す値です。</li>
+<li><strong>Input System</strong>　キーボードなどの操作を読み取る Unity の仕組みです。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+</ul>
+</details>
+
+<p>図解　同じキーでも今の状態で意味が変わる。<br>
+<img src="diagrams/mode-cycle.png" width="1280" height="600" alt="同じキーでも今の状態で意味が変わる。Playing の間だけ得点を増やす。" /></p>
+
+<h2>操作できる時間を決める</h2>
+
+<p><mark title="キーボードなどの操作を読み取る Unity の仕組みです。">Input System</mark> が有効な環境で、空の物を GameManager と名付けます。<br>
+<mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で RoundManager を作り、保存後に GameManager へドラッグします。</p>
+
+<p><strong>完成コード</strong>　RoundManager.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.InputSystem;&#10;
+public sealed class RoundManager : MonoBehaviour
+{
+    private enum Phase { Ready, Playing, Clear }
+    private Phase phase = Phase.Ready;
+    private int score;&#10;
+    private void Update()
+    {
+        var key = Keyboard.current;
+        if (key == null) return;
+        if (phase == Phase.Ready &amp;&amp; key.enterKey.wasPressedThisFrame)
+        {
+            phase = Phase.Playing;
+            Debug.Log(phase);
+            return;
+        }
+        if (phase != Phase.Playing || !key.spaceKey.wasPressedThisFrame) return;
+        score++;
+        if (score &gt;= 3) phase = Phase.Clear;
+        Debug.Log($&quot;{phase} {score}&quot;);
+    }
+}
+</code></pre>
+
+<p>enum は選べる値に名前を付けたものです。<br>
+再生し、Game をクリックして Space、Enter、Space 四回の順に押します。</p>
+
+<p>最初の Space は無視され、最後の記録が Clear 3 なら成功です。<br>
+二点ずつ増えるように見えたら同じ部品が複数ないか確認します。</p>
+
+<p>次に試す　<a href="#Unity-Save">結果を保存する</a>　／　<a href="#Home">ホームに戻る</a></p>

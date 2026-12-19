@@ -1,0 +1,247 @@
+[
+  [
+    "Start-Here",
+    "このサイトの使い方",
+    "common"
+  ],
+  [
+    "Learning-Roadmap",
+    "担当別の学習ロードマップ",
+    "common"
+  ],
+  [
+    "Unity-Windows",
+    "Windows 版 Unity",
+    "common"
+  ],
+  [
+    "Unity-macOS",
+    "macOS 版 Unity",
+    "common"
+  ],
+  [
+    "Unity-Editor",
+    "Unity の画面と基本操作",
+    "common"
+  ],
+  [
+    "GitHub-SourceTree",
+    "GitHub と SourceTree",
+    "common"
+  ],
+  [
+    "Team-Setup",
+    "チームのゲームを起動する",
+    "common"
+  ],
+  [
+    "Team-First-PR",
+    "初めての PR",
+    "common"
+  ],
+  [
+    "Asset-Management",
+    "素材の共有と保存先",
+    "common"
+  ],
+  [
+    "Unity-Git-Troubleshooting",
+    "Unity・Git で困ったとき",
+    "common"
+  ],
+  [
+    "Git-Recovery",
+    "Git の復旧と競合",
+    "common"
+  ],
+  [
+    "Team-Playtest-Checklist",
+    "遊び方の検証と結果の共有",
+    "design"
+  ],
+  [
+    "Unity-Tilemap",
+    "ステージのタイルサイズ調整",
+    "design"
+  ],
+  [
+    "CSharp-First",
+    "C# の最初の一行",
+    "engineering"
+  ],
+  [
+    "Unity-Inspector",
+    "スクリプトと Inspector",
+    "engineering"
+  ],
+  [
+    "Unity-Errors",
+    "エラーの読み方",
+    "engineering"
+  ],
+  [
+    "First-Game",
+    "★5　コインの小径を作る",
+    "engineering"
+  ],
+  [
+    "Unity-Objects",
+    "場面と部品の関係",
+    "engineering"
+  ],
+  [
+    "Unity-Vectors",
+    "座標とベクトル",
+    "engineering"
+  ],
+  [
+    "Unity-Physics",
+    "物理と当たり判定",
+    "engineering"
+  ],
+  [
+    "Unity-Prefab",
+    "Prefab の編集",
+    "engineering"
+  ],
+  [
+    "Unity-Input",
+    "Input System の基本",
+    "engineering"
+  ],
+  [
+    "Unity-Camera",
+    "追従カメラ",
+    "engineering"
+  ],
+  [
+    "Unity-Scenes",
+    "場面の切り替え",
+    "engineering"
+  ],
+  [
+    "Unity-State",
+    "ゲームの状態管理",
+    "engineering"
+  ],
+  [
+    "Unity-Time",
+    "時間とコルーチン",
+    "engineering"
+  ],
+  [
+    "Unity-Data",
+    "設定の共有",
+    "engineering"
+  ],
+  [
+    "Unity-Save",
+    "スコアの保存",
+    "engineering"
+  ],
+  [
+    "Unity-CSharp",
+    "コードを目的から探す",
+    "engineering"
+  ],
+  [
+    "Script-Reference-CSharp",
+    "C# 基本文法",
+    "engineering"
+  ],
+  [
+    "Script-Reference-Unity",
+    "Unity 共通",
+    "engineering"
+  ],
+  [
+    "Script-Reference-3D",
+    "3D のコード例",
+    "engineering"
+  ],
+  [
+    "Script-Reference-2D",
+    "2D のコード例",
+    "engineering"
+  ],
+  [
+    "Practice-Start",
+    "★1・★2　最初の四問",
+    "engineering"
+  ],
+  [
+    "Script-Reference-Practice",
+    "★3・★4　練習問題",
+    "engineering"
+  ],
+  [
+    "Unity-CSharp-Exercises",
+    "★3・★4　解答と設定",
+    "engineering"
+  ],
+  [
+    "Team-Scene-Prefab-Workflow",
+    "Scene・Prefab の共同編集",
+    "engineering"
+  ],
+  [
+    "Team-GitHub-Actions",
+    "GitHub Actions と CI",
+    "tools"
+  ],
+  [
+    "Unity-Debug",
+    "一行ずつ調べる",
+    "engineering"
+  ],
+  [
+    "Unity-Profiler",
+    "処理時間を測る",
+    "engineering"
+  ],
+  [
+    "Unity-Build",
+    "Windows と Web への出力",
+    "tools"
+  ],
+  [
+    "Unity-Material",
+    "色と模様",
+    "art"
+  ],
+  [
+    "Unity-UI",
+    "画面の得点表示とボタン",
+    "art"
+  ],
+  [
+    "Unity-Animation",
+    "扉のアニメーション",
+    "art"
+  ],
+  [
+    "Unity-Audio",
+    "BGM と効果音の鳴らし方",
+    "sound"
+  ],
+  [
+    "Project-Roll-a-Ball",
+    "Roll-a-Ball の概要",
+    "projects"
+  ],
+  [
+    "Project-Roll-a-Ball-Tools",
+    "ツールと進め方",
+    "projects"
+  ],
+  [
+    "Project-Roll-a-Ball-Development",
+    "ゲームの実装",
+    "projects"
+  ],
+  [
+    "Project-Roll-a-Ball-Testing",
+    "検証とビルド",
+    "projects"
+  ]
+]

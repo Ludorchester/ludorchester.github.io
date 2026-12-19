@@ -1,0 +1,192 @@
+<h1>GitHub と SourceTree の基本</h1>
+
+<p><strong>GitHub</strong> はチームの共有場所です。<br>
+<strong>SourceTree</strong> は、自分の PC で <mark title="ファイルの変更履歴を記録し、複数人の変更をまとめる仕組みです。">Git</mark> の操作を画面から行うためのアプリです。</p>
+
+<details>
+<summary>用語の意味を確認する（11語）</summary>
+<ul>
+<li><strong>Git</strong>　ファイルの変更履歴を記録し、複数人の変更をまとめる仕組みです。</li>
+<li><strong>Repository</strong>　プロジェクトのファイルと変更履歴をまとめて保管する場所です。</li>
+<li><strong>Issue</strong>　やることや不具合、担当者などを記録して相談する場所です。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>レビュー</strong>　他の人が変更内容を読み、問題や改善点を伝えることです。</li>
+<li><strong>ビルド</strong>　ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。</li>
+<li><strong>リモート</strong>　手元の Git がデータをやり取りする相手で、ここでは GitHub 上の共有先です。</li>
+<li><strong>ブランチ</strong>　他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。</li>
+<li><strong>差分</strong>　変更前と変更後を比べたときの違いです。</li>
+<li><strong>.gitignore</strong>　Git で新たに記録する対象から外すファイルなどを指定する設定ファイルです。</li>
+<li><strong>Git LFS</strong>　大きな画像や音声などを別に保管し、Git から管理できる仕組みです。</li>
+</ul>
+</details>
+
+<h2>一つの変更だけを記録する例</h2>
+
+<p>例として Player.cs の移動速度だけを変えたのに Main.unity も一覧に出たとします。<br>
+ファイルステータスで両方の差分を読み、意図した Player.cs のみをステージします。</p>
+
+<p>ステージ済みが一件で、Main.unity が未ステージに残ることを確認します。<br>
+見覚えのない変更は破棄せず担当者に確認します。<br>
+<a href="#Team-First-PR">一行の修正で提出まで練習する</a>。</p>
+
+<h2>GitHub で見る場所</h2>
+
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><mark title="プロジェクトのファイルと変更履歴をまとめて保管する場所です。">Repository</mark></td>
+<td>プロジェクトのファイルと変更履歴を保管します。</td>
+</tr>
+<tr>
+<td><mark title="やることや不具合、担当者などを記録して相談する場所です。">Issue</mark></td>
+<td>作業やバグを記録します。</td>
+</tr>
+<tr>
+<td>Pull Request（<mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark>）</td>
+<td>変更内容と確認方法を共有して、<mark title="他の人が変更内容を読み、問題や改善点を伝えることです。">レビュー</mark>を受けます。</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>自動テストや<mark title="ゲームを PC やブラウザーなどで遊べる形にまとめること、またはその成果物です。">ビルド</mark>の結果を確認します。</td>
+</tr>
+<tr>
+<td>Releases</td>
+<td>テスト版や配布版を公開します。</td>
+</tr>
+</tbody>
+</table>
+
+<h2>SourceTree で覚える言葉</h2>
+
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clone</td>
+<td>共有リポジトリを手元に複製します。</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td><mark title="手元の Git がデータをやり取りする相手で、ここでは GitHub 上の共有先です。">リモート</mark>の変更を取得し、現在の<mark title="他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。">ブランチ</mark>へ取り込みます。</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>目的ごとに作業を分けます。</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>変更を手元の履歴に記録します。</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>手元のコミットを GitHub に送ります。</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>別のブランチの変更を取り込みます。</td>
+</tr>
+<tr>
+<td>Conflict</td>
+<td>同じ箇所への変更が競合し、判断が必要な状態です。</td>
+</tr>
+</tbody>
+</table>
+
+<p>初回は <a href="https://www.sourcetreeapp.com/">SourceTree</a> と <a href="https://github.com/signup">GitHub アカウント</a> を用意し、<a href="#Team-Setup">実装を始めるまで</a>に沿って起動まで確認します。</p>
+
+<h2>ふだんの作業順</h2>
+
+<p>Commit した変更は、まだ自分の PC にあります。<br>
+<img src="diagrams/git-transfer.png" width="1280" height="600" alt="自分の PC で Commit し、Push で GitHub に送り、相手が Pull で取り込む。" /></p>
+
+<ol>
+<li>Issue で作業の目的を決めます。</li>
+<li>チームの既定ブランチを Pull し、<code>feature/player-jump</code> や <code>fix/title-freeze</code> など、目的ごとの作業ブランチを作ります。</li>
+<li>Unity で変更し、動作を確認します。</li>
+<li><mark title="変更前と変更後を比べたときの違いです。">差分</mark>を見て、関係するファイルだけを Commit します。<br>
+メッセージは「プレイヤーに二段ジャンプを追加」のように具体的にします。</li>
+<li>自分の作業ブランチを Push し、GitHub で PR を作ります。</li>
+<li>レビューと動作確認を経て、チームの既定ブランチへマージします。</li>
+</ol>
+
+<p>Commit しただけでは変更が共有されません。<br>
+作業を共有するときは Push し、必要に応じてブランチ名を伝えます。</p>
+
+<h2>PR に書くこと</h2>
+
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>記入例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変更内容</td>
+<td>プレイヤーに二段ジャンプを追加しました。</td>
+</tr>
+<tr>
+<td>確認方法</td>
+<td><code>TestStage</code> を開き、2 回目は跳べて、3 回目は跳べないことを確認します。</td>
+</tr>
+<tr>
+<td>影響範囲</td>
+<td><code>PlayerController</code> と入力設定です。</td>
+</tr>
+<tr>
+<td>関連 Issue</td>
+<td><code>Closes #123</code>。<br>
+条件を満たす PR が既定ブランチへマージされると、対応する Issue が閉じます。</td>
+</tr>
+</tbody>
+</table>
+
+<p>レビューでは目的と差分、関係のない変更、素材の共有可否を確認します。<br>
+画像、音声、3D モデルは差分だけで判断しにくい場合があるので、ゲームを起動して確かめます。</p>
+
+<h2>Unity プロジェクトで気を付けること</h2>
+
+<ul>
+<li>既定ブランチへ直接 Push せず、作業ブランチと PR を使います。</li>
+<li>Scene、Map、Prefab は、編集前に担当を共有します。</li>
+<li>Unity のアセットと対応する <code>.meta</code> は一緒に Commit します。</li>
+<li>キャッシュや不要なビルド出力は、リポジトリの <mark title="Git で新たに記録する対象から外すファイルなどを指定する設定ファイルです。"><code>.gitignore</code></mark> に従います。</li>
+<li>API キー、秘密鍵、パスワード、個人情報を含むログ、共有できない素材は登録しません。</li>
+</ul>
+
+<h3>競合したら</h3>
+
+<ol>
+<li>競合したファイル名をチームに共有します。</li>
+<li>関係するメンバー同士で、どの変更を残すか確認します。</li>
+<li>解決後にゲームを起動します。</li>
+<li>判断できなければマージを中止し、相談します。</li>
+</ol>
+
+<p>競合で「自分側をすべて採用」すると、相手の編集を消してしまうことがあります。<br>
+強制 Push は作業メンバーと相談して判断してください。<br>
+認証情報を誤って Push した場合は、管理者に連絡してキーを無効化します。</p>
+
+<h3>大きな素材と <mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark></h3>
+
+<p>GitHub の通常の Git リポジトリでは、100 MiB を超えるファイルは Push できません。<br>
+画像、動画、音声、3D データの対象形式はチームの Git LFS ルールを確認します。<br>
+<code>git lfs track &quot;*.fbx&quot;</code> などで対象形式を追加したときは、更新された <code>.gitattributes</code> も Commit します。</p>
+
+<ul>
+<li><a href="https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">GitHub の PR ガイド</a></li>
+<li><a href="https://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-git-large-file-storage">GitHub の Git LFS ガイド</a></li>
+<li><a href="https://support.atlassian.com/sourcetree/kb/commit-push-and-pull-a-repository-on-sourcetree/">SourceTree の Commit・Push・Pull ガイド</a></li>
+</ul>

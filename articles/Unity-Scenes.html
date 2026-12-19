@@ -1,0 +1,55 @@
+<h1>タイトル、ゲーム、結果をボタンでつなぐ</h1>
+
+<p><mark title="ステージやタイトルなど、一つの場面を保存する単位です。">Scene</mark> を切り替えるボタンを作ってから、三つの場面に広げます。</p>
+
+<details>
+<summary>用語の意味を確認する（5語）</summary>
+<ul>
+<li><strong>Scene</strong>　ステージやタイトルなど、一つの場面を保存する単位です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>Hierarchy</strong>　今の場面にある物を親子関係で並べた一覧です。</li>
+<li><strong>TextMeshPro</strong>　文字の形や大きさを調整して画面に表示する仕組みです。</li>
+<li><strong>参照</strong>　どの物や部品を使うかを示すつながりです。</li>
+</ul>
+</details>
+
+<h2>ボタンを一つ作る</h2>
+
+<p>空の場面を <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark>/Title.unity として保存します。<br>
+<mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> → UI → Button - <mark title="文字の形や大きさを調整して画面に表示する仕組みです。">TextMeshPro</mark> でボタンを作り、必要なら TMP Essentials を読み込みます。<br>
+Assets の Create → Scripting → MonoBehaviour Script で SceneDoor を作り、保存後に ボタン へドラッグします。</p>
+
+<p><strong>完成コード</strong>　SceneDoor.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.SceneManagement;&#10;
+public sealed class SceneDoor : MonoBehaviour
+{
+    [SerializeField] private string destination;&#10;
+    public void Open()
+    {
+        SceneManager.LoadScene(destination);
+    }
+}
+</code></pre>
+
+<p>ボタンの Destination に Game と入れます。<br>
+On Click () の ＋ を押してそのボタン自身を入れ、SceneDoor → Open() を選びます。<br>
+子の文字を Start にします。</p>
+
+<p>図解　場面ごとに、次に開く名前を入れる。<br>
+<img src="diagrams/scene-cycle.png" width="1280" height="600" alt="場面ごとに、次に開く名前を入れる。ボタンに見える文字と、Destination に入れる場面名を区別する。" /></p>
+
+<h2>三つを区別する</h2>
+
+<p>Title を保存し、File → Save As で Game.unity を作ります。<br>
+Destination を Result、文字を Finish にして保存します。<br>
+もう一度 Save As で Result.unity を作り、Destination を Title、文字を Retry にして保存します。</p>
+
+<p>File → Build Profiles の Scene List に Project から三つの Scene をドラッグし、Title、Game、Result の順でチェックします。<br>
+Title を開いて再生し、Start → Finish → Retry → Start と変わるか試します。</p>
+
+<p>読み込めなければ一覧のチェックと名前の大文字を照合します。<br>
+切り替え前の物は通常消えるので、前の場面の <mark title="どの物や部品を使うかを示すつながりです。">参照</mark> はそのまま使えません。</p>
+
+<p>次に試す　<a href="#Unity-Build">最初の画面を確認して書き出す</a>　／　<a href="#Home">ホームに戻る</a></p>

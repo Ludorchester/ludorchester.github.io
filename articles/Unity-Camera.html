@@ -1,0 +1,49 @@
+<h1>玉が回っても傾かない追従カメラ</h1>
+
+<p><mark title="ゲーム画面に映す範囲を決める物です。">カメラ</mark> と玉の位置の差を保ち、向きは固定します。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>カメラ</strong>　ゲーム画面に映す範囲を決める物です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>LateUpdate</strong>　通常の更新処理の後で呼ばれる処理です。</li>
+<li><strong>Update</strong>　再生中に画面の更新ごとに呼ばれる処理です。</li>
+</ul>
+</details>
+
+<h2>玉から離して置く</h2>
+
+<p>練習用の場面に Sphere を一つ作ります。<br>
+Main Camera は Sphere と同じ階層に置き、Rotation を (50, 0, 0) にします。<br>
+<mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で FollowBall を作り、保存後に Main Camera へドラッグします。</p>
+
+<p><strong>完成コード</strong>　FollowBall.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class FollowBall : MonoBehaviour
+{
+    [SerializeField] private Transform target;&#10;
+    private void LateUpdate()
+    {
+        if (target == null) return;
+        transform.position = target.position + new Vector3(0, 6, -5);
+    }
+}
+</code></pre>
+
+<p>Inspector の Target に Hierarchy の Sphere を入れます。<br>
+<mark title="通常の更新処理の後で呼ばれる処理です。">LateUpdate</mark> は通常の <mark title="再生中に画面の更新ごとに呼ばれる処理です。">Update</mark> が済んでから動くので、移動後の場所を使えます。</p>
+
+<p>図解　玉の位置に、高さと後ろへの距離を足す。<br>
+<img src="diagrams/camera-side.png" width="1280" height="600" alt="玉の位置に、高さと後ろへの距離を足す。横から見るとカメラは玉の後ろ。玉が回転してもこの位置関係を保つ。" /></p>
+
+<h2>回転を試す</h2>
+
+<p>再生中に Sphere の Position X を 2、Rotation Z を 90 にします。<br>
+カメラも右へ 2 動き、画面が傾かなければ成功です。</p>
+
+<p>映らない場合は Target とカメラの角度を確認します。<br>
+「コインの小径」には追従処理が入っているので、同時に二つの処理で位置を変えないようにします。</p>
+
+<p>次に試す　<a href="#Unity-Vectors">位置の差を計算する</a>　／　<a href="#Home">ホームに戻る</a></p>

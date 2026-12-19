@@ -1,0 +1,322 @@
+<h1>C# 基本文法</h1>
+
+<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <strong>C# 基本文法</strong></p>
+
+<details>
+<summary>用語の意味を確認する（10語）</summary>
+<ul>
+<li><strong>型</strong>　数値や文字など、扱えるデータの種類を決めるものです。</li>
+<li><strong>変数</strong>　得点などの値を覚えておくために名前を付けた場所です。</li>
+<li><strong>定数</strong>　一度決めた値を途中で変更せずに使うための名前です。</li>
+<li><strong>配列</strong>　複数の値を順に並べ、番号で取り出せるようにしたものです。</li>
+<li><strong>List</strong>　値を順に並べ、後から項目を追加したり削除したりできる仕組みです。</li>
+<li><strong>Dictionary</strong>　名前と得点のように、目印と値を組にして目印から値を探せる仕組みです。</li>
+<li><strong>メソッド</strong>　一連の処理に名前を付け、必要なときに呼び出せるようにしたものです。</li>
+<li><strong>戻り値</strong>　呼び出した処理から受け取る結果のことです。</li>
+<li><strong>クラス</strong>　データと処理をひとまとめにして使うための設計図です。</li>
+<li><strong>null</strong>　対象が何も指定されていないことを表す値です。</li>
+</ul>
+</details>
+
+<h2>最初の例を動かす準備</h2>
+
+<p>練習用の MonoBehaviour Script を作り、空の GameObject に付けます。<br>
+先頭に using UnityEngine; を残し、クラス内に <code>private void Start() { }</code> を一つだけ用意します。</p>
+
+<p>最初の例を Start の波括弧の中に入れて再生します。<br>
+Console に 2/5 枚の記録と False が出れば成功です。<br>
+別の例を試すときは前の例を外し、同じ名前の変数を二度作らないようにします。</p>
+
+<h2>ページ内目次</h2>
+
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>項目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コイン数や速度を記録する</td>
+<td><a href="#Script-Reference-CSharp/%E5%9E%8B%E5%A4%89%E6%95%B0%E5%AE%9A%E6%95%B0"><mark title="数値や文字など、扱えるデータの種類を決めるものです。">型</mark>・<mark title="得点などの値を覚えておくために名前を付けた場所です。">変数</mark>・<mark title="一度決めた値を途中で変更せずに使うための名前です。">定数</mark></a></td>
+</tr>
+<tr>
+<td>所持金や状態で処理を分ける</td>
+<td><a href="#Script-Reference-CSharp/%E6%9D%A1%E4%BB%B6%E5%88%86%E5%B2%90%E3%81%A8%E6%BC%94%E7%AE%97%E5%AD%90">条件分岐と演算子</a></td>
+</tr>
+<tr>
+<td>複数のアイテムを順番に処理する</td>
+<td><a href="#Script-Reference-CSharp/%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%97">繰り返し</a></td>
+</tr>
+<tr>
+<td>出現位置やアイテムをまとめて持つ</td>
+<td><a href="#Script-Reference-CSharp/%E9%85%8D%E5%88%97listdictionary"><mark title="複数の値を順に並べ、番号で取り出せるようにしたものです。">配列</mark>・<mark title="値を順に並べ、後から項目を追加したり削除したりできる仕組みです。">List</mark>・<mark title="名前と得点のように、目印と値を組にして目印から値を探せる仕組みです。">Dictionary</mark></a></td>
+</tr>
+<tr>
+<td>判定や計算を使い回す</td>
+<td><a href="#Script-Reference-CSharp/%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%A8%E6%88%BB%E3%82%8A%E5%80%A4"><mark title="一連の処理に名前を付け、必要なときに呼び出せるようにしたものです。">メソッド</mark>と<mark title="呼び出した処理から受け取る結果のことです。">戻り値</mark></a></td>
+</tr>
+<tr>
+<td>ゲームの状態と操作をひとまとめにする</td>
+<td><a href="#Script-Reference-CSharp/%E3%82%AF%E3%83%A9%E3%82%B9%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3enum"><mark title="データと処理をひとまとめにして使うための設計図です。">クラス</mark>・プロパティ・enum</a></td>
+</tr>
+<tr>
+<td>Inspector で割り当てた対象を使う</td>
+<td><a href="#Script-Reference-CSharp/null-%E3%81%A8%E5%8F%82%E7%85%A7"><mark title="対象が何も指定されていないことを表す値です。">null</mark> と参照</a></td>
+</tr>
+</tbody>
+</table>
+
+<p>例を試すときは、練習用の <code>MonoBehaviour</code> で1項目ずつ動かしてください。<br>
+変数の宣言や計算だけの例は <code>Start()</code> の中に書きます。<br>
+フィールドやメソッドを含む例には、コードを置く場所を添えています。</p>
+
+<h2><a name="型変数定数"></a>型・変数・定数</h2>
+
+<p><strong>使う場面</strong><br>
+個数には <code>int</code>、座標や速度の小数には <code>float</code>、オン・オフには <code>bool</code>、セリフには <code>string</code> を使います。<br>
+固定の値は <code>const</code> で名前を付けると、その数字が何を表しているか分かります。</p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　Start の中に入れます。</p>
+
+<pre><code class="language-csharp">const int goal = 5;
+int coins = 2;
+float seconds = 1.5f;
+bool isGoalOpen = coins &gt;= goal;
+string message = $&quot;{coins}/{goal} 枚、経過 {seconds} 秒&quot;;&#10;
+Debug.Log(message); // 2/5 枚、経過 1.5 秒（小数点の表記は環境に依存）
+Debug.Log(isGoalOpen); // False
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>5 / 2</code> は整数の <code>2</code>、<code>5f / 2</code> は <code>2.5f</code> になります。</li>
+<li><code>var coins = 2;</code> と書いても、推論された型は <code>int</code> に決まります。</li>
+<li><code>Start()</code> の中のローカル変数は <code>Update()</code> から参照できません。<br>
+フレームをまたいで値を使うなら、クラスのフィールドに持たせます。</li>
+</ul>
+
+<h2><a name="条件分岐と演算子"></a>条件分岐と演算子</h2>
+
+<p><strong>使う場面</strong><br>
+コインが足りていて、ゲームが進行中ならゲートを開く、というように複数の条件を組み合わせます。<br>
+<code>if</code>・<code>else if</code>・<code>else</code> は上から順に調べ、最初に成立した処理を実行します。</p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　Start の中に入れます。</p>
+
+<pre><code class="language-csharp">int coins = 4;
+int price = 3;
+bool isPaused = false;&#10;
+if (isPaused)
+{
+    Debug.Log(&quot;一時停止中&quot;);
+}
+else if (coins &gt;= price &amp;&amp; price &gt; 0)
+{
+    coins -= price;
+    Debug.Log($&quot;ゲートを開く。残り {coins} 枚&quot;); // 残り 1 枚
+}
+else
+{
+    Debug.Log(&quot;ゲートを開けない&quot;);
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>=</code> は値を入れる代入、<code>==</code> は等しいかを確かめる比較です。</li>
+<li><code>&amp;&amp;</code> は両方、<code>||</code> は少なくとも片方が成立したときに真になります。<br>
+<code>!</code> は真偽を反転します。</li>
+<li>値が複数の決まった候補に分かれるときは <code>switch</code> の <code>case</code> を使えます。<br>
+どれにも当てはまらなかった場合は <code>default</code> に書きます。</li>
+</ul>
+
+<h2><a name="繰り返し"></a>繰り返し</h2>
+
+<p><strong>使う場面</strong><br>
+添字が欲しいときは <code>for</code>、すべての要素を順番に読みたいときは <code>foreach</code> を使います。<br>
+条件が成り立つ間だけ続けたい場合は <code>while</code> が適しています。</p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　Start の中に入れます。</p>
+
+<pre><code class="language-csharp">int[] rewards = { 2, 0, 3, 1 };
+int total = 0;&#10;
+foreach (int reward in rewards)
+{
+    if (reward &lt;= 0)
+    {
+        continue;
+    }&#10;
+    total += reward;
+    if (total &gt;= 5)
+    {
+        break;
+    }
+}&#10;
+Debug.Log(total); // 5
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>continue</code> は次の要素へ進み、<code>break</code> はループそのものを終えます。</li>
+<li><code>for (int i = 0; i &lt; rewards.Length; i++)</code> のように、添字は <code>Length</code> より小さい範囲にします。</li>
+<li>終了条件が変わらない <code>while</code> は Unity の画面を止めてしまうことがあります。<br>
+次のフレームを待つ処理には、<code>Update()</code> や Coroutine を使います。</li>
+</ul>
+
+<h2><a name="配列listdictionary"></a>配列・List・Dictionary</h2>
+
+<p><strong>使う場面</strong><br>
+個数が一定なら配列、追加・削除するなら <code>List&lt;T&gt;</code>、名前や ID で値を調べるなら <code>Dictionary&lt;TKey, TValue&gt;</code> が使えます。<br>
+List と Dictionary を使う例では、ファイルの先頭に <code>using System.Collections.Generic;</code> を追加します。</p>
+
+<p>角かっこの中の数字は、読みたい箱の番号です。<br>
+<img src="diagrams/array-index.png" width="1280" height="600" alt="配列 stageCosts の番号 0、1、2 に値 0、3、5 が入るため、stageCosts[1] は 3。" /></p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　Start の中に入れます。</p>
+
+<pre><code class="language-csharp">int[] stageCosts = { 0, 3, 5 };
+var items = new List&lt;string&gt; { &quot;鍵&quot; };
+items.Add(&quot;コイン&quot;);&#10;
+var countsById = new Dictionary&lt;string, int&gt; { [&quot;coin&quot;] = 2 };&#10;
+Debug.Log(stageCosts[1]); // 3
+Debug.Log(items.Count); // 2&#10;
+if (countsById.TryGetValue(&quot;coin&quot;, out int coinCount))
+{
+    Debug.Log(coinCount); // 2
+}
+</code></pre>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li>配列と List の先頭は <code>[0]</code> です。<br>
+要素数は配列で <code>Length</code>、List と Dictionary で <code>Count</code> を使います。</li>
+<li>Dictionary のキーがないことも想定し、<code>TryGetValue</code> の結果を確認してから値を使います。</li>
+<li><code>foreach</code> で列挙している List の要素を削除するときは、先に削除対象を集めるか、添字を後ろからたどります。</li>
+</ul>
+
+<h2><a name="メソッドと戻り値"></a>メソッドと戻り値</h2>
+
+<p><strong>使う場面</strong><br>
+処理に名前を付けると、ショップやゲートなど別の場面から同じ判定を呼べます。<br>
+引数は渡す値で、戻り値は呼び出し元に返す結果です。</p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　クラス内で既存の Start ごと置き換えます。</p>
+
+<pre><code class="language-csharp">private static bool HasEnoughCoins(int coins, int price)
+{
+    return coins &gt;= price;
+}&#10;
+private void Start()
+{
+    Debug.Log(HasEnoughCoins(5, 3)); // True
+    Debug.Log(HasEnoughCoins(2, 3)); // False
+}
+</code></pre>
+
+<p>この例の2つのメソッドは、クラスの中に並べて置きます。</p>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>void</code> は戻り値なしです。<br>
+<code>return;</code> と書くと、その場でメソッドを終えられます。</li>
+<li><code>bool</code> や <code>int</code> を返すメソッドでは、どの分岐を通っても対応する型の値を返します。</li>
+<li>外から渡した値だけで答えが決まる判定を切り出すと、画面表示の処理と分けて試せます。</li>
+</ul>
+
+<h2><a name="クラスプロパティenum"></a>クラス・プロパティ・enum</h2>
+
+<p><strong>使う場面</strong><br>
+クラスはデータと操作をまとめます。<br>
+プロパティで外から読める値を決め、<code>enum</code> で準備中・プレイ中・クリアなどの状態に名前を付けられます。</p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　型の定義例です。<br>
+クラスの外に置き、これだけでは画面に何も出ません。</p>
+
+<pre><code class="language-csharp">public enum GameState
+{
+    Ready,
+    Playing,
+    Cleared
+}&#10;
+public sealed class StageProgress
+{
+    public GameState State { get; private set; } = GameState.Ready;&#10;
+    public void Begin()
+    {
+        if (State == GameState.Ready)
+        {
+            State = GameState.Playing;
+        }
+    }
+}
+</code></pre>
+
+<p><code>StageProgress</code> と <code>GameState</code> は、<code>MonoBehaviour</code> の外側に宣言します。<br>
+<code>Start()</code> などで <code>var progress = new StageProgress();</code>、<code>progress.Begin();</code> の順に呼ぶと、<code>progress.State</code> は <code>Playing</code> になります。</p>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>private set</code> のプロパティは、外側から読めます。<br>
+書き換えはクラス内で行います。</li>
+<li>普通の C# クラスは <code>new</code> で作れます。<br>
+GameObject に付ける <code>MonoBehaviour</code> は、Unity が Component として生成します。</li>
+<li><code>static</code> のフィールドはインスタンスごとに分かれません。<br>
+プレイヤーごとの HP や所持金には、インスタンスのフィールドを使います。</li>
+</ul>
+
+<h2><a name="null-と参照"></a>null と参照</h2>
+
+<p><strong>使う場面</strong><br>
+別の GameObject や Component を参照するときは、割り当てが済んでいるか確認します。<br>
+例では目印の位置をログに出し、割り当てがない場合は Console に原因を表示します。</p>
+
+<p><strong>コード例</strong></p>
+
+<p><strong>部分コード</strong>　クラス内で既存の Start ごと置き換えます。</p>
+
+<pre><code class="language-csharp">[SerializeField] private Transform target;&#10;
+private void Start()
+{
+    if (target == null)
+    {
+        Debug.LogWarning(&quot;Inspector の Target に目印を割り当ててください。&quot;, this);
+        return;
+    }&#10;
+    Debug.Log(target.position, this);
+}
+</code></pre>
+
+<p>フィールドと <code>Start()</code> をクラスの中に置き、Inspector の <strong>Target</strong> に目印の GameObject を登録します。</p>
+
+<p><strong>つまずきやすい点</strong></p>
+
+<ul>
+<li><code>NullReferenceException</code> が出たら、Console の行番号を開き、その行の参照を確認します。</li>
+<li>同じ GameObject にあるか分からない Component を探すときは、<code>TryGetComponent&lt;T&gt;()</code> の結果を分岐に使えます。</li>
+<li><code>int</code> の <code>0</code> は有効な数値です。<br>
+<code>null</code> はここで扱う <code>Transform</code> のような参照型について、参照先がないことを表します。</li>
+</ul>
+
+<h2>参考資料</h2>
+
+<p><a href="https://learn.microsoft.com/ja-jp/dotnet/csharp/">Microsoft Learn の C# リファレンス</a></p>

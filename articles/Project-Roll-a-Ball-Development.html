@@ -1,0 +1,92 @@
+<h1>Roll-a-Ball で実装したもの</h1>
+
+<p><a href="#Project-Roll-a-Ball">Roll-a-Ball の事例トップ</a></p>
+
+<details>
+<summary>用語の意味を確認する（10語）</summary>
+<ul>
+<li><strong>WASD</strong>　キーボードの W・A・S・D の4キーで前後左右に動かす操作です。</li>
+<li><strong>シーン</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>導線</strong>　プレイヤーが次にどこへ進めばよいか分かるように設計した道筋です。</li>
+<li><strong>URP</strong>　Unity で光や影などを計算し、ゲームの画面を描く仕組みの一つです。</li>
+<li><strong>シェーダー</strong>　物の表面の色や光の反射など、画面での見え方を決めるプログラムです。</li>
+<li><strong>DOTween</strong>　位置や色などを時間に合わせて滑らかに変えるための Unity 用ツールです。</li>
+<li><strong>UI</strong>　ボタンやメニューなど、プレイヤーが情報を見たり操作したりする部分です。</li>
+<li><strong>HUD</strong>　プレイ中の画面に重ねて表示する、得点や残り時間などの情報です。</li>
+<li><strong>Prefab</strong>　設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。</li>
+</ul>
+</details>
+
+<h2>同じ仕組みを小さく試す</h2>
+
+<p>通過を知るには<a href="#Unity-Physics">床を通り抜ける実験</a>、玉を追うには<a href="#Unity-Camera">カメラの位置を保つ実験</a>を使えます。</p>
+
+<p>練習では通過時に名前を表示してから、記録した場所へ戻す処理に進みます。<br>
+実際の作品のコードとは別に、仕組みを一つずつ確かめる例です。</p>
+
+<h2>遊べる形までの流れ</h2>
+
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>取り組んだこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>遊びの核を試作</td>
+<td><mark title="キーボードの W・A・S・D の4キーで前後左右に動かす操作です。">WASD</mark> で玉を動かし、マウスでカメラを操作する機能をテスト用<mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">シーン</mark>で試作。<br>
+落下からの復帰を追加し、後に矢印キーでも移動できるように調整。<br>
+<a href="https://github.com/R-production004682/Roll-a-Ball/pull/28">移動 <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> #28</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/212">入力とジャンプ台 PR #212</a></td>
+</tr>
+<tr>
+<td>個別の機能をつなぐ</td>
+<td>インゲーム（プレイ中）とアウトゲーム（タイトルやメニューなど）のテスト用シーンから、本番用のシーンに機能を統合。<br>
+ゴールで結果を表示し、クリア状態を保存して次のステージ選択につなぐ。<br>
+<a href="https://github.com/R-production004682/Roll-a-Ball/pull/33">シーン統合 PR #33</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/101">セーブ管理 PR #101</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/109">ゴールとリザルト PR #109</a></td>
+</tr>
+<tr>
+<td>ステージを制作</td>
+<td>モデル担当が草ブロック・木・柵・コインなどを追加。<br>
+ゲームデザイン担当がステージ 1 のスタート・散歩エリアやカーブを組み立て、プレイできる<mark title="プレイヤーが次にどこへ進めばよいか分かるように設計した道筋です。">導線</mark>にした。<br>
+<a href="https://github.com/R-production004682/Roll-a-Ball/pull/200">木のモデル PR #200</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/198">ステージ PR #198</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/211">カーブ PR #211</a></td>
+</tr>
+<tr>
+<td>手応えと雰囲気を整える</td>
+<td>コイン取得・チェックポイントに演出を接続。<br>
+トゲに触れたときは破砕と暗転を挟んで復帰する。<br>
+<mark title="Unity で光や影などを計算し、ゲームの画面を描く仕組みの一つです。">URP</mark> の<mark title="物の表面の色や光の反射など、画面での見え方を決めるプログラムです。">シェーダー</mark>と <mark title="位置や色などを時間に合わせて滑らかに変えるための Unity 用ツールです。">DOTween</mark> を使い、ステージには風や鳥の環境音を重ねた。<br>
+<a href="https://github.com/R-production004682/Roll-a-Ball/pull/183">コイン演出 PR #183</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/193">トゲ PR #193</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/pull/210">環境音 PR #210</a></td>
+</tr>
+</tbody>
+</table>
+
+<p><img src="images/GameplayEnvironment.png" width="1920" height="1080" alt="環境調整後の GameplayScene。草地、コース、玉、HUD が映るゲーム画面。" /></p>
+
+<h2><mark title="ボタンやメニューなど、プレイヤーが情報を見たり操作したりする部分です。">UI</mark> 素材を各画面へ展開</h2>
+
+<p>共通ボタン・パネル・アイコンと、タイトルや <mark title="プレイ中の画面に重ねて表示する、得点や残り時間などの情報です。">HUD</mark> などの画面固有素材を別々の Issue にしました。<br>
+組み込み担当は、素材がそろった順に Unity の UI <mark title="設定済みのキャラクターや仕掛けなどを何度も使えるように保存したひな形です。">Prefab</mark> と画面へ反映しました。<br>
+木漏れ日の絵本をテーマに、タイトル・ステージ選択・HUD・ポーズ・設定・リザルトのトーンを揃え、押下音やボタンの反応を共通化しました。<br>
+移行後のコードには、タイトルとステージ選択を持つ <code>HomeScene</code>、ゲームプレイ用の <code>GameplayScene</code> が収録されています。</p>
+
+<p><img src="images/title.png" width="1366" height="768" alt="木漏れ日の絵本をテーマにした Roll-a-Ball のタイトル画面。" /></p>
+
+<details>
+<summary>当時の記録と関連資料（4件）</summary>
+<ul>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/issues/159">共通 UI 素材 Issue #159</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/issues/208">UI 組み込み Issue #208</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/pull/213">UI 統一 PR #213</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/tree/master/Roll-a-Ball/Assets/Scenes">シーンの一覧</a></li>
+</ul>
+</details>
+
+<h2>企画と実装の記録</h2>
+
+<p>企画では森から山頂までの 5 ステージを想定していました。<br>
+ステージ 1 の制作や各ギミックの実装は PR で追跡でき、ステージ 1〜5 の配置・検証は移行前の Issue で未完了として記録されています。</p>
+
+<p>参照：<a href="https://github.com/R-production004682/Roll-a-Ball/issues/73">ステージ設計 Issue #73</a>・<a href="https://github.com/R-production004682/Roll-a-Ball/issues/110">ステージ配置・検証 Issue #110</a></p>

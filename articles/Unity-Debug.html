@@ -1,0 +1,48 @@
+<h1>得点が増えない原因を一行ずつ調べる</h1>
+
+<p><mark title="調べたい行でプログラムを一時停止する印です。">ブレークポイント</mark> を置くと、その行を実行する直前の値を読めます。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>ブレークポイント</strong>　調べたい行でプログラムを一時停止する印です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>GameObject</strong>　場面に置く物の基本単位です。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+</ul>
+</details>
+
+<h2>まず数字で追う</h2>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で CheckScore を作り、保存後に 空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
+
+<p><strong>完成コード</strong>　CheckScore.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;&#10;
+public sealed class CheckScore : MonoBehaviour
+{
+    private void Start()
+    {
+        int points = 2;
+        Debug.Log(points);
+        points += 1;
+        Debug.Log(points);
+    }
+}
+</code></pre>
+
+<p>再生すると <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に 2、3 の順で出ます。<br>
+片方しか出ないなら、その直前で赤いエラーが出ていないか見ます。</p>
+
+<h2>Visual Studio で途中の値を見る</h2>
+
+<p>停止して Visual Studio で points += 1 の左端をクリックし、赤い丸を付けます。<br>
+Attach to Unity で対象の Editor に接続し、デバッグを有効にする案内があれば従います。</p>
+
+<p>Unity で再生し、止まったら points にマウスを重ねます。<br>
+値が 2 なら F10 で一行進め、3 に変わるのを見て F5 で続けます。</p>
+
+<p>止まらない場合は接続先と、保存したファイルの場所を確認します。<br>
+調査後は赤い丸を外し、デバッグを終了します。</p>
+
+<p>次に試す　<a href="#Unity-Profiler">遅い場所を調べる</a>　／　<a href="#Home">ホームに戻る</a></p>

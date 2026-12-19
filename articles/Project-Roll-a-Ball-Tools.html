@@ -1,0 +1,113 @@
+<h1>Roll-a-Ball の使用ツールとチームの進め方</h1>
+
+<p><a href="#Project-Roll-a-Ball">Roll-a-Ball の事例トップ</a></p>
+
+<details>
+<summary>用語の意味を確認する（9語）</summary>
+<ul>
+<li><strong>Unity Hub</strong>　Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。</li>
+<li><strong>C#</strong>　Unity でゲームの動きやルールを書くために使うプログラミング言語です。</li>
+<li><strong>UI</strong>　ボタンやメニューなど、プレイヤーが情報を見たり操作したりする部分です。</li>
+<li><strong>Issue</strong>　やることや不具合、担当者などを記録して相談する場所です。</li>
+<li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
+<li><strong>GUI</strong>　ボタンやメニューなどを画面上で操作する方式です。</li>
+<li><strong>CLI</strong>　文字で命令を入力して操作する方式です。</li>
+<li><strong>Git LFS</strong>　大きな画像や音声などを別に保管し、Git から管理できる仕組みです。</li>
+<li><strong>GitHub Actions</strong>　コードを送ったときなどに、検査や通知を自動で実行する GitHub の機能です。</li>
+</ul>
+</details>
+
+<h2>役割を一つ選んで読む</h2>
+
+<p>企画担当なら Issue で完成条件を探し、実装担当なら Unity で変える対象を絞ります。<br>
+確認担当なら PR から操作手順を読み、同じ結果になるかを調べます。</p>
+
+<p>例えば「通過後に落ちても直前の地点に戻る」という条件なら、通過前と後の両方を試します。</p>
+
+<h2>ツールと使いどころ</h2>
+
+<table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>プロジェクトでの使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><mark title="Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。">Unity Hub</mark>・Unity 6000.3.20f1・<mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark></td>
+<td>Editor のバージョンを揃え、3D のステージ、玉の操作、<mark title="ボタンやメニューなど、プレイヤーが情報を見たり操作したりする部分です。">UI</mark>、音、演出を実装・確認。</td>
+</tr>
+<tr>
+<td>Git・GitHub・SourceTree</td>
+<td>Git で変更履歴を管理し、GitHub で <mark title="やることや不具合、担当者などを記録して相談する場所です。">Issue</mark>・<mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark>・レビューを扱う。<br>
+SourceTree は <mark title="ボタンやメニューなどを画面上で操作する方式です。">GUI</mark> 操作の案内に使い、README では Git <mark title="文字で命令を入力して操作する方式です。">CLI</mark>・GitHub Desktop も選択肢として掲載。</td>
+</tr>
+<tr>
+<td><mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark></td>
+<td>PNG・FBX・WAV などの大容量素材を管理。<br>
+対象は Unity プロジェクト直下の <code>.gitattributes</code> に記載。</td>
+</tr>
+<tr>
+<td>Google スライド</td>
+<td>ステージ構成・環境アセット・サウンド・演出の共通仕様を参照。<br>
+Issue で担当ごとの実装と完了条件に落とし込む。</td>
+</tr>
+<tr>
+<td>Discord・<mark title="コードを送ったときなどに、検査や通知を自動で実行する GitHub の機能です。">GitHub Actions</mark></td>
+<td>Discord で相談とレビュー依頼。<br>
+Actions で Issue の作成・割当・クローズと、PR の作成・マージを通知。<br>
+C# の書式チェックと Unity の <code>.meta</code> チェックを設定。</td>
+</tr>
+<tr>
+<td>GitHub Wiki</td>
+<td>Unity・Git のセットアップや、プロジェクト固有のデバッグ・ビルド手順を共有。</td>
+</tr>
+</tbody>
+</table>
+
+<details>
+<summary>当時の記録と関連資料（5件）</summary>
+<ul>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/README.md">プロジェクト README</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/wiki/SourceTree%E3%81%AE%E5%B0%8E%E5%85%A5%E3%81%A8%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C">SourceTree の手順</a></li>
+<li><a href="https://github.com/R-production004682/Roll-a-Ball/issues/110">ステージ検証 Issue #110</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/5d03eaa90ec043d9c4e01b97d527993dfd43a1de/Roll-a-Ball/.gitattributes">LFS 設定</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/tree/master/.github/workflows">Actions の設定</a></li>
+</ul>
+</details>
+
+<h2>Issue からマージまで</h2>
+
+<p>緑の線が担当者の作業です。<br>
+<img src="diagrams/git-branch.png" width="1280" height="600" alt="master から分岐して変更を記録し、PR で確認してから master に取り込む。" /></p>
+
+<ol>
+<li><strong>Issue に作業を書く。</strong><br>
+担当、対象機能、完了条件を決める。</li>
+<li><strong>最新の <code>master</code> から <code>feature/担当内容</code> を作る。</strong><br>
+差分をコミットして GitHub に push する。</li>
+<li><strong><code>master</code> 向けに PR を出す。</strong><br>
+対応 Issue、変更内容、スクリーンショットや動画、レビュー時の再現手順を記載する。</li>
+<li><strong>Unity と GitHub で確認する。</strong><br>
+PR のチェックリストに従って Console と Play モードを確認する。<br>
+Actions の結果を見て、チームのレビュー後にマージする。</li>
+</ol>
+
+<details>
+<summary>当時の記録と関連資料（4件）</summary>
+<ul>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/master/README.md#-git-%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E9%81%8B%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB">ブランチ運用ルール</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/5d03eaa90ec043d9c4e01b97d527993dfd43a1de/.github/PULL_REQUEST_TEMPLATE.md">PR テンプレート</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/5d03eaa90ec043d9c4e01b97d527993dfd43a1de/.github/workflows/format-check.yaml">書式チェック</a></li>
+<li><a href="https://github.com/Ludorchester/Roll-a-Ball/blob/5d03eaa90ec043d9c4e01b97d527993dfd43a1de/.github/workflows/meta-check.yaml">Unity Meta Check</a></li>
+</ul>
+</details>
+
+<p><a href="#Team-GitHub-Actions">CI の確認手順と現行の <code>.meta</code> チェックの調査結果</a></p>
+
+<h2>実例　チェックポイントを組み込む</h2>
+
+<p>到達時の演出を <a href="https://github.com/R-production004682/Roll-a-Ball/issues/182">Issue #182</a> で切り出し、<a href="https://github.com/R-production004682/Roll-a-Ball/pull/190">PR #190</a> で復帰地点とエフェクトを同じ Prefab（再利用できる部品）に接続しました。<br>
+PR には、初回到達・再接触・落下・再挑戦での挙動が記録されています。<br>
+共有シーンの変更をチェックポイントの配置・置換に絞ったため、レビュー時に確認する範囲も明確になりました。</p>

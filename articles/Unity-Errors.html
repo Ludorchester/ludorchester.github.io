@@ -1,0 +1,39 @@
+<h1>Console の赤い行から原因を探す</h1>
+
+<p><mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> は Window → General → Console で開きます。<br>
+最初の赤い行を選び、全文を下の欄で読みます。</p>
+
+<details>
+<summary>用語の意味を確認する（3語）</summary>
+<ul>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>参照</strong>　どの物や部品を使うかを示すつながりです。</li>
+</ul>
+</details>
+
+<h2>再生できないとき</h2>
+
+<p>例として <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark>/Player.cs(25,10): error CS1002: ; expected と出たら、文末のセミコロンを探します。</p>
+
+<p>図解　Player.cs(25,10) を手掛かりにする。<br>
+<img src="diagrams/error-location.png" width="1280" height="600" alt="Player.cs(25,10) を手掛かりにする。記号の付け忘れは、一つ前の行の末尾も見る。" /></p>
+
+<p>エラーをダブルクリックして該当行を開きます。<br>
+たとえば <code>int coins = 3</code> の末尾に ; を足し、<code>int coins = 3;</code> として保存します。</p>
+
+<p>Unity に戻り、変換が終わってから赤い行が減ったかを見ます。<br>
+一カ所の誤りで後の行も読めなくなるので、先頭から一つずつ直します。</p>
+
+<h2>再生中に止まるとき</h2>
+
+<p>NullReferenceException は、使おうとした相手がないときに出ます。<br>
+下の欄から自分の Assets 内の .cs が載った行を探します。</p>
+
+<p>たとえば <code>target.position</code> で失敗したら、停止してその部品の Target 欄を確認します。<br>
+<mark title="どの物や部品を使うかを示すつながりです。">参照</mark> が None なら対象を入れ、Clear で古い表示を消して同じ操作を繰り返します。</p>
+
+<p>相談するときは「再生直後、Player.cs の 25 行目、Target は Cube」のように、操作、エラー全文、設定を添えます。<br>
+個人名を含むパスは伏せましょう。</p>
+
+<p>次に試す　<a href="#Practice-Start">小さな問題で試す</a>　／　<a href="#Home">ホームに戻る</a></p>

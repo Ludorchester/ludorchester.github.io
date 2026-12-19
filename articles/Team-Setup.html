@@ -1,0 +1,76 @@
+<h1>実装を始めるまで</h1>
+
+<p>共有の Unity <mark title="一つのゲームを作るための素材、プログラム、設定をまとめたものです。">プロジェクト</mark>を自分の PC に取得し、起動できるところまで進めます。</p>
+
+<details>
+<summary>用語の意味を確認する（11語）</summary>
+<ul>
+<li><strong>プロジェクト</strong>　一つのゲームを作るための素材、プログラム、設定をまとめたものです。</li>
+<li><strong>リポジトリ</strong>　プロジェクトのファイルと変更履歴をまとめて保管する場所です。</li>
+<li><strong>Unity Hub</strong>　Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。</li>
+<li><strong>Unity Editor</strong>　ゲームの画面を組み立てたり、実際に動かしたりする編集ソフトです。</li>
+<li><strong>SSH</strong>　GitHub などとやり取りするデータを暗号化して送る接続方法です。</li>
+<li><strong>公開鍵</strong>　自分の PC にある秘密鍵と対にして、接続先が本人を確認するために使う情報です。</li>
+<li><strong>クローン</strong>　プロジェクトを変更履歴ごと自分の PC にコピーする操作です。</li>
+<li><strong>インポート</strong>　外部の画像や音声などを Unity で使える形に取り込む処理です。</li>
+<li><strong>Console</strong>　プログラムのメッセージや、警告、エラーが表示される画面です。</li>
+<li><strong>Scene</strong>　ステージやタイトル画面など、ゲームの一場面をまとめたものです。</li>
+<li><strong>ブランチ</strong>　他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。</li>
+</ul>
+</details>
+
+<p><img src="images/9229f682-b15d-4d59-94ad-c486358bf123.png" width="3200" height="1800" alt="Unity 開発の導入フロー。URL の取得からクローン、起動確認、ブランチ作成と PR まで。" /></p>
+
+<h2>先にそろえるもの</h2>
+
+<ul>
+<li>GitHub アカウントと、チームから共有された<mark title="プロジェクトのファイルと変更履歴をまとめて保管する場所です。">リポジトリ</mark>の URL。</li>
+<li>SourceTree と <mark title="Unity のバージョンを管理し、作業するプロジェクトを開くアプリです。">Unity Hub</mark>。</li>
+<li>チームが指定したバージョンの <mark title="ゲームの画面を組み立てたり、実際に動かしたりする編集ソフトです。">Unity Editor</mark>。</li>
+</ul>
+
+<p>別の Unity バージョンで開くと、エラーや意図しない差分が出る場合があります。<br>
+既存プロジェクトでは、チーム指定または <code>ProjectSettings/ProjectVersion.txt</code> のバージョンを確認します。</p>
+
+<h2>1. リポジトリの URL をコピーする</h2>
+
+<p>GitHub で対象リポジトリを開き、<strong>Code → HTTPS</strong> から URL をコピーします。<br>
+チームが <mark title="GitHub などとやり取りするデータを暗号化して送る接続方法です。">SSH</mark> を使う場合は、GitHub に<mark title="自分の PC にある秘密鍵と対にして、接続先が本人を確認するために使う情報です。">公開鍵</mark>を登録してから SSH の URL を選びます。</p>
+
+<h2>2. SourceTree で<mark title="プロジェクトを変更履歴ごと自分の PC にコピーする操作です。">クローン</mark>する</h2>
+
+<ol>
+<li>SourceTree の <strong>Clone</strong> を開き、コピーした URL を貼り付けます。</li>
+<li>保存先は空のフォルダーにします。<br>
+Windows なら <code>C:\UnityProjects\ProjectName</code> などです。</li>
+<li>OneDrive や Google Drive の同期フォルダーを避け、<strong>Clone</strong> を押します。</li>
+</ol>
+
+<h2>3. Unity Hub で開く</h2>
+
+<p>Unity Hub の <strong>Projects → Add</strong> から、<code>Assets</code>、<code>Packages</code>、<code>ProjectSettings</code> が直接入っているフォルダーを選びます。<br>
+初回は<mark title="外部の画像や音声などを Unity で使える形に取り込む処理です。">インポート</mark>が終わるまで待ちます。</p>
+
+<h2>4. 起動を確認する</h2>
+
+<ul>
+<li><mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> に赤いエラーが出ていないかを確認します。</li>
+<li>チーム指定の <mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark> または動作確認用の Scene を開きます。</li>
+<li><strong>Play</strong> を押して操作できることを確かめます。</li>
+</ul>
+
+<p>確認できたら、最新版を取得し、作業用<mark title="他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。">ブランチ</mark>を作ってから編集を始めます。<br>
+変更の共有方法は <a href="#GitHub-SourceTree">GitHub と SourceTree の基本</a> を参照してください。</p>
+
+<p>クローンや起動で止まった場合は、<a href="#Unity-Git-Troubleshooting">Unity・Git で困ったときの早見表</a>から症状を選べます。</p>
+
+<h2>5. 編集前の確認</h2>
+
+<p>招待を承認したアカウントで対象ページを開けるか調べます。<br>
+404 が出たら URL、ログイン中のアカウント、閲覧権限の順に確認します。</p>
+
+<p>Unity の Project で Assets を選び、検索欄に <code>t:Scene</code> を入れます。<br>
+指定された場面をダブルクリックし、再生して開始画面を確かめたら停止します。</p>
+
+<p>SourceTree で未コミットの変更がないことを確認し、指定の統合先で Pull します。<br>
+ブランチ作成から作業名を入れ、現在の枝名が切り替われば編集を始められます。</p>

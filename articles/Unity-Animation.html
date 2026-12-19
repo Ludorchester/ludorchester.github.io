@@ -1,0 +1,32 @@
+<h1>Animation と Animator で扉を開く</h1>
+
+<p><mark title="時間とともに変わる位置や角度などを記録したデータです。">Animation Clip</mark> に動きを記録し、<mark title="動きを再生したり切り替えたりする部品です。">Animator</mark> でその動きを再生します。</p>
+
+<details>
+<summary>用語の意味を確認する（4語）</summary>
+<ul>
+<li><strong>Animation Clip</strong>　時間とともに変わる位置や角度などを記録したデータです。</li>
+<li><strong>Animator</strong>　動きを再生したり切り替えたりする部品です。</li>
+<li><strong>Transform</strong>　位置、角度、大きさを記録する部品です。</li>
+<li><strong>Inspector</strong>　選んだ物の設定を確認して変更する欄です。</li>
+</ul>
+</details>
+
+<h2>閉じた位置と開いた位置を記録する</h2>
+
+<p>Cube を作り Door と名付けます。<br>
+Position を (0, 0, 0) にして Window → Animation → Animation を開き、Door を選んで Create から Open.anim を保存します。</p>
+
+<p>Add Property → <mark title="位置、角度、大きさを記録する部品です。">Transform</mark> → Position を追加します。<br>
+赤い録画ボタンをオンにし、時刻 0:00 で Y を 0、1:00（一秒）で Y を 3 にします。<br>
+録画をオフにし、途中に余分な印があれば選んで削除します。</p>
+
+<h2>一回だけ開く</h2>
+
+<p>Project の Open を選び、<mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> で Loop Time を外します。<br>
+Window → Animation → Animator で Entry の矢印の先が Open か見ます。</p>
+
+<p>再生して一秒で上がり、開いたままなら成功です。<br>
+元に戻る場合は最後の位置と Loop Time、動かない場合は Door の Animator の Controller 欄を確認します。</p>
+
+<p><a href="#Home">ホームに戻る</a></p>

@@ -1,0 +1,50 @@
+<h1>コルーチンで合図を一秒ずつ出す</h1>
+
+<p><mark title="処理の途中で待ち、後から続きを動かせる仕組みです。">コルーチン</mark> を使い、画面を動かしたまま次の処理を待ちます。</p>
+
+<details>
+<summary>用語の意味を確認する（5語）</summary>
+<ul>
+<li><strong>コルーチン</strong>　処理の途中で待ち、後から続きを動かせる仕組みです。</li>
+<li><strong>Assets</strong>　ゲームで使うファイルを入れるフォルダーです。</li>
+<li><strong>GameObject</strong>　場面に置く物の基本単位です。</li>
+<li><strong>Console</strong>　プログラムのメッセージやエラーを読む画面です。</li>
+<li><strong>Update</strong>　再生中に画面の更新ごとに呼ばれる処理です。</li>
+</ul>
+</details>
+
+<h2>3、2、1 の後に GO を出す</h2>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で Countdown を作り、保存後に 空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
+
+<p><strong>完成コード</strong>　Countdown.cs の中身をすべて置き換えます。</p>
+
+<pre><code class="language-csharp">using UnityEngine;
+using System.Collections;&#10;
+public sealed class Countdown : MonoBehaviour
+{
+    private IEnumerator Start()
+    {
+        for (int i = 3; i &gt; 0; i--)
+        {
+            Debug.Log(i);
+            yield return new WaitForSeconds(1f);
+        }
+        Debug.Log(&quot;GO&quot;);
+    }
+}
+</code></pre>
+
+<p>再生して <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> の表示が約一秒ずつ変われば成功です。<br>
+Unity が Start の戻り値を見て待機を進めます。<br>
+たとえばメソッド名を Count に変えた場合は、別に作った Start の中から <code>StartCoroutine(Count());</code> で開始します。</p>
+
+<h2>一時停止中にも進めたい場合</h2>
+
+<p>WaitForSeconds はゲーム内の時間を使います。<br>
+Time.timeScale が 0 で止まるときは、現実の時間で進めたい箇所だけ WaitForSecondsRealtime に変更します。</p>
+
+<p>毎回の <mark title="再生中に画面の更新ごとに呼ばれる処理です。">Update</mark> で開始すると待機が大量に重なります。<br>
+数字が何度も出る場合は開始場所を確認します。</p>
+
+<p><a href="#Home">ホームに戻る</a></p>
