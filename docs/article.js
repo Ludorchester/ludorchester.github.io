@@ -44,11 +44,20 @@ function dressArticle(art,k){
   }
   return link((via?guideUrl(back,k):k)+'/'+encodeURIComponent(id),'<span class="node">'+star+'</span>'+(step?'<b>'+num(step[1])+'</b>':'')+'<span>'+esc(label)+'</span>',x.tagName==='H3'?'indent':'')
  }).join('')
+ // A guide can open a chapter below the page title.
+ if(via)for(const [slug,label] of steps(back)){
+  const [page,part]=slug.split('/')
+  if(page!==k||!part)continue
+  const heading=heads.find(h=>h.id===part)
+  if(heading)(heading.querySelector(':scope > .chapter + span')||heading).insertAdjacentHTML('afterbegin','<small class="step-label">'+esc(label)+'</small>')
+ }
  const next=via?via.next:nextLink?link(nextLink.getAttribute('href').slice(1),'次に試す　'+esc(nextLink.textContent)+ic('arrow')):''
  const footer=origin?resumeControl(origin):link('s'+back,ic('back')+(via?'学ぶ順番に戻る':'記事一覧'))+next
  const sectionNav='<div class="readbar">'+link('s'+back,ic('back')+groups[back])+'<div class="reader-tools"><button data-size="-1" title="文字を小さく">A−</button><button data-size="1" title="文字を大きく">A＋</button>'+saveBtn(k)+'</div></div>'
  const articleTitle=esc(item.title).split(/　|(?<=[ぁ-龠]) (?=[ぁ-龠])/u).map(t=>'<span>'+t+'</span>').join('<wbr><span class="subtitle-gap"> </span>')
- const banner='<div class="heading-plate">'+orbitBadge(i)+'<div class="eyeline">'+star+en[i]+'<i></i></div><h1>'+articleTitle+'</h1></div>'
+ const entryLabel=via?.label||item.label
+ const caption=entryLabel===item.title?'':'<div class="entry-label">'+esc(entryLabel)+'</div>'
+ const banner='<div class="heading-plate">'+orbitBadge(i)+'<div class="eyeline">'+star+en[i]+'<i></i></div>'+caption+'<h1>'+articleTitle+'</h1></div>'
  const heading=ic('list')+'このページの目次'
  const mobile=toc?'<details class="excerpt"><summary>'+heading+ic('right')+'</summary><nav>'+toc+'</nav></details>':''
  return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article>'+art.innerHTML+'</article><div class="next">'+footer+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'

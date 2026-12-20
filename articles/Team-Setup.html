@@ -19,7 +19,24 @@
 </ul>
 </details>
 
-<p><img src="images/9229f682-b15d-4d59-94ad-c486358bf123.png" width="3200" height="1800" alt="Unity 開発の導入フロー。URL の取得からクローン、起動確認、ブランチ作成と PR まで。" /></p>
+<figure class="setup-flow">
+<figcaption>チームのゲームを起動するまでの流れ</figcaption>
+<ol>
+<li><strong>GitHub で URL をコピー</strong>「Code」を開き、チームが指定した接続方法を選びます。</li>
+<li><strong>SourceTree でクローン</strong>URL を貼り付け、PC の保存先を指定します。</li>
+<li><strong>Unity Hub で開く</strong>Assets が入ったフォルダーを選び、指定のバージョンで開きます。</li>
+<li><strong>Unity で動作を確認</strong>指定の Scene を開き、Play を押します。<br>操作できれば起動成功です。</li>
+</ol>
+<details>
+<summary>起動後に変更を提出するまで</summary>
+<ol start="5">
+<li><strong>作業用ブランチを作成</strong>Pull で最新版を取得し、自分のブランチに切り替えます。</li>
+<li><strong>変更を記録</strong>動作を確かめ、必要な .meta ファイルも含めて Commit します。</li>
+<li><strong>レビューを依頼</strong>作業用ブランチを Push し、変更を確認してもらうための PR を作ります。</li>
+</ol>
+<p>main への直接の Push は避けます。<br>パスワードや API キーは含めず、競合が起きたら担当者に相談します。</p>
+</details>
+</figure>
 
 <h2>先にそろえるもの</h2>
 

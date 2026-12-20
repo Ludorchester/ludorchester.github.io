@@ -167,10 +167,11 @@ function guideUrl(i,slug){
 function guideNav(k){
  const i=guide, routeSteps=paths[i]&&steps(i)
  if(!routeSteps)return null
- const pos=routeSteps.findIndex(([slug])=>slug.split('/')[0]===k)
+ const exact=routeSteps.findIndex(([slug])=>slug===k+(anchor?'/'+anchor:''))
+ const pos=exact>=0?exact:routeSteps.findIndex(([slug])=>slug.split('/')[0]===k)
  if(pos<0)return null
  const next=routeSteps.slice(pos+1).find(([slug])=>slug.split('/')[0]!==k)
- return {i,next:next?link(guideUrl(i,next[0]),'次へ　'+esc(next[1])+ic('arrow')):link('Learning-Roadmap/'+ids[i],'目標を確認する'+ic('arrow'))}
+ return {i,label:routeSteps[pos][1],next:next?link(guideUrl(i,next[0]),'次へ　'+esc(next[1])+ic('arrow')):link('Learning-Roadmap/'+ids[i],'目標を確認する'+ic('arrow'))}
 }
 function directory(i){
  const items=category(i), pending=new Set(items), sets=[]
@@ -316,6 +317,7 @@ function restoreReading(){
   const pos=Math.max($('header').offsetHeight+54,Math.min(snap.top,innerHeight-70))
   scrollBy(0,a.getBoundingClientRect().top-pos)
   a.focus({preventScroll:true})
+  if(a.closest('.task-index'))return true
   a.classList.add('resumed')
   a.addEventListener('blur',()=>a.classList.remove('resumed'),{once:true})
  }

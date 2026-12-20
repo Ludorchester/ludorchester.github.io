@@ -178,7 +178,7 @@ header .resume{width:100%;justify-content:center;padding:7px 5%;background:#151c
 .A article .checkpoint>strong:first-child{color:#a7e6d4}
 .A article .task-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;list-style:none;padding:0}
 .A article .task-index li{position:relative;margin:0;padding:12px 15px;background:#111828;border:1px solid #313c51;border-radius:8px;height:100%;text-decoration:none;color:#d9e2f0;font-size:.9em;line-height:1.6}
-.A article .task-index li:is(:hover,:focus-within){border-color:var(--accent)}
+.A article .task-index li:hover{border-color:#647590}
 .A article .task-index a{text-decoration:none}
 .A article .task-index a:after{content:"";position:absolute;inset:0}
 .A article .task-index mark{position:relative}
@@ -202,3 +202,15 @@ header .resume{width:100%;justify-content:center;padding:7px 5%;background:#151c
  .A article .task-index li{padding:10px 12px}
 }
 @media(max-height:490px){.A .excerpt{position:static}}
+
+.heading-plate .entry-label{font-size:clamp(16px,1.4vw,20px);font-weight:600;line-height:1.6;color:#f4ce8d;margin:0 0 6px;overflow-wrap:anywhere}
+.A article .setup-flow{margin:1.6em 0;padding:clamp(12px,2vw,24px);background:#10192a;border:1px solid #36445d;border-radius:14px;overflow-wrap:anywhere}
+.setup-flow figcaption{font-weight:600;color:#ffe5b5;line-height:1.6}
+.A article .setup-flow ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(15em,40%)),1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none;counter-reset:stage}
+.A article .setup-flow ol[start="5"]{counter-reset:stage 4;grid-template-columns:1fr;padding:0 12px}
+.A article .step-label{display:block;color:#f4ce8d;font:600 16px/1.6 var(--sans,sans-serif);margin-bottom:4px}
+.A article .setup-flow li{counter-increment:stage;background:#18253a;border:1px solid #394a67;border-radius:9px;padding:14px;margin:0;color:#dae5f4;font-size:.94em;line-height:1.7}
+.A article .setup-flow li strong{display:flex;align-items:baseline;gap:10px;color:#fff2d9;margin-bottom:6px}
+.A article .setup-flow li strong:before{content:counter(stage,decimal-leading-zero);color:#efc986;font:600 1.1em/1.4 Georgia,serif}
+.A article .setup-flow li:nth-child(4){border-color:#598c86;background:#142e35}
+.A article .setup-flow details{margin:14px 0 0}

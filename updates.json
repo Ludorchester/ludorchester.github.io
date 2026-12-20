@@ -1,5 +1,23 @@
 [
   {
+    "id": "guide-titles-and-setup",
+    "date": "2026-12-21",
+    "kind": "修正",
+    "title": "記事を開いたあとも、選んだカードの見出しを確認できます",
+    "summary": "記事の上部に、選んだカードや一覧の見出しを表示しました。「ゲームを起動する」の図を画面幅に合わせて読みやすくし、学習ロードマップに戻ったときに黄色い枠が残る問題も直しました。",
+    "links": [
+      {
+        "label": "チームのゲームを起動する",
+        "target": "Team-Setup"
+      },
+      {
+        "label": "担当別の学習ロードマップ",
+        "target": "Learning-Roadmap"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "reading-and-search",
     "date": "2026-12-19",
     "kind": "機能追加",
