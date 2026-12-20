@@ -58,6 +58,14 @@ public sealed class CoinScorePractice : MonoBehaviour
 <p><strong>確認結果</strong>　<code>1/5</code>、<code>3/5</code>、<code>4/5</code>、<code>5/5</code>、<code>ゴール解放</code> の順に出ます。<br>
 <mark title="今回の残りの処理を飛ばして、次の繰り返しに進む命令です。"><code>continue</code></mark> で 0 を飛ばし、<code>Mathf.Min</code> で上限を守り、<mark title="今の繰り返しなどをその場で終える命令です。"><code>break</code></mark> で残りの入力を処理する前に終了します。</p>
 
+<figure data-motion="score">
+<figcaption>0 と最後の 2 は、なぜ合計に入らない？</figcaption>
+<p>「次の一手」で、上のコードのうち判定と加算の部分を順に追います。<br>
+金色の数字が今読んでいる値（<code>amount</code>）です。<br>
+合計を <code>score</code>、目標の 5 を <code>target</code> として追います。<br>
+0 で加算を飛ばすところと、5 点で繰り返しを終えるところを比べましょう。</p>
+</figure>
+
 <h2><a name="問22点の間を往復する足場を作る"></a>問2　2点の間を往復する足場を作る</h2>
 
 <p>左がオブジェクトの親子関係、右が実際の動きです。<br>

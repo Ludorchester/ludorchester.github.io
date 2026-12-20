@@ -16,6 +16,15 @@
 <code>docs/index.html</code> で動作を確認し、原稿と生成物を一緒にコミットします。<br>
 GitHub Pages は main ブランチの docs を公開します。</p>
 
+<h2>記事に実演や練習を入れる</h2>
+<p>手順を読むだけでは変化を追いにくいときに、説明のすぐそばに置きます。<br>
+最初に見る場所と、確かめたい結果を本文にも書きます。<br>
+例は <code>articles/Unity-Time.html</code> の <code>figure data-motion="coroutine"</code> です。</p>
+<p>短い実演と比較図は <code>docs/scenes.js</code>、再生操作と練習は <code>docs/motion.js</code>、見た目は <code>docs/motion.css</code> にあります。<br>
+種類を増やすときは <code>build.py</code> の <code>demo_ids</code> にも追加します。<br>
+自動再生せず、停止したままでも要点が分かることを確認します。<br>
+PC とスマホ幅で、操作中の文字のはみ出し、再生の終わり、別の記事から戻ったときの状態を点検します。</p>
+
 <h2>更新履歴と Discord のお知らせ</h2>
 <p>お知らせを出すときは <code>updates.json</code> の先頭に項目を追加します。<br>
 日付は日本時間の公開日、id は今後も変えない一意の英小文字・数字・ハイフンとします。<br>

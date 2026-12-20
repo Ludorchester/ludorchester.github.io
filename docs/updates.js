@@ -1,5 +1,27 @@
 const updates=[
   {
+    "id": "motion-lessons",
+    "date": "2026-12-21",
+    "kind": "機能追加",
+    "title": "Git と Unity の動きを、記事の中で確かめられるようになりました",
+    "summary": "10 記事に、短いアニメーション 9 本と練習 3 件を追加しました。ブランチの合流やコルーチンの待ち時間を再生できます。C# の回答例では、コインを数える処理を一手ずつ追えます。",
+    "links": [
+      {
+        "label": "Git の記録とブランチの合流",
+        "target": "GitHub-SourceTree"
+      },
+      {
+        "label": "コルーチンの待ち時間",
+        "target": "Unity-Time"
+      },
+      {
+        "label": "コインを数える処理",
+        "target": "Unity-CSharp-Exercises"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "guide-titles-and-setup",
     "date": "2026-12-21",
     "kind": "修正",

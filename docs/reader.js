@@ -288,7 +288,7 @@ function rememberReading(el){
  const at=links.indexOf(el)
  const origin=originInfo()
  const snap={
-  origin, lookup, y:scrollY, at, top:el.getBoundingClientRect().top,
+  origin, lookup, demos:stellaMotion.snapshot(), y:scrollY, at, top:el.getBoundingClientRect().top,
   details:all('article details').map(d=>d.open),
   wraps:all('.listing').map(c=>c.classList.contains('wrapped'))
  }
@@ -351,6 +351,7 @@ function render(preserve=false){
  $('#credits').innerHTML='<span>✦　LUDORCHESTER　 /　 開発 Wiki</span>'+link('Start-Here','このサイトの使い方')+link('Home','ホームに戻る　↑')
  document.documentElement.style.setProperty('--read',scale+'px')
  syncReadingBar()
+ stellaMotion.mount(history.state?.stella?.demos)
  if($('main .matches'))results($('main'))
  all('article pre').forEach(decorateCode)
  all('article details').forEach((x,j)=>{if(open[j])x.open=true})

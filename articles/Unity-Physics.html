@@ -26,8 +26,11 @@ Sphere を (0, 2, 0) に置き、Add Component で Rigidbody を追加します�
 今度は通過します。<br>
 確認後は設定を戻します。</p>
 
-<p>図解　床の設定を変えると玉はどうなる？。<br>
-<img src="diagrams/trigger-floor.png" width="1280" height="600" alt="床の設定を変えると玉はどうなる？。床の Collider を残したまま、Is Trigger だけを切り替える。" /></p>
+<figure data-motion="physics">
+<figcaption>床に触れたあと、玉は止まる？</figcaption>
+<p>床の Is Trigger だけを変えた、同じ高さからの落下をゆっくり比べます。<br>
+オフでは床の上で止まり、オンでは触れたことを検知しながら通り抜けます。</p>
+</figure>
 
 <h2>通過したことを記録する</h2>
 

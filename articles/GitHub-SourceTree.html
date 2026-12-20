@@ -4,9 +4,11 @@
 <strong>SourceTree</strong> は、自分の PC で <mark title="ファイルの変更履歴を記録し、複数人の変更をまとめる仕組みです。">Git</mark> の操作を画面から行うためのアプリです。</p>
 
 <details>
-<summary>用語の意味を確認する（11語）</summary>
+<summary>用語の意味を確認する（13語）</summary>
 <ul>
 <li><strong>Git</strong>　ファイルの変更履歴を記録し、複数人の変更をまとめる仕組みです。</li>
+<li><strong>ステージ</strong>　次のコミットに入れる内容を準備しておく場所です。</li>
+<li><strong>コミット</strong>　準備した内容を、手元の履歴に一つの記録として残すことです。</li>
 <li><strong>Repository</strong>　プロジェクトのファイルと変更履歴をまとめて保管する場所です。</li>
 <li><strong>Issue</strong>　やることや不具合、担当者などを記録して相談する場所です。</li>
 <li><strong>PR</strong>　変更内容を確認して、チームの作業に取り込んでもらうための依頼です。</li>
@@ -22,8 +24,18 @@
 
 <h2>一つの変更だけを記録する例</h2>
 
-<p>例として Player.cs の移動速度だけを変えたのに Main.unity も一覧に出たとします。<br>
-ファイルステータスで両方の差分を読み、意図した Player.cs のみをステージします。</p>
+<p>ファイルを保存したら、記録したい変更を選び、<strong>Add</strong> で<mark title="次のコミットに入れる内容を準備しておく場所です。">ステージ</mark>に置きます。<br>
+<strong>Commit</strong>（<mark title="準備した内容を、手元の履歴に一つの記録として残すことです。">コミット</mark>）で手元に記録し、<strong>Push</strong> でその記録を GitHub に送ります。</p>
+
+<figure data-motion="commit">
+<figcaption>保存した変更は、いつ仲間に届く？</figcaption>
+<p>目標点を 3 点から 5 点に変えます。<br>
+紙はファイルの内容、丸は履歴の記録です。<br>
+右端の GitHub が最初の記録 C0 から新しい記録 C1 に変わる瞬間を見てください。</p>
+</figure>
+
+<p>では、目標点を変更した <code>Goal.cs</code> のほかに、<code>Main.unity</code> も一覧に出たらどうしますか？<br>
+ファイルステータスで両方の差分を読み、目標点を変えた <code>Goal.cs</code> だけをステージします。</p>
 
 <p>ステージ済みが一件で、Main.unity が未ステージに残ることを確認します。<br>
 見覚えのない変更は破棄せず担当者に確認します。<br>
@@ -85,6 +97,10 @@
 <td>目的ごとに作業を分けます。</td>
 </tr>
 <tr>
+<td>Add</td>
+<td>記録したい変更をステージに置きます。</td>
+</tr>
+<tr>
 <td>Commit</td>
 <td>変更を手元の履歴に記録します。</td>
 </tr>
@@ -105,7 +121,25 @@
 
 <p>初回は <a href="https://www.sourcetreeapp.com/">SourceTree</a> と <a href="https://github.com/signup">GitHub アカウント</a> を用意し、<a href="#Team-Setup">実装を始めるまで</a>に沿って起動まで確認します。</p>
 
-<h2>ふだんの作業順</h2>
+<h2><a name="branches"></a>作業ブランチを作って合流する</h2>
+
+<p>新機能を作るときは、作業内容が伝わる名前を付けます。<br>
+たとえば <code>feature/star</code> の <code>feature/</code> は機能追加、<code>star</code> は今回の作業対象の星を表します。<br>
+これは名前の付け方の一例です。<br>
+チームに決まりがあれば、それに合わせましょう。</p>
+
+<figure data-motion="branch">
+<figcaption>星の色と空の色を、別々に変えたら？</figcaption>
+<p>出発点の C0 から、作業用の <code>feature/star</code> では星を金色に、合流先の <code>main</code> では空を夜に変えます。<br>
+合流した絵に二つの変更がどう残るかを見てみましょう。</p>
+</figure>
+
+<p>変更した場所が別々なので、今回は両方の変更を取り込めます。<br>
+これを<strong>マージ</strong>と呼びます。<br>
+両方の枝が進んだこの例では、合流した記録 C3 ができて <code>main</code> がそこを指します。<br>
+<code>feature/star</code> は自動では消えず、星を変えた記録 C1 を指したままです。</p>
+
+<h2><a name="topic3"></a>ふだんの作業順</h2>
 
 <p>Commit した変更は、まだ自分の PC にあります。<br>
 <img src="diagrams/git-transfer.png" width="1280" height="600" alt="自分の PC で Commit し、Push で GitHub に送り、相手が Pull で取り込む。" /></p>
@@ -123,7 +157,7 @@
 <p>Commit しただけでは変更が共有されません。<br>
 作業を共有するときは Push し、必要に応じてブランチ名を伝えます。</p>
 
-<h2>PR に書くこと</h2>
+<h2><a name="topic4"></a>PR に書くこと</h2>
 
 <table>
 <thead>
@@ -156,7 +190,7 @@
 <p>レビューでは目的と差分、関係のない変更、素材の共有可否を確認します。<br>
 画像、音声、3D モデルは差分だけで判断しにくい場合があるので、ゲームを起動して確かめます。</p>
 
-<h2>Unity プロジェクトで気を付けること</h2>
+<h2><a name="topic5"></a>Unity プロジェクトで気を付けること</h2>
 
 <ul>
 <li>既定ブランチへ直接 Push せず、作業ブランチと PR を使います。</li>
@@ -166,7 +200,7 @@
 <li>API キー、秘密鍵、パスワード、個人情報を含むログ、共有できない素材は登録しません。</li>
 </ul>
 
-<h3>競合したら</h3>
+<h3><a name="topic6"></a>競合したら</h3>
 
 <ol>
 <li>競合したファイル名をチームに共有します。</li>
@@ -179,7 +213,7 @@
 強制 Push は作業メンバーと相談して判断してください。<br>
 認証情報を誤って Push した場合は、管理者に連絡してキーを無効化します。</p>
 
-<h3>大きな素材と <mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark></h3>
+<h3><a name="topic7"></a>大きな素材と <mark title="大きな画像や音声などを別に保管し、Git から管理できる仕組みです。">Git LFS</mark></h3>
 
 <p>GitHub の通常の Git リポジトリでは、100 MiB を超えるファイルは Push できません。<br>
 画像、動画、音声、3D データの対象形式はチームの Git LFS ルールを確認します。<br>

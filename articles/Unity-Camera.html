@@ -35,8 +35,12 @@ public sealed class FollowBall : MonoBehaviour
 <p>Inspector の Target に Hierarchy の Sphere を入れます。<br>
 <mark title="通常の更新処理の後で呼ばれる処理です。">LateUpdate</mark> は通常の <mark title="再生中に画面の更新ごとに呼ばれる処理です。">Update</mark> が済んでから動くので、移動後の場所を使えます。</p>
 
-<p>図解　玉の位置に、高さと後ろへの距離を足す。<br>
-<img src="diagrams/camera-side.png" width="1280" height="600" alt="玉の位置に、高さと後ろへの距離を足す。横から見るとカメラは玉の後ろ。玉が回転してもこの位置関係を保つ。" /></p>
+<figure data-motion="camera">
+<figcaption>玉が転がっても、カメラが傾かないのはなぜ？</figcaption>
+<p>横から見た図です。<br>
+玉の位置に「上に 6、後ろに 5」を足して追いかけます。<br>
+球の回転はカメラにコピーしないので、向きは変わりません。</p>
+</figure>
 
 <h2>回転を試す</h2>
 

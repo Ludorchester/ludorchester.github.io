@@ -15,6 +15,8 @@ entries = {}
 anchors = {}
 targets = []
 images = set()
+demo_ids = {"commit", "branch", "revert", "coroutine", "vector", "diagonal",
+            "physics", "door", "camera", "anchor", "state", "score"}
 sections = ["common", "design", "engineering", "art", "sound", "projects", "planning", "tools"]
 
 # Each searchable name should lead to one destination.
@@ -39,6 +41,9 @@ for slug, label, section in pages:
             targets.append((slug, href[1:]))
         elif not href.startswith("https://"):
             raise ValueError((slug, href))
+    demos = re.findall(r'<figure data-motion="([^"]+)">', body)
+    if len(demos) != len(set(demos)) or not set(demos) <= demo_ids:
+        raise ValueError(f"Duplicate or unknown demonstration in {slug}: {demos}")
     for image in re.findall(r'<img src="([^"]+)"', body):
         if not re.fullmatch(r"(?:diagrams|images)/[\w.-]+\.png", image) or not (site / image).is_file():
             raise ValueError((slug, image))

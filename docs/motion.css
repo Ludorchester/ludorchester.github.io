@@ -1,0 +1,68 @@
+/* Inline lessons share the reading column. Only the drawing changes during playback. */
+.A article figure[data-motion]{
+ --frame:#374861; --muted:#b2c4da; --gold:#ffdc9f;
+ margin:1.5em 0; padding:0; width:100%; min-width:0; overflow:hidden;
+ container-type:inline-size; border:1px solid var(--frame); border-radius:14px;
+ background:#0f192a; color:#e8f0fb; line-height:1.65;
+}
+[data-motion] figcaption{display:flex;align-items:center;gap:12px;padding:16px 18px 6px;font-weight:650;color:#fff1d3}
+[data-motion] figcaption:before{
+ content:"実演"; flex:none; padding:2px 9px; border:1px solid #826d4c; border-radius:30px;
+ font:600 13px/1.5 "Yu Gothic UI",sans-serif; color:var(--gold);background:#272433;
+}
+[data-motion][data-type=practice] figcaption:before{content:"練習";color:#a3e9e2;background:#152d36;border-color:#3c706e}
+.A article [data-motion] p{margin:0;padding:0 18px 14px;font-size:max(15px,.9em);color:#c7d5e8}
+.motion-frame{
+ display:block; width:100%;height:auto;aspect-ratio:600/280;
+ background:linear-gradient(#7281b014 1px,transparent 1px),linear-gradient(90deg,#7281b014 1px,transparent 1px),radial-gradient(ellipse,#192e48,#0b1322);
+ background-size:5% 10.714%,5% 10.714%,cover;
+ font-family:"Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0;
+}
+.motion-status{
+ display:grid;place-items:center; text-align:center;padding:9px 13px; color:var(--gold);
+ background:#0c1423;font-size:max(15px,.9em);overflow-wrap:anywhere;
+}
+.motion-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px; padding:13px 16px;border-top:1px solid var(--frame)}
+.motion-buttons button,.motion-buttons select{
+ display:inline-flex;align-items:center;justify-content:center;font:600 14px/1.4 "Yu Gothic UI",sans-serif;
+ padding:7px 11px;min-height:40px;border:1px solid #52617a;border-radius:8px;
+ background:#152339;color:#e5eefd;cursor:pointer;touch-action:manipulation;
+}
+.motion-buttons [data-action=play],.motion-buttons [data-action=next]{background:#f1d099;color:#161924;border-color:var(--gold);min-width:88px}
+.motion-buttons button:hover:not(:disabled),.motion-buttons select:hover{background:#233850;color:white;border-color:var(--gold)}
+.motion-buttons button:disabled{cursor:default;opacity:.5}
+.motion-buttons input{accent-color:#f3d499;flex:1;min-width:82px;width:auto;height:32px;cursor:pointer}
+.motion-buttons :focus-visible{outline:2px solid #9dd8ff;outline-offset:3px}
+.motion-clock{font:15px/1.5 Consolas,monospace;color:var(--muted);margin-left:auto;white-space:nowrap}
+.motion-flow,.motion-values{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);text-align:center}
+.motion-flow,.motion-trace{background:#091320;padding:18px}
+.motion-flow span{border-radius:8px;padding:10px;flex:1;border:1px solid var(--frame);font-size:max(15px,.92em)}
+.motion-flow .current,.motion-values .current{color:#121725;border-color:var(--gold);background:var(--gold);font-weight:700}
+.motion-values span{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;border:1px solid var(--frame)}
+.motion-values b{margin-left:auto;color:#9eeade}
+.motion-code{margin-top:14px;font:16px/1.6 Consolas,monospace;overflow-wrap:anywhere;color:#c0daf2}
+.motion-code div{padding:3px 9px;border-left:3px solid transparent}
+.motion-code .current{color:#ffe2b1;background:#41352b;border-color:#edc07c}
+@container (max-width:570px){
+ [data-motion] figcaption{align-items:baseline;gap:8px;padding:13px 11px 6px}
+ .A article [data-motion] p{padding:0 11px 12px}
+ .motion-buttons{gap:7px;padding:10px}
+ .motion-buttons input{order:-1;flex:1 0 100%;width:100%}
+ .motion-buttons button,.motion-buttons select{padding:7px 9px;min-height:42px}
+ .motion-status{min-height:4.5em;padding:7px 10px}
+ .motion-flow,.motion-trace{padding:10px}
+ .motion-flow,.motion-values{gap:5px}
+ .motion-flow span{font-size:14px;padding:9px 3px}
+ .motion-values{flex-wrap:wrap}
+ .motion-values b{flex-basis:100%}
+ .motion-code{font-size:14px}
+ .motion-buttons .motion-clock{font-size:13px}
+ .motion-frame text[font-size="17"],.motion-frame text[font-size="18"],.motion-frame text[font-size="19"]{font-size:21px}
+}
+@container (max-width:370px){
+ .motion-buttons .motion-clock{order:5;flex-basis:100%;text-align:center}
+ .motion-buttons{justify-content:space-between}
+ .motion-values span{width:30px;height:30px}
+ .motion-flow{gap:3px;font-size:13px}
+ .motion-flow span{font-size:13px}
+}

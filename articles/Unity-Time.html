@@ -15,7 +15,20 @@
 
 <h2>3、2、1 の後に GO を出す</h2>
 
-<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で Countdown を作り、保存後に 空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
+<figure data-motion="coroutine">
+<figcaption>1 秒待つ間、ゲームも止まる？</figcaption>
+<p>図の上段では、1 秒ごとに次の合図が点灯します。<br>
+その間も下段の玉が動いていることに注目してください。<br>
+ゲーム内の 3 秒を、最初は 0.5 倍速で見てみましょう。</p>
+</figure>
+
+<p>開始時に 3 を表示し、約 1 秒後に 2、約 2 秒後に 1、約 3 秒後に GO を表示します。<br>
+<code>yield return new WaitForSeconds(1f);</code> で待つのは、この合図を出す処理だけです。<br>
+1 を表示したあとも、もう 1 秒待ってから GO に進みます。<br>
+青い玉は比較用です。<br>
+下のコードでは、合図の部分だけを試します。</p>
+
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で Countdown を作り、保存後に空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
 
 <p><strong>完成コード</strong>　Countdown.cs の中身をすべて置き換えます。</p>
 
