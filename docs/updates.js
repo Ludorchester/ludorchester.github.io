@@ -1,5 +1,19 @@
 const updates=[
   {
+    "id": "feedback-issues",
+    "date": "2026-12-23",
+    "kind": "機能追加",
+    "title": "記事から要望・バグを報告できるようになりました",
+    "summary": "右下の「要望・バグ報告」で場所と内容を指定できます。GitHub で公開 Issue を作成すると、担当者に通知が届きます。",
+    "links": [
+      {
+        "label": "ホームを開く",
+        "target": "Home"
+      }
+    ],
+    "notify": false
+  },
+  {
     "id": "motion-lessons",
     "date": "2026-12-21",
     "kind": "機能追加",

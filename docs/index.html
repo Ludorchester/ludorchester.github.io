@@ -1,7 +1,38 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070a12"><title>Stella ｜ Ludorchester 開発 Wiki</title><meta name="description" content="Ludorchester のゲーム開発ガイド。企画、ゲームデザイン、Unity と C#、ツール開発、アート、サウンドを担当別に学べます。"><link rel="stylesheet" href="base.css?v=59eb29512dc8"><link rel="stylesheet" href="stella.css?v=f8f1b83036b0"><link rel="stylesheet" href="article.css?v=f6babdebdaa9"><link rel="stylesheet" href="motion.css?v=633778d046a6"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070a12"><title>Stella ｜ Ludorchester 開発 Wiki</title><meta name="description" content="Ludorchester のゲーム開発ガイド。企画、ゲームデザイン、Unity と C#、ツール開発、アート、サウンドを担当別に学べます。"><link rel="stylesheet" href="base.css?v=59eb29512dc8"><link rel="stylesheet" href="stella.css?v=f8f1b83036b0"><link rel="stylesheet" href="article.css?v=f6babdebdaa9"><link rel="stylesheet" href="motion.css?v=633778d046a6"><link rel="stylesheet" href="feedback.css?v=a39d2b443c13"></head>
 <body class="A"><div id="universe" aria-hidden="true"><canvas id="stars"></canvas><canvas id="live"></canvas></div><header></header><div id="layout"></div><footer id="credits"></footer>
 <dialog id="lookup" aria-label="記事を検索"><form method="dialog"><div class="field"><input type="search" placeholder="タイトルの一部を入力" aria-label="タイトルで記事を検索"><button>閉じる</button></div></form><div class="chips" role="group" aria-label="担当で絞り込む"></div><div class="matches" role="region" aria-label="検索結果"></div></dialog>
 <dialog id="zoom"><button aria-label="閉じる">×</button><img alt=""></dialog>
 <div id="tip" hidden></div>
-<script src="updates.js?v=6d0d28912c53"></script><script src="library.js?v=55d82e8d6bfe"></script><script src="sections.js?v=6a7c475b0b52"></script><script src="article.js?v=5756c59cc9cc"></script><script src="scenes.js?v=b46ccd493f93"></script><script src="motion.js?v=418b68f6141b"></script><script src="reader.js?v=8e4491e11f70"></script><script src="sky.js?v=d1cf539de4c2"></script></body></html>
+<button type="button" id="fb-open" aria-haspopup="dialog" aria-controls="fb-panel">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M7 9h9M7 12h6"/></svg>
+  <span>要望・バグ報告</span>
+</button>
+<dialog id="fb-panel" class="fb-dialog" aria-labelledby="fb-title">
+  <div class="fb-cap"><span>Stella <i>/</i> 開発 Wiki</span><button type="button" id="fb-close" aria-label="報告画面を閉じる">×</button></div>
+  <h2 id="fb-title">要望・バグ報告</h2>
+  <form id="fb-form">
+    <details id="fb-target">
+      <summary><span>報告する場所<strong id="fb-location"></strong></span><span class="fb-edit">変更</span></summary>
+      <div class="fb-fields">
+        <label>カテゴリー<select id="fb-category"></select></label>
+        <label>ページ<select id="fb-page"></select></label>
+        <label>見出し<select id="fb-heading"></select></label>
+      </div>
+    </details>
+    <fieldset><legend>報告の種類</legend><div class="fb-kinds">
+      <label><input type="radio" name="kind" value="要望" checked>要望</label>
+      <label><input type="radio" name="kind" value="バグ報告">バグ報告</label>
+    </div></fieldset>
+    <label class="fb-label"><span>詳細 <em>必須</em></span><textarea id="fb-detail" rows="3" maxlength="1400" required></textarea></label>
+    <details id="fb-more"><summary id="fb-more-label"></summary>
+      <label class="fb-label"><span id="fb-extra-label"></span><textarea id="fb-extra" rows="2" maxlength="600"></textarea></label>
+      <label class="fb-label"><span id="fb-goal-label"></span><textarea id="fb-goal" rows="2" maxlength="600"></textarea></label>
+    </details>
+    <p id="fb-info" role="status">GitHub にログインして公開 Issue を作成すると、担当者に Discord で通知します。本文は一般公開されます。</p>
+    <div class="fb-actions"><button type="button" id="fb-copy">報告文をコピー</button><button class="fb-primary" type="submit">GitHub で内容を確認 ↗</button></div>
+    <textarea hidden id="fb-manual" readonly aria-label="コピー用の報告文"></textarea>
+    <p id="fb-status" role="status"></p>
+  </form>
+</dialog>
+<script src="updates.js?v=a1a533fbdb13"></script><script src="library.js?v=55d82e8d6bfe"></script><script src="sections.js?v=6a7c475b0b52"></script><script src="article.js?v=5756c59cc9cc"></script><script src="scenes.js?v=b46ccd493f93"></script><script src="motion.js?v=418b68f6141b"></script><script src="reader.js?v=8e4491e11f70"></script><script src="sky.js?v=d1cf539de4c2"></script><script src="feedback.js?v=da8255794e61"></script></body></html>
