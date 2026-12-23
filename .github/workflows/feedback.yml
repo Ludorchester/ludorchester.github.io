@@ -1,0 +1,56 @@
+name: Stella feedback
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  notify:
+    if: github.run_attempt == 1 && (startsWith(github.event.issue.title, '【バグ報告】') || startsWith(github.event.issue.title, '【要望】'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Notify the feedback role
+        env:
+          DISCORD_FEEDBACK_WEBHOOK: ${{ secrets.DISCORD_FEEDBACK_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          issue = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["issue"]
+          hook = os.environ["DISCORD_FEEDBACK_WEBHOOK"]
+          if not re.fullmatch(r"https://discord\.com/api/(?:v10/)?webhooks/\d+/[A-Za-z0-9_-]+", hook):
+              sys.exit("Feedback webhook is missing or invalid")
+
+          role = "1584965621500743731"
+          title = issue["title"].strip()
+          body = (issue["body"] or "").strip()
+          if body.splitlines()[:1] == [title]:
+              body = body.partition("\n")[2].strip()
+          header = f"<@&{role}>　**{title}**\n"
+          link = f"Issue #{issue['number']}　<{issue['html_url']}>"
+          # Discord counts UTF-16 units. Keep the link even for a long report.
+          limit = 2000 - len((header + link + "\n\n…（全文は Issue へ）\n").encode("utf-16-le")) // 2
+          encoded = body.encode("utf-16-le")
+          if len(encoded) > limit * 2:
+              body = encoded[:limit * 2].decode("utf-16-le", errors="ignore") + "\n…（全文は Issue へ）"
+          payload = {"content": header + link + "\n\n" + body,
+                     "flags": 4, "allowed_mentions": {"parse": [], "roles": [role]}}
+          request = Request(hook + "?wait=true", data=json.dumps(payload).encode(),
+                            headers={"Content-Type": "application/json", "User-Agent": "StellaWiki/1.0"})
+          try:
+              with urlopen(request, timeout=20) as response:
+                  receipt = json.load(response)
+          except HTTPError as exc:
+              sys.exit(f"Discord returned HTTP {exc.code}")
+          except (URLError, TimeoutError):
+              sys.exit("Discord connection failed; check the channel before retrying")
+          if role not in receipt.get("mention_roles", []) or issue["html_url"] not in receipt.get("content", ""):
+              sys.exit("Discord receipt did not confirm the role and issue link")
+          print(f"Confirmed issue #{issue['number']}, role {role}, channel {receipt['channel_id']}, message {receipt['id']}")
+          PY

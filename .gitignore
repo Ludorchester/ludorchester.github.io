@@ -22,3 +22,4 @@
 !.github/workflows/
 !.github/workflows/announce.yml
 !test_stella_updates.py
+!.github/workflows/feedback.yml
