@@ -1,5 +1,19 @@
 [
   {
+    "id": "feedback-mention-layout",
+    "date": "2026-12-23",
+    "kind": "修正",
+    "title": "要望・バグ報告の Discord 通知を読みやすくしました",
+    "summary": "担当ロールのメンションの次の行に報告タイトルを表示します。通知内の Issue リンクから、報告の全文と対応状況を確認できます。",
+    "links": [
+      {
+        "label": "Stella を開く",
+        "target": "Home"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "feedback-issues",
     "date": "2026-12-23",
     "kind": "機能追加",
