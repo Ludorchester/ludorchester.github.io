@@ -1,5 +1,19 @@
 const updates=[
   {
+    "id": "feedback-page-label",
+    "date": "2026-12-23",
+    "kind": "修正",
+    "title": "報告本文に「該当ページ」を表示しました",
+    "summary": "要望・バグ報告の本文に「該当ページ　ホーム」のように表示します。Discord でも報告のタイトルと対象のページを区別できます。",
+    "links": [
+      {
+        "label": "Stella を開く",
+        "target": "Home"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "feedback-mention-layout",
     "date": "2026-12-23",
     "kind": "修正",

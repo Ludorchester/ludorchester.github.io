@@ -30,7 +30,11 @@ jobs:
           role = "1584965621500743731"
           title = issue["title"].strip()
           body = (issue["body"] or "").strip()
-          if body.splitlines()[:1] == [title]:
+          # Older form versions used the report kind as a prefix for the page name.
+          old_page = re.match(r"^【(?:要望|バグ報告)】([^\r\n]+)\r?\n(?=カテゴリー　)", body)
+          if old_page:
+              body = "該当ページ　" + old_page.group(1) + "\n" + body[old_page.end():]
+          elif body.splitlines()[:1] == [title]:
               body = body.partition("\n")[2].strip()
           header = f"<@&{role}>\n**{title}**\n"
           link = f"Issue #{issue['number']}　<{issue['html_url']}>"

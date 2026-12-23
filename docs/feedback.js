@@ -106,7 +106,7 @@
     const detail = element('detail').value.trim()
     const pageKey = pageField.value
     const page = pages.get(pageKey)
-    const lines = ['【' + form.elements.kind.value + '】' + page.title, 'カテゴリー　' + page.category]
+    const lines = ['該当ページ　' + page.title, 'カテゴリー　' + page.category]
     if (pageKey !== '*') {
       const suffix = headingField.value ? '/' + encodeURIComponent(headingField.value) : ''
       if (library[pageKey]) lines.push('記事ファイル　articles/' + pageKey + '.html')
@@ -133,7 +133,7 @@
   }
   element('copy').onclick = async () => {
     if (!valid()) return
-    const body = reportText()
+    const body = '報告の種類　' + form.elements.kind.value + '\n' + reportText()
     try {
       await navigator.clipboard.writeText(body)
       element('status').textContent = '報告文をコピーしました。'
