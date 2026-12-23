@@ -32,7 +32,7 @@ jobs:
           body = (issue["body"] or "").strip()
           if body.splitlines()[:1] == [title]:
               body = body.partition("\n")[2].strip()
-          header = f"<@&{role}>　**{title}**\n"
+          header = f"<@&{role}>\n**{title}**\n"
           link = f"Issue #{issue['number']}　<{issue['html_url']}>"
           # Discord counts UTF-16 units. Keep the link even for a long report.
           limit = 2000 - len((header + link + "\n\n…（全文は Issue へ）\n").encode("utf-16-le")) // 2
