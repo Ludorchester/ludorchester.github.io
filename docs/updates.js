@@ -1,9 +1,9 @@
 const updates=[
   {
-    "id": "scenario-first-scene",
+    "id": "scenario-writing-guide",
     "date": "2026-12-23",
     "kind": "新着記事",
-    "title": "「シナリオ」に不知火燈流の書き方を掲載",
+    "title": "ゲームシナリオの書き方を公開しました",
     "summary": "題材選びから推敲まで、一つの場面を使って試せます。",
     "links": [
       {
@@ -12,6 +12,20 @@ const updates=[
       }
     ],
     "notify": true
+  },
+  {
+    "id": "scenario-first-scene",
+    "date": "2026-12-23",
+    "kind": "機能追加",
+    "title": "ホームに「シナリオ」を追加しました",
+    "summary": "「セクションから探す」でシナリオを選べます。学習ロードマップにも、一場面を読み合わせる課題を追加しました。",
+    "links": [
+      {
+        "label": "学習ロードマップを見る",
+        "target": "Learning-Roadmap"
+      }
+    ],
+    "notify": false
   },
   {
     "id": "feedback-page-label",
