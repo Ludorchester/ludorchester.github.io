@@ -1,5 +1,19 @@
 [
   {
+    "id": "scenario-writing-voice",
+    "date": "2026-12-23",
+    "kind": "記事更新",
+    "title": "「ゲームシナリオの書き方」を原文の語り口で読めるようにしました",
+    "summary": "「本文が書けない！」というとき、最初の一行をどう出すか。霧の渡し場を例に、ト書きとセリフで下書きするやり方を紹介します。",
+    "links": [
+      {
+        "label": "シナリオの記事を読む",
+        "target": "Scenario-First-Scene"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "scenario-writing-guide",
     "date": "2026-12-23",
     "kind": "新着記事",
