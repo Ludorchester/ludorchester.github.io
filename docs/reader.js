@@ -12,7 +12,8 @@ const symbols=[
 '<path d="M6 30 46 10l40 20-40 21ZM6 46l8-4m64 0 8 4L46 67 6 46M14 58l-8 4 40 21 40-21-8-4M46 18l22 12-22 12-22-12zM46 51v8M46 68v8"/>',
 // Plan sheet and tools
 '<path d="M32 15H18v63h54V15H59M34 10h23v13H34zM28 38l4 4 8-9M46 38h16M28 52l4 4 8-9M46 52h16M28 66l4 4 8-9M46 66h16"/><circle cx="45.5" cy="16" r="2"/>',
-'<path d="M56 17a19 19 0 0 0-18 25L12 68a9 9 0 0 0 13 13l26-26a19 19 0 0 0 24-22L63 45l-11-3-3-11 13-13q-3-1-6-1Z"/><circle cx="19" cy="74" r="3"/><path d="m19 32-7-13 6-6 13 7 1 7 5 5m-5 5-6-5zm30 20 17 17a8 8 0 0 1-11 11L50 62m13 1 10 10"/>']
+'<path d="M56 17a19 19 0 0 0-18 25L12 68a9 9 0 0 0 13 13l26-26a19 19 0 0 0 24-22L63 45l-11-3-3-11 13-13q-3-1-6-1Z"/><circle cx="19" cy="74" r="3"/><path d="m19 32-7-13 6-6 13 7 1 7 5 5m-5 5-6-5zm30 20 17 17a8 8 0 0 1-11 11L50 62m13 1 10 10"/>',
+'<path d="M14 61h27l-2 17H16zM12 61h31M30 60q11-31 30-43 10-7 19-7-2 17-12 28l-13 5 7-9-14 11-8 3M30 60l31-36M49 68h29M47 76h22"/>']
 function crest(i){return '<svg viewBox="0 0 150 150" class="crest" aria-hidden="true"><g class="orbit"><circle cx="75" cy="75" r="67"/><circle cx="75" cy="75" r="62" stroke-dasharray="2 6"/><ellipse cx="75" cy="75" rx="73" ry="50" transform="rotate(-39 75 75)"/><path d="M2 75h12m122 0h12M75 2v12m0 122v12"/></g><g transform="translate(29 29)">'+symbols[i]+'</g><path fill="currentColor" stroke="none" d="M124 14l2 9 9 2-9 2-2 9-2-9-9-2 9-2zM23 109l2 7 6 2-6 1-2 7-1-7-7-1 7-2z"/></svg>'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const keys=Object.keys(library),category=i=>keys.filter(k=>library[k].cat===i)
@@ -137,6 +138,10 @@ const paths=[
   ['Project-Roll-a-Ball-Testing','道具が役立つ場面を探す','ブロックの配置やテストの準備を楽にする例を見ます。'],
   ['Team-GitHub-Actions','確認を自動化する','機械で検査できることと、人が遊んで確かめることを分けます。'],
   ['Unity-Build','配布前に起動を試す','完成したゲームを編集画面の外で動かします。']
+ ],
+ [
+  ['Scenario-First-Scene','一場面を書く','モチーフとテーマを決め、ト書きとセリフで下書きします。'],
+  ['Learning-Roadmap/scenario','読んでもらう','主人公の選択がどう伝わったかを聞きます。']
  ]
 ]
 const topics={

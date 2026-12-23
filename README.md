@@ -5,7 +5,7 @@
 <p>記事の原稿は <code>articles/</code> の HTML です。<br>
 記事名と分類は <code>articles.json</code> で管理します。<br>
 登録順に識別子、目次のタイトル、分類を指定します。<br>
-分類は planning、design、engineering、tools、art、sound、common、projects です。</p>
+分類は planning、design、engineering、tools、art、sound、scenario、common、projects です。</p>
 
 <p>記事のリンクは <code>#CSharp-First</code>、章へのリンクは <code>#Learning-Roadmap/design</code> の形で書きます。<br>
 図は <code>docs/diagrams/</code> に置き、本文から <code>diagrams/ファイル名.png</code> で参照します。<br>

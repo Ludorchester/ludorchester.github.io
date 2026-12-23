@@ -17,7 +17,7 @@ targets = []
 images = set()
 demo_ids = {"commit", "branch", "revert", "coroutine", "vector", "diagonal",
             "physics", "door", "camera", "anchor", "state", "score"}
-sections = ["common", "design", "engineering", "art", "sound", "projects", "planning", "tools"]
+sections = ["common", "design", "engineering", "art", "sound", "projects", "planning", "tools", "scenario"]
 
 # Each searchable name should lead to one destination.
 title_owners = {}
@@ -51,7 +51,7 @@ for slug, label, section in pages:
 
 for slug, target in targets:
     key, _, part = target.partition("/")
-    if key not in entries and key != "Home" and not re.fullmatch(r"s[0-7]", key):
+    if key not in entries and key != "Home" and not re.fullmatch(r"s[0-8]", key):
         raise ValueError((slug, target))
     if part and unquote(part) not in anchors[key]:
         raise ValueError((slug, target))

@@ -12,9 +12,10 @@ const sections=[
  {id:'planning',name:'企画・進行管理',en:'Planning',color:'#efcb8c',description:'企画書・作る範囲・分担と締め切り',goal:'次の試遊会で遊べる範囲と、誰が何を作るかを決める',
   ideas:['企画を一枚にまとめる','締め切りに合わせて作る範囲を絞る','作業を小さく分けて担当者と完了条件を決める']},
  {id:'tools',name:'ツール開発',en:'Tools Engineering',color:'#8cd4eb',description:'制作ツール・自動チェック・配布',goal:'チームが繰り返す作業を一つ選び、手間とミスを減らす',
-  ideas:['Unity の編集画面に作業用のボタンを追加する','素材の名前や設定の間違いをまとめて見つける','テスト用にコインの枚数を変更する道具を作る']}
+  ideas:['Unity の編集画面に作業用のボタンを追加する','素材の名前や設定の間違いをまとめて見つける','テスト用にコインの枚数を変更する道具を作る']},
+ {id:'scenario',name:'シナリオ',en:'Scenario',color:'#d3b8e6',description:'題材選び・場面づくり・セリフの推敲',goal:'書いた一場面をチームで読み、ゲームでの見せ方を決める'}
 ]
 const groups=sections.map(x=>x.name),ids=sections.map(x=>x.id),en=sections.map(x=>x.en)
 const descriptions=sections.map(x=>x.description),goals=sections.map(x=>x.goal),colors=sections.map(x=>x.color)
-const roles=[6,1,2,7,3,4],shared=[0,5]
+const roles=[6,1,8,2,7,3,4],shared=[0,5]
 const sectionIndex=slug=>/^s\d+$/.test(slug)&&sections[slug.slice(1)]?Number(slug.slice(1)):-1

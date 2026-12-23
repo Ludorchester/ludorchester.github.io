@@ -243,5 +243,10 @@
     "Project-Roll-a-Ball-Testing",
     "Roll-a-Ball のテストと配布",
     "projects"
+  ],
+  [
+    "Scenario-First-Scene",
+    "ゲームシナリオの題材を選び、一場面を書く",
+    "scenario"
   ]
 ]

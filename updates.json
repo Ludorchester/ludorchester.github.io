@@ -1,5 +1,19 @@
 [
   {
+    "id": "scenario-first-scene",
+    "date": "2026-12-23",
+    "kind": "新着記事",
+    "title": "「シナリオ」に不知火燈流の書き方を掲載",
+    "summary": "題材選びから推敲まで、一つの場面を使って試せます。",
+    "links": [
+      {
+        "label": "シナリオの記事を読む",
+        "target": "Scenario-First-Scene"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "feedback-page-label",
     "date": "2026-12-23",
     "kind": "修正",
