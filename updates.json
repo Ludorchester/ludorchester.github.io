@@ -1,5 +1,19 @@
 [
   {
+    "id": "article-suggestions",
+    "date": "2026-12-25",
+    "kind": "機能追加",
+    "title": "記事の一文を選んで修正を提案できるようになりました",
+    "summary": "本文を選んで「選択箇所を報告」を押すと、選んだ文章と見出しが報告に入ります。公開前のプルリクエストでは、リンク切れや画像の不足、記事の登録漏れを自動で確認します。",
+    "links": [
+      {
+        "label": "記事で試す",
+        "target": "Scenario-First-Scene"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "scenario-finish-a-story",
     "date": "2026-12-25",
     "kind": "新着記事",

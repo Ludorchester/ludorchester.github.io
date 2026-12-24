@@ -59,3 +59,26 @@ dialog.fb-dialog::backdrop { background: #060910c9; }
   #fb-panel { max-height: 94dvh; }
   #fb-panel textarea, #fb-panel select { font-size: 16px; }
 }
+
+.contribute {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 32px 0 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--edge);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.contribute button {
+  min-height: 44px;
+  border: 1px solid #90784e;
+  border-radius: 8px;
+  padding: 7px 16px;
+  color: var(--accent);
+}
+.contribute button:hover { background: var(--surface); }
+.contribute summary { cursor: pointer; color: var(--link); }
+.contribute details p { margin: 8px 0; }
+.contribute a { color: var(--link); text-decoration: underline; }

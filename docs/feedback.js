@@ -80,26 +80,59 @@
   })
   element('detail').oninput = () => element('detail').setCustomValidity('')
 
-  element('open').onclick = () => {
+  function selectedPassage() {
+    const article = document.querySelector('article')
+    const selection = window.getSelection()
+    if (!article || !selection?.rangeCount || selection.isCollapsed) return null
+    const range = selection.getRangeAt(0)
+    if (!article.contains(range.commonAncestorContainer)) return null
+    const text = selection.toString().trim()
+    if (!text) return null
+    let heading = ''
+    for (const node of article.querySelectorAll('h2[id],h3[id]')) {
+      if (range.comparePoint(node, 0) > 0) break
+      heading = node.id
+    }
+    return {text, heading}
+  }
+
+  const openLabel = element('open').querySelector('span')
+  document.addEventListener('selectionchange', () => {
+    const selection = window.getSelection()
+    const article = document.querySelector('article')
+    const canQuote = article && selection?.rangeCount && !selection.isCollapsed &&
+      article.contains(selection.getRangeAt(0).commonAncestorContainer)
+    openLabel.textContent = canQuote ? '選択箇所を報告' : '要望・バグ報告'
+  })
+  function openReport(suggest) {
     const key = pages.has(route) ? route : '*'
+    const passage = selectedPassage()
     if (draftPage !== key || !element('detail').value.trim()) {
       form.reset()
       supplements.clear()
       priorKind = form.elements.kind.value
       categoryField.value = pages.get(key).category
       populatePages(key)
-      populateHeadings(anchor)
+      populateHeadings(passage ? passage.heading : anchor)
+      element('quote-box').hidden = !passage
+      if (passage) element('quote').value = Array.from(passage.text).slice(0, 300).join('')
+      element('title').textContent = suggest || passage ? 'この記事の修正を提案' : '要望・バグ報告'
       element('more').open = false
       element('target').open = false
       element('detail').setCustomValidity('')
       element('manual').hidden = true
-      element('status').textContent = ''
+      element('status').textContent = passage && Array.from(passage.text).length > 300 ? '引用は先頭の300文字までです。' : ''
       draftPage = key
     }
     updatePrompts()
+    if (suggest || passage) element('detail').placeholder = 'どこを、どう直すと分かりやすくなりますか？'
     panel.showModal()
     element('detail').focus()
   }
+  element('open').onclick = () => openReport(false)
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-suggest]')) openReport(true)
+  })
   element('close').onclick = () => panel.close()
   panel.addEventListener('keydown', event => { if (event.key === '/') event.stopPropagation() })
   function reportText() {
@@ -113,6 +146,8 @@
       if (headingField.value) lines.push('見出し　' + headingField.selectedOptions[0].text)
       lines.push('対象ページ　https://ludorchester.github.io/#' + pageKey + suffix)
     }
+    const quote = element('quote').value.trim()
+    if (quote) lines.push('', '【該当箇所】', quote.split('\n').map(line => '> ' + line).join('\n'))
     lines.push('', '【詳細】', detail)
     for (const id of ['extra', 'goal']) {
       const value = element(id).value.trim()

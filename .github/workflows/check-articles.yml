@@ -1,0 +1,25 @@
+name: Stella 原稿チェック
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: 記事・分類・リンク・画像を確認
+        run: python3 -B build.py
+      - name: 更新通知のテスト
+        run: python3 -B -m unittest test_stella_updates
+      - name: 公開用データの更新漏れを確認
+        run: |
+          if ! git diff --quiet -- docs/library.js docs/updates.js docs/index.html; then
+            echo '::error::公開用データの更新が必要です。編集者はこのまま担当者に確認を依頼してください。'
+            echo '公開担当者は変更ブランチで `python -B build.py` を実行し、生成された docs の差分を同じ PR に追加してください。' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

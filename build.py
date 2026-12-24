@@ -46,15 +46,19 @@ for slug, label, section in pages:
         raise ValueError(f"Duplicate or unknown demonstration in {slug}: {demos}")
     for image in re.findall(r'<img src="([^"]+)"', body):
         if not re.fullmatch(r"(?:diagrams|images)/[\w.-]+\.png", image) or not (site / image).is_file():
-            raise ValueError((slug, image))
+            raise ValueError(f"articles/{slug}.html の画像を確認してください: {image}")
         images.add(image)
+
+unlisted = sorted(path.name for path in (root / "articles").glob("*.html") if path.stem not in entries)
+if unlisted:
+    raise ValueError("articles.json に未登録の記事があります: " + ", ".join(unlisted))
 
 for slug, target in targets:
     key, _, part = target.partition("/")
     if key not in entries and key != "Home" and not re.fullmatch(r"s[0-8]", key):
-        raise ValueError((slug, target))
+        raise ValueError(f"articles/{slug}.html のリンク先が見つかりません: #{target}")
     if part and unquote(part) not in anchors[key]:
-        raise ValueError((slug, target))
+        raise ValueError(f"articles/{slug}.html のリンク先が見つかりません: #{target}")
 
 build_updates()
 data = json.dumps(entries, ensure_ascii=False, indent=1)
