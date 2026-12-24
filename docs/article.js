@@ -60,7 +60,19 @@ function dressArticle(art,k){
  const banner='<div class="heading-plate">'+orbitBadge(i)+'<div class="eyeline">'+star+en[i]+'<i></i></div>'+caption+'<h1>'+articleTitle+'</h1></div>'
  const heading=ic('list')+'このページの目次'
  const mobile=toc?'<details class="excerpt"><summary>'+heading+ic('right')+'</summary><nav>'+toc+'</nav></details>':''
- return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article>'+art.innerHTML+'</article><div class="next">'+footer+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'
+ const editUrl='https://github.com/Ludorchester/ludorchester.github.io/edit/main/articles/'+encodeURIComponent(k)+'.html'
+ const contribution=`<div class="contribute">
+   <button type="button" data-suggest aria-haspopup="dialog">この記事の修正を提案</button>
+   <span>本文を選んで右下の「要望・バグ報告」を押すと、選んだ箇所を引用できます。</span>
+   <details>
+     <summary>自分で原稿を編集する</summary>
+     <p>GitHub にログインし、HTML のタグを残して文章を直します。<br>
+     変更は新しいブランチに保存し、プルリクエスト（変更の確認依頼）を作ってください。<br>
+     公開用データの更新は担当者が確認します。</p>
+     <a href="${editUrl}" target="_blank" rel="noopener noreferrer">GitHub でこの記事を編集 ↗</a>
+   </details>
+ </div>`
+ return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article>'+art.innerHTML+'</article>'+contribution+'<div class="next">'+footer+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'
 }
 function paintLine(line){
  const re=/(\/\/.*|\$?@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\])*"|'.'|\b\d+(?:\.\d+)?[fF]?\b|[A-Za-z_]\w*)/g
