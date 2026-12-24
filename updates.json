@@ -1,5 +1,19 @@
 [
   {
+    "id": "scenario-finish-a-story",
+    "date": "2026-12-25",
+    "kind": "新着記事",
+    "title": "「飽き性のためのシナリオ講座」を追加しました",
+    "summary": "アイデアが膨らむときの取捨選択や、短編から長編まで最後まで書き切る工夫を紹介します。",
+    "links": [
+      {
+        "label": "シナリオの記事を読む",
+        "target": "Scenario-Finish-a-Story"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "scenario-writing-voice",
     "date": "2026-12-23",
     "kind": "記事更新",

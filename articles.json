@@ -248,5 +248,10 @@
     "Scenario-First-Scene",
     "ゲームシナリオの題材を選び、一場面を書く",
     "scenario"
+  ],
+  [
+    "Scenario-Finish-a-Story",
+    "飽き性のためのシナリオ講座",
+    "scenario"
   ]
 ]
