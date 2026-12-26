@@ -1297,6 +1297,31 @@ function astrolabe(key){
 }
 $('orrery').innerHTML=astrolabe('welcome')
 const system=$('orrery').firstElementChild
+// Rasterize once. Keep the original SVG nodes for the fallback and controls.
+async function cacheStar(){
+ try{
+   const source=new XMLSerializer().serializeToString(system)
+   const image=new Image()
+   image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source)
+   await image.decode()
+   const canvas=document.createElement('canvas')
+   canvas.width=1440;canvas.height=1200
+   const context=canvas.getContext('2d')
+   context.drawImage(image,0,0,canvas.width,canvas.height)
+   const bitmap=canvas.toDataURL('image/png')
+   const ns='http://www.w3.org/2000/svg'
+   const raster=document.createElementNS(ns,'image')
+   for(const [key,value] of Object.entries({x:'-360',y:'-300',width:'720',height:'600',href:bitmap}))raster.setAttribute(key,value)
+   const decoded=new Image()
+   decoded.src=bitmap
+   await decoded.decode()
+   const originals=document.createElementNS(ns,'defs')
+   originals.append(...system.childNodes)
+   system.append(originals,raster)
+ }catch{/* The original vector remains visible if image decoding is unavailable. */}
+}
+cacheStar()
+
 let resizeSky
 addEventListener('resize',()=>{clearTimeout(resizeSky);resizeSky=setTimeout(paintNebula,150)})
 let landingScroll=0,returnTarget
