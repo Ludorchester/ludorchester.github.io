@@ -1,0 +1,48 @@
+name: Stella PR notification
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, ready_for_review]
+# Only read the event. Never check out or execute PR-controlled code in this workflow.
+permissions: {}
+jobs:
+  notify:
+    if: github.run_attempt == 1 && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Discord に掲載依頼を通知
+        env:
+          HOOK: ${{ secrets.STELLA_PR_WEBHOOK }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from urllib.request import Request, HTTPRedirectHandler, build_opener
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          pr = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['pull_request']
+          hook = os.environ['HOOK'].strip()
+          if not re.fullmatch(r'https://discord\.com/api/webhooks/\d+/[\w-]+', hook):
+              raise SystemExit('Check STELLA_PR_WEBHOOK.')
+          title = re.sub(r'([\\\x60*_~<>|[\]()])', r'\\\1', pr['title'][:180])
+          url = pr['html_url']
+          body = f"✦　**Stella へ掲載依頼が届きました**\n{title}\n\n投稿者　{pr['user']['login']}\nPR #{pr['number']}　<{url}>"
+          data = json.dumps({'content':body,'allowed_mentions':{'parse':[]}}).encode()
+          client = build_opener(NoRedirect)
+          def call(path, payload=None):
+              try:
+                  req = Request(hook+path, payload, {'Content-Type':'application/json','User-Agent':'Stella-PR/1.0'})
+                  with client.open(req, timeout=15) as res:
+                      return json.load(res)
+              except Exception as error:
+                  raise SystemExit('Discord request failed: '+str(getattr(error,'code','network'))) from None
+          dest = call('')
+          sent = call('?wait=true', data)
+          if not sent.get('id') or sent.get('channel_id') != dest.get('channel_id') or sent.get('webhook_id') != dest['id'] or url not in sent.get('content',''):
+              raise SystemExit('Discord response verification failed.')
+          print("Confirmed PR delivery in configured channel. Message ID:", sent['id'])
+          PY
