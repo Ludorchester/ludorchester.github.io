@@ -10,6 +10,7 @@ const clamp=(a,x,b)=>Math.max(a,Math.min(x,b))
 let userMotion=!document.body.classList.contains('still')
 try{userMotion=localStorage.getItem('StellaMotion')!=='off'}catch{}
 let w=0,h=0,px=1,starList=[],arcs=[],running=false,t=0,prev=0,raf=0,resizeFrame=0,activeRoute=route
+let lastPaint=-Infinity
 let mouseX=0,mouseY=0,offsetX=0,offsetY=0
 function flare(c,x,y,r,intensity,cold=false){
  const color=cold?'164,199,255':'255,214,144'
@@ -100,6 +101,10 @@ function draw(){
 }
 function tick(now){
  if(!running)return
+ // The editor's star uses compositor animations. Limit canvas repainting
+ // independently so the detailed background does not block interaction.
+ if(orrery && now-lastPaint<33){raf=requestAnimationFrame(tick);return}
+ lastPaint=now
  // Editor drift is handled by CSS, independent of the canvas repaint rate.
  const dt=prev?Math.min(now-prev,50):0
  prev=now

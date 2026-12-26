@@ -505,3 +505,10 @@ body.locked > :not(#universe,#gate), body:not(.locked) #gate { display:none !imp
 #gate button { margin:30px auto 8px; }
 #gate a { color:var(--accent); }
 #gate #accessStatus { max-width:32em; min-height:2em; margin-top:12px; color:#ffdfad; }
+
+/* Keep the detailed SVG on one composited layer while it drifts. */
+#orrery .system *,#seed .system * {
+  animation:none !important;
+  filter:none !important;
+}
+#orrery,#seed { backface-visibility:hidden; }
