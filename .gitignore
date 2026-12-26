@@ -39,3 +39,6 @@
 !review/*.mjs
 !review/README.md
 !review/wrangler.toml
+
+!docs/favicon.ico
+!docs/favicon.svg
