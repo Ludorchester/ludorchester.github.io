@@ -5,6 +5,8 @@ function readDrafts(){
  catch{return {docs:{}}}
 }
 const db=readDrafts()
+let storedDrafts
+try{storedDrafts=localStorage.getItem('stellaEditorV1')}catch{}
 let d,timer,rng
 const now=()=>new Date().toLocaleString('ja-JP')
 const msg=s=>{if(dlg.open){panel.append(Object.assign(document.createElement('p'),{textContent:s}));return}
@@ -122,8 +124,17 @@ function syncTools(){
  highlightHeading(heads.filter(h=>h.contains(el)||h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING).pop()||heads[0])
 }
 
-function persist(){
- try{localStorage.stellaEditorV1=JSON.stringify(db);$('saved').innerHTML='✓ 保存済み <time>'+new Date().toTimeString().slice(0,5)+'</time>'}
+function persist(next=db){
+ try{
+   if(localStorage.getItem('stellaEditorV1')!==storedDrafts){
+     $('saved').textContent='別のタブで変更済み・未保存'
+     return false
+   }
+   const serialized=JSON.stringify(next)
+   localStorage.stellaEditorV1=serialized
+   storedDrafts=serialized
+   if(next!==db){delete db.active;Object.assign(db,next)}
+   $('saved').innerHTML='✓ 保存済み <time>'+new Date().toTimeString().slice(0,5)+'</time>'}
  catch(e){$('saved').textContent='未保存・ZIP を保存してください';return false}
  return true
 }
@@ -142,6 +153,7 @@ function openDoc(slug='Draft-'+crypto.randomUUID(),sample=false){
  const launch=enterPaper();dlg.close();rng=null;showTools(false);syncCell()
  let a=library[slug]
  d=db.docs[slug]??={slug,title:a?.title||(sample?'物語の冒頭で、読者を引き込むには':''),cat:sections[a?.cat??8].id,body:a?.body||(sample?'<p>最初の一場面で、プレイヤーに小さな疑問を渡してみましょう。</p><h2>日常にひとつだけ違和感を置く</h2><p>毎朝届く新聞。今日だけ、日付が明日になっていた。</p><p>いつもの風景に小さな変化を加えると、次の展開が気になります。</p><h2>次の行動につなげる</h2><p>新聞に書かれた場所へ向かう。ここからプレイヤーの物語が始まります。</p>':''),state:'下書き',versions:[]}
+ if(a&&!Object.hasOwn(d,'original'))d.original=JSON.stringify(a)
  db.active=slug;$('title').value=d.title;fitTitle();$('cat').value=d.cat
  loadBody(art,d.body).catch(()=>msg('画像を読み込めませんでした。ブラウザの保存設定を確認してください。'))
  let locked=d.state==='確認待ち'
@@ -213,7 +225,48 @@ function listing(title,items,choose){
 }
 const all=()=>Object.entries(library).map(([id,a])=>[id,a.title])
 $('existing').onclick=()=>listing('既存の記事を編集',all(),id=>openDoc(id))
-$('drafts').onclick=()=>listing('このブラウザの原稿',Object.values(db.docs).filter(a=>a.title||a.body||a.versions.length||a===d).sort((a,b)=>(b.modified||0)-(a.modified||0)).map(a=>[a.slug,a.state+'　'+(a.title||'無題')]),id=>openDoc(id))
+function draftRow(container,open,a){
+ const row=document.createElement('div')
+ row.className='draftRow'
+ row.append(open)
+ const remove=document.createElement('button')
+ remove.className='deleteDraft'
+ remove.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>'
+ remove.title='下書きを削除'
+ remove.setAttribute('aria-label',(a.title||'無題')+' の下書きを削除')
+ remove.onclick=()=>{
+   modal('下書きを削除しますか？',(a.title||'無題')+'\n\nこのブラウザの下書きと編集履歴を削除します。公開中の記事や送信済みの掲載依頼には影響しません。')
+   btn('キャンセル',()=>dlg.close()).focus()
+   btn('下書きを削除',()=>{
+     // Delete only this browser copy. Never modify the reader library or send a request.
+     const sample=a.slug.startsWith('Sample-Story')
+     const next={...db,docs:{...db.docs}}
+     delete next.docs[a.slug]
+     if(next.active===a.slug)delete next.active
+     if(sample)next.hideSample=true
+     if(!persist(next)){msg('削除できませんでした。別のタブで変更されていないか確認してください。');return}
+     if(d===a){
+       d=null;rng=null;art.replaceChildren();$('title').value=''
+       if(location.search)history.replaceState(null,'',location.pathname)
+       startPage()
+     }else if(document.body.classList.contains('landing'))startPage()
+     else dlg.close()
+     msg('このブラウザの下書きを削除しました')
+   }).className='danger'
+ }
+ row.append(remove)
+ container.append(row)
+}
+$('drafts').onclick=()=>{
+ const drafts=Object.values(db.docs).sort((a,b)=>(b.modified||0)-(a.modified||0))
+ modal('このブラウザの下書き')
+ if(!drafts.length){msg('下書きはありません。');return}
+ const q=document.createElement('input')
+ q.placeholder='タイトルで検索'
+ panel.append(q)
+ for(const a of drafts)draftRow(panel,btn(a.state+'　'+(a.title||'無題'),()=>openDoc(a.slug)),a)
+ q.oninput=()=>panel.querySelectorAll('.draftRow').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q.value.toLowerCase()))
+}
 $('historyBtn').onclick=()=>{
  modal('編集履歴',d.note||'直近30件を保存します。')
  btn('現在の版を保存',()=>{snapshot('手動保存');const ok=persist();dlg.close();if(ok)msg('保存しました')})
@@ -224,19 +277,51 @@ $('historyBtn').onclick=()=>{
 }
 const types={'自由記述':[],'ノウハウ・解説':['はじめに','大切なポイント','まとめ'],'操作手順':['準備するもの','操作の流れ','成功したときの画面'],'Tips':['こんなときに便利','やり方'],'トラブルシューティング':['どんな問題が起きた？','利用環境','原因','解決方法','確認方法'],'制作事例':['完成イメージ','制作の過程','工夫したところ'],'コード解説':['できること','コード例','動作確認'],'制作ルール':['目的','守ること','困ったときの相談先']}
 $('templates').onclick=()=>showTemplates(false)
+const templates=Object.entries(types).map(([name,headings])=>({
+ name,summary:headings.join('　／　')||'見出しのない白紙から書く',
+ body:headings.map(text=>'<h2>'+text+'</h2><p><br></p>').join('')
+}))
 function showTemplates(create){
- modal('テンプレート',create?'書きたい記事の種類を選ぶと、見出しを用意します。':'今の文章を残したまま、末尾に見出しを追加します。')
- Object.entries(types).forEach(([k,v])=>{
-   const b=btn(k,()=>{
-     if(create)openDoc()
-     snapshot('追加前')
-     art.insertAdjacentHTML('beforeend',v.map(x=>'<h2>'+x+'</h2><p><br></p>').join(''))
-     dlg.close();save();if(create)$('title').focus();else art.focus()
+ const current=create?null:templates.find(t=>t.body===d.body)
+ const protect=!create&&!current&&!['<br>','<p><br></p>'].includes(d.body)
+ modal('テンプレート',create?'書きたい記事の種類を選ぶと、見出しを用意します。':'本文を選んだテンプレートに切り替えます。タイトルとカテゴリーは変わりません。')
+ function apply(template){
+   if(create)openDoc()
+   const before={...d,versions:d.versions.slice()}
+   if(protect)snapshot('テンプレート変更前')
+   d.body=template.body
+   d.modified=d.last=Date.now()
+   if(d.state==='承認済み')d.state='下書き'
+   if(!persist()){
+     Object.assign(d,before)
+     modal('テンプレートを変更できませんでした','保存先の空き容量を確認してください。元の本文は残っています。')
+     return
+   }
+   dlg.close()
+   rng=null
+   setCell(null)
+   art.innerHTML=template.body
+   $('status').textContent=d.state
+   stats()
+   if(create)$('title').focus()
+   else placeCursor(art.querySelector('p')||art)
+   if(protect)msg('変更前の本文は「執筆サポート」の「編集履歴」から復元できます。')
+ }
+ for(const template of templates){
+   const selected=template===current
+   const b=btn(template.name+(selected?'　✓ 選択中':''),()=>{
+     if(selected){dlg.close();return}
+     if(!protect){apply(template);return}
+     const next=template.body?'「'+template.name+'」の見出しに':'白紙に'
+     modal('本文を置き換えますか？','今の本文と画像を編集履歴に保存して、'+next+'切り替えます。')
+     btn('本文を置き換える',()=>apply(template),true)
+     btn('キャンセル',()=>dlg.close())
    })
-   b.append(Object.assign(document.createElement('small'),{textContent:v.join('　／　')||'見出しを追加せずに書く'}))
- })
+   b.append(Object.assign(document.createElement('small'),{textContent:template.summary}))
+ }
 }
 document.onselectionchange=()=>{
+ if(!d)return
  let s=getSelection();if(s.rangeCount&&art.contains(s.getRangeAt(0).commonAncestorContainer)){rng=s.getRangeAt(0).cloneRange();syncTools()}
 }
 function cmd(c,v){
@@ -773,24 +858,28 @@ function loadBody(node,body){
  node.replaceChildren(tmp.content)
  return Promise.all(todo)
 }
-function validate(data){
- if(!data.title.trim()||(!art.textContent.trim()&&!art.querySelector('img')))throw Error('記事のタイトルと本文を入力してください。')
+function validate(data,preview=false){
+ if(!preview&&!data.title.trim())throw Error('記事のタイトルを入力してください。')
+ if(!art.textContent.trim()&&!art.querySelector('img'))throw Error('記事の本文を入力してください。')
  if(!/^[A-Za-z0-9-]+$/.test(data.slug))throw Error('記事の識別子を確認してください。')
  const canonical=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
  for(const [key,a] of Object.entries(library)){
-   if(key!==data.slug&&[a.label,a.title].some(t=>canonical(t)===canonical(data.title)))throw Error('同じタイトルの記事があります。別のタイトルを付けてください。')
+   if(!preview&&key!==data.slug&&[a.label,a.title].some(t=>canonical(t)===canonical(data.title)))throw Error('同じタイトルの記事があります。別のタイトルを付けてください。')
  }
  const t=document.createElement('template');t.innerHTML=data.body
  for(const el of t.content.querySelectorAll('*')){
    if(!'p div span b strong i em u s a img br h2 h3 ul ol li pre code blockquote table thead tbody tr td th details summary mark figure figcaption hr sub sup'.split(' ').includes(el.localName))throw Error('書式を確認してください。 '+el.localName)
    for(const attr of el.attributes){
-     if(!'src alt width height title href name class id open colspan rowspan data-demo data-motion align'.split(' ').includes(attr.name))throw Error('書式を確認してください。 '+attr.name)
+     if(!'src alt width height title href name class id open colspan rowspan data-demo data-motion align start target rel download'.split(' ').includes(attr.name))throw Error('書式を確認してください。 '+attr.name)
    }
    if(el.localName==='img'&&(!el.alt.trim()||!/^(images|diagrams)\/[\w.-]+\.png$/.test(el.getAttribute('src'))))throw Error('画像とその説明を確認してください。')
    if(el.hasAttribute('href')&&!/^(#|https:\/\/|downloads\/)/.test(el.getAttribute('href')))throw Error('リンクを確認してください。')
  }
 }
-async function previewArticle(data){
+async function previewArticle(data,editorY){
+ const loading=document.createElement('p')
+ loading.textContent='Stella の表示を読み込んでいます…'
+ panel.append(loading)
  const frag=document.createElement('article')
  await loadBody(frag,data.body)
  // A sandboxed frame cannot read an object URL from its parent's origin.
@@ -805,13 +894,84 @@ async function previewArticle(data){
      reader.readAsDataURL(blob)
    })
  }
- for(const h of frag.querySelectorAll('h2'))h.insertAdjacentHTML('afterbegin','<span class="chapter">'+star+'</span>')
- for(const link of frag.querySelectorAll('a[href]'))link.removeAttribute('href')
+ // Use the deployed reader shell and its versioned assets. Only data crosses
+ // into the sandbox, with no access to the editor, storage or submission API.
+ const response=await fetch('../index.html',{cache:'no-cache'})
+ if(!response.ok)throw Error('プレビューを読み込めません。もう一度お試しください。')
+ const page=new DOMParser().parseFromString(await response.text(),'text/html')
+ page.querySelectorAll('#fb-open,#fb-panel,script[src^="feedback."],script[src^="updates."]').forEach(el=>el.remove())
+ for(const node of page.querySelectorAll('link[href],script[src]')){
+   const attr=node.localName==='script'?'src':'href'
+   node.setAttribute(attr,new URL(node.getAttribute(attr),response.url).href)
+ }
+ const csp=page.createElement('meta')
+ csp.httpEquiv='Content-Security-Policy'
+ csp.content="default-src 'none'; script-src "+location.origin+"; style-src "+location.origin+" 'unsafe-inline'; img-src data: "+location.origin+"; form-action 'none'; base-uri 'none'"
+ page.head.prepend(csp)
+ const {slug,title}=data
+ const entry={title,label:library[slug]?.title===title?library[slug].label:title,cat:sections.findIndex(s=>s.id===data.cat),body:frag.innerHTML}
+ const draft=page.createElement('script')
+ draft.type='application/json'
+ draft.id='stella-draft'
+ let size=17
+ try{size=Number(localStorage.getItem('Ludo-size'))||17}catch{}
+ draft.textContent=JSON.stringify({slug,entry,size}).replaceAll('<','\\u003c')
+ page.head.append(draft)
+ page.body.classList.toggle('still',document.body.classList.contains('still'))
+ if(!dlg.open||!dlg.classList.contains('wide')||d.slug!==slug||!loading.isConnected)return
  const frame=document.createElement('iframe')
- frame.setAttribute('sandbox','')
- frame.title='記事のプレビュー'
- frame.srcdoc='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../stella.css"><link rel="stylesheet" href="../article.css"><body class="A" data-view="article" style="--read:18px"><main style="max-width:840px;margin:0 auto;padding:25px 5%"><div class="heading-plate" style="padding-right:0"><div class="eyeline">'+star+sections.find(s=>s.id===data.cat).name+'</div><h1>'+esc(data.title)+'</h1></div>'+frag.outerHTML+'</main>'
- panel.append(frame)
+ frame.setAttribute('sandbox','allow-scripts')
+ frame.title='Stella 記事のプレビュー'
+ frame.srcdoc='<!doctype html>'+page.documentElement.outerHTML
+ const controller=new AbortController()
+ let fade
+ function returnToEditor(){
+   if(!dlg.open||!frame.isConnected||fade)return
+   // Restore the reading position before revealing the editor. Keep the iframe
+   // alive until the last transparent frame, then release it on dialog close.
+   if(scrollY!==editorY)scrollTo({top:editorY,behavior:'instant'})
+   if(document.body.classList.contains('still')||!dlg.classList.contains('ready')){
+     dlg.close()
+     return
+   }
+   dlg.classList.add('leaving')
+   fade=dlg.animate([{opacity:1},{opacity:0}],{
+     duration:240,easing:'cubic-bezier(.3,0,.22,1)',fill:'forwards'
+   })
+   fade.onfinish=fade.oncancel=()=>{if(frame.isConnected&&dlg.open)dlg.close()}
+ }
+ dlg.addEventListener('cancel',event=>{
+   if(!dlg.classList.contains('ready'))return
+   event.preventDefault()
+   returnToEditor()
+ },{signal:controller.signal})
+ const timeout=setTimeout(()=>{
+   if(frame.isConnected&&!dlg.classList.contains('ready')){
+     frame.remove()
+     modal('プレビューを表示できませんでした','接続を確認して、もう一度お試しください。')
+   }
+ },15000)
+ addEventListener('message',event=>{
+   if(event.source!==frame.contentWindow||event.origin!=='null'||!frame.isConnected)return
+   if(event.data==='stella-preview-close')returnToEditor()
+   if(event.data==='stella-preview-ready'){
+     clearTimeout(timeout)
+     dlg.classList.add('ready')
+     frame.focus({preventScroll:true})
+     document.dispatchEvent(new Event('previewchange'))
+   }
+ },{signal:controller.signal})
+ dlg.addEventListener('close',()=>{
+   clearTimeout(timeout)
+   controller.abort()
+   if(fade){
+     fade.onfinish=fade.oncancel=null
+     fade.cancel()
+   }
+   frame.remove()
+   document.dispatchEvent(new Event('previewchange'))
+ },{once:true})
+ loading.replaceWith(frame)
 }
 // A standard, uncompressed ZIP. The editor only writes its own fixed paths.
 function makeZip(files){
@@ -871,30 +1031,132 @@ async function buildPackage(data){
  }
  return makeZip(files)
 }
-const repo='Ludorchester/ludorchester.github.io'
-function showPackage(data,zip,submit){
+function showPackage(data,zip){
  const url=URL.createObjectURL(zip)
  dlg.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})
  const save=document.createElement('a')
- save.href=url;save.download='Stella-'+data.slug+'.zip';save.textContent='掲載用 ZIP を保存'
+ save.href=url;save.download='Stella-'+data.slug+'.zip';save.textContent='バックアップを保存（ZIP）'
  panel.append(save)
- if(!submit){save.click();return}
- panel.insertAdjacentHTML('beforeend','<p class="submission">GitHub に投稿した原稿と画像は、承認前から一般公開されます。非公開の情報を含めないでください。</p><ol class="submitSteps"><li>ZIP を展開します。記事の原稿、追加した画像、公開用データが入っています。</li><li>GitHub にログインし、Fork で自分用のコピーを作ります。すでにある場合は Sync fork で最新にします。<a href="https://github.com/'+repo+'/fork" target="_blank" rel="noopener">GitHub でフォークを作成 ↗</a></li><li>自分のコピーで「Add file → Upload files」を開きます。展開した中の <b>articles</b>、<b>docs</b>、<b>articles.json</b> をまとめてドラッグします。ZIP や外側のフォルダーは入れません。</li><li>変更を保存し、「Contribute → Open pull request」を押します。宛先が <b>'+repo+' の main</b> であることを確認し、記事名を記入して「Create pull request」を押します。</li></ol><p>PR が作成されると、担当者に Discord で通知します。書き込み権限がある方は本体の新しいブランチからも提出できます。</p>')
+ save.click()
+}
+// The editor sends an article, never a repository tree or GitHub token.
+const localReview=location.hostname==='127.0.0.1'
+const intake=localReview?location.origin:document.querySelector('meta[name="stella-intake"]')?.content
+const pendingKey='StellaReviewIntent'
+const clientId=document.querySelector('meta[name="stella-client"]')?.content
+const b64url=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+async function manuscript(data){
+ const {slug,title,body,cat}=data
+ const assets={}
+ const template=document.createElement('template')
+ template.innerHTML=body
+ for(const img of template.content.querySelectorAll('img')){
+   const path=img.getAttribute('src')
+   if(!path.startsWith('images/editor-')||Object.hasOwn(assets,path))continue
+   const blob=await images('readonly',path)
+   if(!blob)continue // An existing article may already have this file on main.
+   assets[path]=await new Promise((resolve,reject)=>{
+     const reader=new FileReader()
+     reader.onload=()=>resolve(reader.result.split(',')[1])
+     reader.onerror=()=>reject(Error('画像を読み込めません。貼り直してください。'))
+     reader.readAsDataURL(blob)
+   })
+ }
+ const base=data.original?await digest(encode(data.original)):null
+ const draft={slug,title:title.trim(),cat,body:body.trim(),base,assets}
+ if(encode(JSON.stringify(draft)).length>8_000_000)throw Error('画像と本文の合計が大きすぎます。画像を小さくしてください。')
+ return draft
+}
+function confirmReview(data){
+ modal('掲載を依頼',data.title)
+ const text=localReview?'ローカル確認用です。GitHub には投稿されず、Discord にも通知されません。':'GitHub アカウントがあれば、編集権限がなくても依頼できます。本人確認後、原稿・画像と GitHub のユーザー名が公開の掲載依頼（PR）に載ります。個人情報や未公開の素材を含めないでください。'
+ panel.insertAdjacentHTML('beforeend','<p>担当者が内容を確認し、承認すると Wiki に掲載されます。</p><p class="submission">'+text+'</p>')
+ btn(localReview?'掲載依頼を試す':'GitHub で本人確認して依頼する',()=>sendReview(data),true)
+ btn('編集に戻る',()=>dlg.close())
+}
+async function sendReview(data,auth){
+ if($('submit').disabled)return
+ $('submit').disabled=true
+ modal('掲載依頼を準備しています')
+ $('closeBtn').disabled=true
+ dlg.oncancel=e=>e.preventDefault()
+ try{
+   if(!intake||(!localReview&&!clientId))throw Error('掲載受付は準備中です。原稿はこのブラウザで引き続き編集できます。')
+   validate(data)
+   if(!persist())throw Error('下書きを保存できません。ブラウザの空き容量を確認してください。')
+   const draft=await manuscript(data)
+   const hash=await digest(encode(JSON.stringify(draft)))
+   if(!localReview&&!auth){
+     const verifier=b64url(crypto.getRandomValues(new Uint8Array(32)))
+     const challenge=b64url(new Uint8Array(await crypto.subtle.digest('SHA-256',encode(verifier))))
+     const state=crypto.randomUUID()
+     sessionStorage.setItem(pendingKey,JSON.stringify({slug:data.slug,state,verifier,hash,at:Date.now()}))
+     const params=new URLSearchParams({client_id:clientId,redirect_uri:location.origin+'/editor/',state,code_challenge:challenge,code_challenge_method:'S256'})
+     location.assign('https://github.com/login/oauth/authorize?'+params)
+     return
+   }
+   if(!localReview&&hash!==auth.hash)throw Error('本人確認中に原稿が変わったので送信を止めました。内容を確認して再度お試しください。')
+   $('heading').textContent='掲載を依頼しています…'
+   const response=await fetch(intake+'/api/review',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000),body:JSON.stringify({draft,code:auth?.code,verifier:auth?.verifier})})
+   const result=await response.json()
+   if(!response.ok)throw Error(result.message||'依頼を受け付けられませんでした。')
+   if(!Number.isSafeInteger(result.number)||result.number<1||!!result.simulated!==localReview)throw Error('受付結果を確認できません。掲載依頼一覧をご確認ください。')
+   if(localReview){
+     modal('掲載依頼のテスト完了',data.title+'\n\n原稿を確認し、掲載依頼を組み立てました。GitHub や Discord への送信はありません。')
+     const details=document.createElement('details')
+     details.innerHTML='<summary>確認用のファイル一覧</summary>'
+     details.append(Object.assign(document.createElement('pre'),{textContent:result.files.join('\n')}))
+     panel.append(details)
+   }else{
+     modal('掲載を依頼しました',data.title+'\n担当者の確認をお待ちください。')
+     const link=document.createElement('a')
+     link.href='https://github.com/Ludorchester/ludorchester.github.io/pull/'+result.number
+     link.textContent='掲載依頼 #'+result.number+' を確認する ↗'
+     link.target='_blank';link.rel='noopener noreferrer';panel.append(link)
+   }
+   btn('下書きに戻る',()=>$('backToDrafts').click())
+ }catch(e){
+   modal('掲載依頼を確認できませんでした',e instanceof TypeError||e instanceof SyntaxError||e.name==='TimeoutError'?'通信状況を確認してください。再送前に掲載依頼一覧をご確認ください。':e.message)
+   btn('編集に戻る',()=>dlg.close())
+ }finally{
+   $('submit').disabled=false
+   $('closeBtn').disabled=false
+   dlg.oncancel=null
+ }
+}
+function resumeReview(){
+ const query=new URLSearchParams(location.search)
+ if(!query.has('code')&&!query.has('error'))return
+ history.replaceState(null,'',location.pathname)
+ if(localReview)return
+ const intent=JSON.parse(sessionStorage.getItem(pendingKey)||'null')
+ sessionStorage.removeItem(pendingKey)
+ if(!intent||!intent.state||query.get('state')!==intent.state||!Object.hasOwn(db.docs,intent.slug)||Date.now()-intent.at>600000){
+   modal('本人確認の期限が切れました','送信していません。下書きを開いて、もう一度お試しください。')
+   return
+ }
+ openDoc(intent.slug)
+ if(query.has('error')||!query.get('code'))return msg('掲載依頼をキャンセルしました。')
+ sendReview(output(),{...intent,code:query.get('code')})
 }
 async function run(action){
  const data=output()
  try{
-   validate(data)
+   validate(data,action==='preview')
    if(action==='preview'){
-     modal('プレビュー');dlg.className='wide'
-     await previewArticle(data)
+     const editorY=scrollY
+     const hasScrollbar=innerWidth>document.documentElement.clientWidth
+     modal('プレビュー')
+     dlg.className=hasScrollbar?'wide withGutter':'wide'
+     await previewArticle({...data,title:data.title.trim()||'無題の記事'},editorY)
      return
    }
-   modal('掲載用ファイルを準備しています')
+   if(action==='submit')return confirmReview(data)
+   modal('バックアップを準備しています')
    const zip=await buildPackage(data)
    if(!dlg.open||d.slug!==data.slug)return
-   modal(action==='submit'?'GitHub で掲載を依頼':'原稿をダウンロード',data.title)
-   showPackage(data,zip,action==='submit')
+   modal('原稿のバックアップ',data.title)
+   showPackage(data,zip)
  }catch(e){modal('ここを確認してください',e.message)}
 }
 for(const key of ['preview','submit','download'])$(key).onclick=()=>run(key)
@@ -1005,15 +1267,9 @@ function astrolabe(key){
 }
 $('orrery').innerHTML=astrolabe('welcome')
 const system=$('orrery').firstElementChild
-// Let the sky respond to the pointer without moving text or controls.
-$('observatory').addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||document.body.classList.contains('still'))return
- const art=$('orrery')
- art.style.setProperty('--dx',(e.clientX/innerWidth-.5)*17+'px')
- art.style.setProperty('--dy',(e.clientY/innerHeight-.5)*13+'px')
-})
 let resizeSky
 addEventListener('resize',()=>{clearTimeout(resizeSky);resizeSky=setTimeout(paintNebula,150)})
+let landingScroll=0,returnTarget
 function startPage(){
  dismissSlash()
  finishFlight()
@@ -1028,10 +1284,11 @@ function startPage(){
  const list=$('recentDocs')
  list.replaceChildren()
  const recent=Object.values(db.docs).filter(a=>a.state!=='承認済み'&&(a.title||a.body)).sort((a,b)=>(b.modified||0)-(a.modified||0)).slice(0,3)
- if(!recent.length){
+ if(!recent.length&&!db.hideSample){
    const slug=db.docs['Sample-Story']?'Sample-Story-'+crypto.randomUUID():'Sample-Story'
    recent.push({slug,cat:'scenario',title:'物語の冒頭で、読者を引き込むには'})
  }
+ if(!recent.length)list.textContent='まだ下書きはありません。'
  for(const a of recent){
    let b=document.createElement('button')
    const i=sections.findIndex(s=>s.id===a.cat)
@@ -1039,10 +1296,15 @@ function startPage(){
    b.style.setProperty('--tone',sections[i].color)
    b.style.setProperty('--phase',(i*37-40)+'deg')
    b.onclick=()=>openDoc(a.slug,true)
-   list.append(b)
+   draftRow(list,b,a)
  }
  paintNebula()
- scrollTo(0,0)
+ scrollTo(0,landingScroll)
+ if(returnTarget){
+   const target=returnTarget.closest('#recentDocs')?list.querySelector('button'):returnTarget
+   if(target?.isConnected)target.focus({preventScroll:true})
+   returnTarget=null
+ }
 }
 // Keep the original star and its orbit phase through the change of layout.
 let flight=[]
@@ -1053,6 +1315,7 @@ function finishFlight(){
 function enterPaper(){
  finishFlight()
  const landing=document.body.classList.contains('landing')
+ if(landing){landingScroll=scrollY;returnTarget=document.activeElement}
  const from=system.getBoundingClientRect()
  const originY=from.top+from.height/2
  const travel=landing&&originY>0&&originY<innerHeight&&!document.body.classList.contains('still')
@@ -1097,10 +1360,17 @@ function enterPaper(){
  }
 }
 
-$('home').onclick=startPage
+$('home').onclick=$('backToDrafts').onclick=()=>{
+ if(!document.body.classList.contains('landing')){
+   if(!persist()){msg('下書きを保存できません。執筆サポートからバックアップを保存してください。');return}
+   if(location.search)history.replaceState(null,'',location.pathname)
+ }
+ startPage()
+}
 $('start').onclick=()=>$('newDoc').click()
 $('seeDrafts').onclick=()=>$('drafts').click()
 $('choose').onclick=()=>showTemplates(true)
 startPage()
 const editSlug=new URLSearchParams(location.search).get('article')
 if(Object.hasOwn(library,editSlug)&&editSlug)openDoc(editSlug)
+else resumeReview()

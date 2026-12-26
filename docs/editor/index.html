@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070910">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: https://stella-review-test-3e903d5.udorchester--ages.workers.dev; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="stella-intake" content="https://stella-review-test-3e903d5.udorchester--ages.workers.dev">
+  <meta name="stella-client" content="Iv23li9oBbDdZA5sdcUN">
   <title>Stella Editor ｜ Ludorchester</title>
   <link rel="stylesheet" href="../base.css">
   <link rel="stylesheet" href="../stella.css">
   <link rel="stylesheet" href="../article.css">
-  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="editor.css?v=22a774e1b513">
 </head>
 <body class="A landing" data-view="article">
 <div id="universe" aria-hidden="true"><canvas id="stars"></canvas><canvas id="live"></canvas></div>
@@ -17,13 +20,14 @@
   <div class="mast">
     <button id="menuToggle" data-icon="menu" aria-label="記事メニュー" aria-controls="files" aria-expanded="false"></button>
     <button class="brand" id="home" title="Stella Editor のホームへ"><span class="logo"></span>Stella Editor</button>
+    <button id="backToDrafts" data-icon="back">下書きに戻る</button>
     <div id="files">
       <button id="newDoc" data-icon="plus">新規記事</button>
       <button id="drafts">下書き</button>
       <button id="existing">既存の記事</button>
       <a id="reviews" href="https://github.com/Ludorchester/ludorchester.github.io/pulls" target="_blank" rel="noopener">掲載依頼一覧 ↗</a>
     </div>
-    <div class="readerLink"><a href="../index.html" target="_blank" rel="noopener">Stella を読む <span>↗</span></a><span id="motionDock"></span></div>
+    <div class="readerLink"><a href="../" data-icon="back">Wiki に戻る</a><span id="motionDock"></span></div>
     <div class="actions">
       <button id="preview" data-icon="eye" aria-label="プレビュー"><span>プレビュー</span></button>
       <button class="gold" id="submit" data-icon="send">掲載を依頼</button>
@@ -111,7 +115,7 @@
       <div class="extras">
         <button id="terms" data-icon="book">説明を付けた言葉</button>
         <button id="historyBtn" data-icon="clock">編集履歴</button>
-        <button id="download" data-icon="download">掲載用 ZIP を保存</button>
+        <button id="download" data-icon="download">バックアップを保存（ZIP）</button>
       </div>
       </details>
       <button id="keys" data-icon="keyboard">ショートカット</button>
@@ -128,7 +132,7 @@
 <script src="../sections.js"></script>
 <script src="../library.js"></script>
 
-<script src="editor.js"></script>
-<script src="../sky.js"></script>
+<script src="editor.js?v=d751076cc8bd"></script>
+<script src="../sky.js?v=5c8efc6c8c37"></script>
 </body>
 </html>

@@ -2,9 +2,13 @@
 ;(()=>{
 const field=document.querySelector('#stars'),motion=document.querySelector('#live')
 const sky=field.getContext('2d'),ctx=motion.getContext('2d'),tau=Math.PI*2
+const orrery=document.querySelector('#orrery'),seed=document.querySelector('#seed')
+// Only the standalone Wiki responds to the pointer. Editor and preview drift on their own.
+const readerParallax=!orrery&&location.href!=='about:srcdoc'
+const drift=(node,x,y)=>{node.style.translate=x.toFixed(3)+'px '+y.toFixed(3)+'px'}
 const media=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(a,x,b)=>Math.max(a,Math.min(x,b))
-let userMotion=true
+let userMotion=!document.body.classList.contains('still')
 try{userMotion=localStorage.getItem('StellaMotion')!=='off'}catch{}
 let w=0,h=0,px=1,starList=[],arcs=[],running=false,t=0,prev=0,raf=0,resizeFrame=0,activeRoute=route
 let mouseX=0,mouseY=0,offsetX=0,offsetY=0
@@ -97,9 +101,25 @@ function draw(){
 }
 function tick(now){
  if(!running)return
- if(!prev)prev=now
- const dt=now-prev
- if(dt>=32){prev=now;t+=Math.min(.09,dt*.001);offsetX+=(mouseX-offsetX)*.075;offsetY+=(mouseY-offsetY)*.075;draw()}
+ // Use elapsed time so the sky and the editor's brass rings move together at any refresh rate.
+ const dt=prev?Math.min(now-prev,50):0
+ prev=now
+ t+=dt/1000
+ if(readerParallax){
+   const ease=1-Math.exp(-dt/365)
+   offsetX+=(mouseX-offsetX)*ease
+   offsetY+=(mouseY-offsetY)*ease
+ }
+ if(orrery){
+   // Two slow currents cross at different periods. Both mounts stay in phase
+   // so the instrument keeps drifting as it settles above the manuscript.
+   const amount=clamp(.55,w/1040,1)
+   const x=(12*Math.sin(t*.36)+4.2*Math.sin(t*.71+1.4))*amount
+   const y=(13*Math.sin(t*.48+.45)+3.6*Math.cos(t*.27+1.3))*amount
+   drift(orrery,x,y)
+   drift(seed,x*.33,y*.34)
+ }
+ draw()
  raf=requestAnimationFrame(tick)
 }
 function updateMotion(){
@@ -110,9 +130,9 @@ function updateMotion(){
  control.title=label;control.setAttribute('aria-label',label)
  control.disabled=media.matches
  control.innerHTML='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>'+(enabled?'<path d="M10 9v6m4-6v6"/>':'<path fill="currentColor" d="m10 8 6 4-6 4z"/>')+'</svg>'
- cancelAnimationFrame(raf);prev=0;running=enabled&&!document.hidden
+ cancelAnimationFrame(raf);prev=0;running=enabled&&!document.hidden&&!document.querySelector('dialog.wide.ready[open]')
  if(running)raf=requestAnimationFrame(tick)
- if(!enabled){for(const a of document.getAnimations())a.cancel();offsetX=offsetY=0;draw()}
+ if(!enabled){for(const a of document.getAnimations())a.cancel();mouseX=mouseY=offsetX=offsetY=0;orrery?.style.removeProperty('translate');seed?.style.removeProperty('translate');draw()}
 }
 function progress(){
  const line=$('#progress')
@@ -156,14 +176,18 @@ document.addEventListener('savedstar',e=>{
 })
 document.addEventListener('pageready',animatePage)
 document.addEventListener('visibilitychange',updateMotion)
+if(orrery)document.addEventListener('previewchange',updateMotion)
 media.addEventListener('change',updateMotion)
 addEventListener('scroll',progress,{passive:true})
 addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{setup();progress()})})
-addEventListener('pointermove',e=>{
- if(!running||e.pointerType!=='mouse')return
- mouseX=(e.clientX/w-.5)*14;mouseY=(e.clientY/h-.5)*10
- const card=e.target.closest('.card')
- if(card){const rect=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-rect.left)+'px');card.style.setProperty('--my',(e.clientY-rect.top)+'px')}
-},{passive:true})
+if(readerParallax){
+ document.documentElement.addEventListener('pointerleave',()=>{mouseX=mouseY=0})
+ addEventListener('pointermove',e=>{
+  if(!running||e.pointerType!=='mouse')return
+  mouseX=(e.clientX/w-.5)*14;mouseY=(e.clientY/h-.5)*10
+  const card=e.target.closest('.card')
+  if(card){const rect=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-rect.left)+'px');card.style.setProperty('--my',(e.clientY-rect.top)+'px')}
+ },{passive:true})
+}
 setup();updateMotion();progress()
 })()

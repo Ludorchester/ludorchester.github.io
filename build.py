@@ -67,9 +67,9 @@ build_updates()
 data = json.dumps(entries, ensure_ascii=False, indent=1)
 (site / "library.js").write_bytes(("const library=" + data + ";\n").encode())
 # Refresh changed assets even when the browser cached the previous release.
-def version_asset(match):
+def version_asset(match, folder=site):
     name = match[2]
-    content = (site / name).read_bytes().replace(b"\r\n", b"\n")
+    content = (folder / name).read_bytes().replace(b"\r\n", b"\n")
     version = hashlib.sha256(content).hexdigest()[:12]
     return f'{match[1]}{name}?v={version}"'
 
@@ -78,4 +78,9 @@ index = site / "index.html"
 html = index.read_text(encoding="utf8")
 html = re.sub(r'((?:href|src)=")([\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', version_asset, html)
 index.write_bytes(html.encode())
+# Keep the editor shell and controls in sync after a cached visit.
+editor = site / "editor" / "index.html"
+html = re.sub(r'((?:href|src)=")((?:editor|\.\./sky)\.(?:css|js))(?:\?v=[0-9a-f]+)?"',
+              lambda match: version_asset(match, editor.parent), editor.read_text(encoding="utf8"))
+editor.write_bytes(html.encode())
 print(len(entries), "articles,", len(targets), "internal links,", len(images), "images")

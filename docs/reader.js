@@ -16,6 +16,14 @@ const symbols=[
 '<path d="M14 61h27l-2 17H16zM12 61h31M30 60q11-31 30-43 10-7 19-7-2 17-12 28l-13 5 7-9-14 11-8 3M30 60l31-36M49 68h29M47 76h22"/>']
 function crest(i){return '<svg viewBox="0 0 150 150" class="crest" aria-hidden="true"><g class="orbit"><circle cx="75" cy="75" r="67"/><circle cx="75" cy="75" r="62" stroke-dasharray="2 6"/><ellipse cx="75" cy="75" rx="73" ry="50" transform="rotate(-39 75 75)"/><path d="M2 75h12m122 0h12M75 2v12m0 122v12"/></g><g transform="translate(29 29)">'+symbols[i]+'</g><path fill="currentColor" stroke="none" d="M124 14l2 9 9 2-9 2-2 9-2-9-9-2 9-2zM23 109l2 7 6 2-6 1-2 7-1-7-7-1 7-2z"/></svg>'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+// Only the editor's sandboxed srcdoc carries a draft. Never accept a draft in a
+// public URL, from a window message or from the reader's persistent storage.
+const proof=location.href==='about:srcdoc'&&document.getElementById('stella-draft')
+  ? JSON.parse(document.getElementById('stella-draft').textContent) : null
+if(proof){
+ library[proof.slug]=proof.entry
+ document.getElementById('stella-draft').remove()
+}
 const keys=Object.keys(library),category=i=>keys.filter(k=>library[k].cat===i)
 // Normalize spelling only. No indexing of body text, filenames or tags.
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
@@ -44,6 +52,7 @@ let guide=-1
 // Remember the expanded topics for this tab, without storing reading history on disk.
 const expanded=new Map()
 function readRoute(){
+ if(proof)return {page:proof.slug,part:'',via:-1}
  const [slug,part]=location.hash.slice(1).split('/')
  const [page,via]=slug.split('?guide=')
  return {page:page||'Home',part,via:sectionIndex('s'+via)}
@@ -465,8 +474,49 @@ function routeChanged(){
   }
  }
 }
-if('scrollRestoration' in history)history.scrollRestoration='manual'
+function bindProof(){
+ const close=()=>parent.postMessage('stella-preview-close','*')
+ const bar=$('.bar')
+ $('.nav',bar).remove()
+ $('.brand',bar).removeAttribute('href')
+ $('.tools',bar).replaceChildren($('#motion'))
+ const back=document.createElement('button')
+ back.className='editor-link'
+ back.innerHTML=ic('back')+'編集に戻る'
+ back.onclick=close
+ $('.tools',bar).prepend(back)
+ back.insertAdjacentHTML('beforebegin','<span>プレビュー</span>')
+ all('.contribute,.next,.bookmark,#credits').forEach(el=>el.remove())
+ // Allow navigation inside the draft only, without pushing browser history.
+ all('a[href]').forEach(a=>{
+   const href=a.getAttribute('href')
+   const prefix='#'+route+'/'
+   if(!href.startsWith(prefix)){
+     a.removeAttribute('href')
+     a.setAttribute('aria-disabled','true')
+     a.style.cursor='default'
+     return
+   }
+   a.removeAttribute('target')
+   a.addEventListener('click',e=>{
+     e.preventDefault()
+     e.stopPropagation()
+     try{anchor=decodeURIComponent(href.slice(prefix.length))}catch{return}
+     const excerpt=a.closest('.excerpt')
+     if(excerpt)excerpt.open=false
+     scrollAnchor()
+   })
+ })
+ addEventListener('keydown',e=>{
+   if(e.key==='/'&&!e.target.matches('input,textarea')){e.preventDefault();e.stopPropagation()}
+   if(e.key==='Escape'&&!zoom.open&&!e.isComposing){e.preventDefault();close()}
+ },true)
+ parent.postMessage('stella-preview-ready','*')
+}
+if(proof)scale=proof.size
+if(!proof&&'scrollRestoration' in history)history.scrollRestoration='manual'
 addEventListener('load',()=>{if(anchor&&!history.state?.stella?.details)requestAnimationFrame(scrollAnchor)},{once:true})
 bindReading()
 addEventListener('hashchange',routeChanged)
 render()
+if(proof)bindProof()

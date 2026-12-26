@@ -29,7 +29,8 @@ body[data-view=article]{--page-gold:#eccd92;--hair:#d9b77d4d;--book-ink:#e3e6ef}
 .A article>:first-child{margin-top:0}
 .A article h2{display:flex;align-items:center;gap:.75em;margin:1.9em 0 .8em;padding-bottom:.48em;border-bottom:1px solid var(--hair);color:#fff1d7;font-size:1.44em;letter-spacing:.04em;line-height:1.55}
 .A article h2>span:last-child{min-width:0}
-.chapter{position:relative;display:grid;place-items:center;border:1px solid #d7b36b8c;min-width:1.96em;height:1.96em;flex:none;border-radius:50%;font:normal .76em Georgia;color:#ffe2a4;background:radial-gradient(circle,#e5b36721,#e3b46804);margin:5px 4px}
+.heading-plate h1 span,.A article h2>span:last-child{line-break:strict;word-break:auto-phrase;text-wrap:balance}
+.chapter{position:relative;display:grid;place-items:center;border:1px solid #d7b36b8c;width:1.96em;min-width:1.96em;height:1.96em;flex:none;border-radius:50%;font:normal .76em Georgia;color:#ffe2a4;background:radial-gradient(circle,#e5b36721,#e3b46804);margin:5px 4px}
 .chapter:before{position:absolute;content:'';inset:-5px;border:1px dotted #deb47383;border-radius:50%}
 .chapter:after{content:'';position:absolute;width:4px;height:4px;background:var(--accent);top:-3px;transform:rotate(45deg)}
 .A article h3{color:#f7e2bc;display:block;line-height:1.6;margin:1.65em 0 .6em;font-size:1.17em;letter-spacing:.03em}
@@ -42,7 +43,7 @@ body[data-view=article]{--page-gold:#eccd92;--hair:#d9b77d4d;--book-ink:#e3e6ef}
  overflow-wrap:anywhere;background:none;border:none;padding:0;border-radius:0
 }
 .A article strong{color:#f5ebd7}.A article p{margin-bottom:1.2em}
-.A article a[href]{color:#f5d498;text-underline-offset:.26em;text-decoration-color:#ceb47f7d}
+.A article a:is([href],[aria-disabled]){color:#f5d498;text-decoration-line:underline;text-underline-offset:.26em;text-decoration-color:#ceb47f7d}
 .A article a[href]:hover{color:#fff1d4;text-decoration-color:currentColor}
 .A article mark{color:#ffe2a5;background:#e9b14b1a;cursor:help;border-bottom:1px dashed #eec878bd;border-radius:4px 4px 0 0;padding:.08em .23em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .A article mark:is(:hover,:focus-visible){background:#ffdf92;color:#241a0e;outline-offset:3px}

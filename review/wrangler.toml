@@ -1,0 +1,11 @@
+# Retain the existing deployment and its secret bindings.
+name = "stella-review-test-3e903d5"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1746"
+simple = { limit = 5, period = 60 }

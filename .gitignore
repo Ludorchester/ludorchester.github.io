@@ -35,3 +35,7 @@
 !docs/editor/index.html
 !docs/editor/editor.css
 !docs/editor/editor.js
+!review/
+!review/*.mjs
+!review/README.md
+!review/wrangler.toml
