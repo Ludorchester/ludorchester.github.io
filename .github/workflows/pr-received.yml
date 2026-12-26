@@ -1,0 +1,12 @@
+name: Stella review request
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, ready_for_review]
+permissions: {}
+jobs:
+  received:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Stella review requested"
