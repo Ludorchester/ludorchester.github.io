@@ -39,6 +39,9 @@ for slug, label, section in pages:
     for href in re.findall(r'href="([^"]+)"', body):
         if href.startswith("#"):
             targets.append((slug, href[1:]))
+        elif re.fullmatch(r"downloads/(plan|spec)[.](pdf|pptx)", href):
+            if not (site / href).is_file():
+                raise ValueError((slug, href))
         elif not href.startswith("https://"):
             raise ValueError((slug, href))
     demos = re.findall(r'<figure data-motion="([^"]+)">', body)

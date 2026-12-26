@@ -24,3 +24,8 @@
 !test_stella_updates.py
 !.github/workflows/feedback.yml
 !.github/workflows/check-articles.yml
+!docs/downloads/
+!docs/downloads/plan.pdf
+!docs/downloads/plan.pptx
+!docs/downloads/spec.pdf
+!docs/downloads/spec.pptx
