@@ -9,8 +9,8 @@ const sections=[
  {id:'sound',name:'サウンド',en:'Sound',color:'#c7aeff',description:'BGM・効果音・音量のバランス',goal:'音楽の中でも聞こえる合図を作る',
   ideas:['場面ごとに必要な音と鳴らす条件を一覧にする','つなぎ目が目立たない BGM を作る','音楽と効果音の音量を別々に調整する']},
  {id:'projects',name:'プロジェクト事例',en:'Case Studies',color:'#e8af85',description:'Roll-a-Ball の制作記録と検証',goal:'企画から実装、動作確認までの流れを追う'},
- {id:'planning',name:'企画・進行管理',en:'Planning',color:'#efcb8c',description:'企画書・作る範囲・分担と締め切り',goal:'次の試遊会で遊べる範囲と、誰が何を作るかを決める',
-  ideas:['企画を一枚にまとめる','締め切りに合わせて作る範囲を絞る','作業を小さく分けて担当者と完了条件を決める']},
+ {id:'planning',name:'企画・進行管理',en:'Planning',color:'#efcb8c',description:'企画書・仕様書の書き方とひな形',goal:'次の試遊会で遊べる範囲と、誰が何を作るかを決める',
+  ideas:['締め切りに合わせて作る範囲を絞る','作業を小さく分けて担当者と完了条件を決める']},
  {id:'tools',name:'ツール開発',en:'Tools Engineering',color:'#8cd4eb',description:'制作ツール・自動チェック・配布',goal:'チームが繰り返す作業を一つ選び、手間とミスを減らす',
   ideas:['Unity の編集画面に作業用のボタンを追加する','素材の名前や設定の間違いをまとめて見つける','テスト用にコインの枚数を変更する道具を作る']},
  {id:'scenario',name:'シナリオ',en:'Scenario',color:'#d3b8e6',description:'題材選び・場面づくり・セリフの推敲',goal:'書いた一場面をチームで読み、ゲームでの見せ方を決める'}

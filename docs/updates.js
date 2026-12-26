@@ -1,5 +1,23 @@
 const updates=[
   {
+    "id": "planning-guides",
+    "date": "2026-12-26",
+    "kind": "新着記事",
+    "title": "「ゲーム企画書の書き方」と「ゲーム仕様書の書き方」を公開しました",
+    "summary": "「企画・進行管理」に2記事を追加しました。遊びの面白さを伝える方法と、機能の動きや完成条件の書き方を紹介します。PDFで記入例を確認し、PowerPointやGoogle スライドで使えるひな形をダウンロードできます。",
+    "links": [
+      {
+        "label": "ゲーム企画書の書き方",
+        "target": "Game-Plan"
+      },
+      {
+        "label": "ゲーム仕様書の書き方",
+        "target": "Game-Spec"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "article-suggestions",
     "date": "2026-12-25",
     "kind": "機能追加",
