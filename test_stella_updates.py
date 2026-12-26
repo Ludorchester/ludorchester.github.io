@@ -36,6 +36,15 @@ class UpdatesTest(unittest.TestCase):
         self.assertIn('**[記事', embed['description'])
         self.assertIn('2026.01.01', embed['author']['name'])
 
+    def test_editor_launch(self):
+        links = [dict(label='書き始める', target='editor')]
+        launch = dict(self.item, id='stella-editor-launch', links=links)
+        embed = news.payload([launch])['embeds'][0]
+        self.assertIn(news.SITE + 'editor/', embed['description'])
+        self.assertIn('大型アップデート', embed['author']['name'])
+        self.assertEqual(embed['image']['url'], news.SITE + 'images/stella-editor.png')
+        self.assertNotIn('image', news.payload([dict(launch, id='other')])['embeds'][0])
+
     def test_related_and_category(self):
         links = self.item['links'] + [dict(label='使い方', target='Home')]
         item = dict(self.item, links=links, summary='一文目です。二文目です。')

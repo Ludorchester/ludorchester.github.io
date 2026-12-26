@@ -52,12 +52,12 @@ const theme='A'
 let saved=[],scale=17,q='',filter=-1,route='',anchor='',term=null
 try{saved=JSON.parse(localStorage.getItem('Ludo-stars'))||[];scale=+localStorage.getItem('Ludo-size')||17}catch{}
 const isSaved=k=>saved.includes(k),saveBtn=k=>'<button class="bookmark" data-book="'+k+'" aria-pressed="'+isSaved(k)+'" title="'+(isSaved(k)?'保存を解除':'記事を保存')+'">'+ic('save')+'</button>'
-const link=(slug,text,cls='')=>'<a class="'+cls+'" href="#'+slug+'">'+text+'</a>'
+const link=(slug,text,cls='')=>'<a class="'+cls+'" href="'+(slug==='editor'?'editor/':'#'+slug)+'">'+text+'</a>'
 const buttonSearch='<button class="searchBtn" data-find title="タイトルで記事を検索">'+ic('search')+'<span>記事を検索</span><kbd>/</kbd></button>'
 const searchbar=()=>'<label class="bigsearch">'+ic('search')+'<input type="search" placeholder="タイトルの一部を入力" aria-label="タイトルで記事を検索" value="'+esc(q)+'"><kbd>/</kbd></label>'
 function buildHeader(){
  document.body.dataset.view=route==="Home"?"home":library[route]?"article":"index"
- $('header').innerHTML='<div class="bar">'+link('Home','<span class="logo"></span><span>Ludorchester</span>','brand')+'<div class="nav">'+link('Home','ホーム',route==='Home'?'here':'')+link('Learning-Roadmap','学習ロードマップ',route==='Learning-Roadmap'?'here':'')+link('all','記事一覧',route==='all'?'here':'')+'</div><div class="tools">'+buttonSearch+link('saved',ic('save')+'<span>保存した記事</span>','saved')+'<button id="motion" aria-label="背景と画面遷移の動き" title="アニメーションの切り替え"></button></div></div><div id="passage" aria-hidden="true"><i></i></div><div id="progress" aria-hidden="true"></div>'
+ $('header').innerHTML='<div class="bar">'+link('Home','<span class="logo"></span><span>Ludorchester</span>','brand')+'<div class="nav">'+link('Home','ホーム',route==='Home'?'here':'')+link('Learning-Roadmap','学習ロードマップ',route==='Learning-Roadmap'?'here':'')+link('all','記事一覧',route==='all'?'here':'')+'</div><div class="tools"><a class="editor-link" href="editor/" aria-label="Stella Editor で記事を書く" title="記事を書く"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22 17 8M6 19C5 3 18 3 22 2l-2 9-6 2h4c-3 5-7 6-12 6Z"/></svg><span>記事を書く</span></a>'+buttonSearch+link('saved',ic('save')+'<span>保存した記事</span>','saved')+'<button id="motion" aria-label="背景と画面遷移の動き" title="アニメーションの切り替え"></button></div></div><div id="passage" aria-hidden="true"><i></i></div><div id="progress" aria-hidden="true"></div>'
 }
 function sectionCards(){
  return roles.map((i,n)=>{
@@ -346,6 +346,7 @@ function scrollAnchor(){
 }
 function render(preserve=false){
  const {page,part:a,via}=readRoute()
+ if(page==='editor'){location.replace('editor/');return}
  guide=via
  route=page||'Home'
  try{anchor=decodeURIComponent(a||'')}catch{anchor=''}

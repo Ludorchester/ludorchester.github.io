@@ -31,3 +31,7 @@
 !docs/downloads/spec.pptx
 !.github/workflows/pr-received.yml
 !.github/workflows/pr-notify.yml
+!docs/editor/
+!docs/editor/index.html
+!docs/editor/editor.css
+!docs/editor/editor.js

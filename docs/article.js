@@ -66,7 +66,8 @@ function dressArticle(art,k){
    <span>本文を選んで右下の「要望・バグ報告」を押すと、選んだ箇所を引用できます。</span>
    <details>
      <summary>自分で原稿を編集する</summary>
-     <p>GitHub にログインし、HTML のタグを残して文章を直します。<br>
+     <a href="editor/?article=${encodeURIComponent(k)}">Stella Editor でこの記事を開く →</a>
+     <p>GitHub 上で直接編集する場合は、HTML のタグを残して文章を直します。<br>
      変更は新しいブランチに保存し、プルリクエスト（変更の確認依頼）を作ってください。<br>
      公開用データの更新は担当者が確認します。</p>
      <a href="${editUrl}" target="_blank" rel="noopener noreferrer">GitHub でこの記事を編集 ↗</a>

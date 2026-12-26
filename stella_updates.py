@@ -17,7 +17,7 @@ FEED = ROOT / 'docs/updates.js'
 def load_updates():
     items = json.loads((ROOT / 'updates.json').read_text(encoding='utf8'))
     targets = {row[0] for row in json.loads((ROOT / 'articles.json').read_text(encoding='utf8'))}
-    targets.update(['Home', 'all', 'updates', *(f's{i}' for i in range(8))])
+    targets.update(['Home', 'all', 'updates', 'editor', *(f's{i}' for i in range(8))])
     seen = set()
     previous = datetime.date.max
     for item in items:
@@ -89,12 +89,19 @@ def payload(items):
     heading = '✦　' + item['kind']
     if len(items) > 1:
         heading = f'✦　更新まとめ（{len(items)}件）'
+    if first['target'] == 'editor':
+        lines = [line.replace(SITE + '#editor', SITE + 'editor/') for line in lines]
+    if item['id'] == 'stella-editor-launch':
+        heading = '✦　大型アップデート'
     embed = {
         'author': {'name': heading + '　·　' + item['date'].replace('-', '.')},
         'title': item['title'],
         'color': PALETTE[item['kind']] if len(items) == 1 else PALETTE['お知らせ'],
         'description': '\n'.join(lines),
     }
+    if item['id'] == 'stella-editor-launch':
+        embed['image'] = {'url': SITE + 'images/stella-editor.png'}
+        embed['color'] = 0xF4CB81
     if len(items) > 1:
         rest = [f"{x['kind']}　[{markdown(x['title'])}]({SITE}#updates/{x['id']})"
                 for x in items[1:4]]
