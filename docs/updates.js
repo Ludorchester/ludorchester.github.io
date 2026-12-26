@@ -1,5 +1,23 @@
 const updates=[
   {
+    "id": "stella-tech-and-access",
+    "date": "2026-12-27",
+    "kind": "新着記事",
+    "title": "Stella の機能を支える技術と、記事の公開範囲を知る",
+    "summary": "「/h」で作った見出しがプレビューの目次に並ぶまでを、実際のコードと一緒にたどります。星空の描画や Discord 通知の仕組み、掲載依頼を送ると誰に何が見えるかも紹介します。",
+    "links": [
+      {
+        "label": "Stella の技術解説",
+        "target": "Project-Stella-Technology"
+      },
+      {
+        "label": "GitHub の権限と公開範囲",
+        "target": "Project-Stella-Access"
+      }
+    ],
+    "notify": false
+  },
+  {
     "id": "stella-editor-submit",
     "date": "2026-12-27",
     "kind": "機能追加",

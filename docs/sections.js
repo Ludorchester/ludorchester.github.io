@@ -8,7 +8,7 @@ const sections=[
   ideas:['絵の色と大きさをそろえる見本を作る','キャラクターや背景の画像を Unity に渡す','小さな画面でも読める文字とボタンを決める']},
  {id:'sound',name:'サウンド',en:'Sound',color:'#c7aeff',description:'BGM・効果音・音量のバランス',goal:'音楽の中でも聞こえる合図を作る',
   ideas:['場面ごとに必要な音と鳴らす条件を一覧にする','つなぎ目が目立たない BGM を作る','音楽と効果音の音量を別々に調整する']},
- {id:'projects',name:'プロジェクト事例',en:'Case Studies',color:'#e8af85',description:'Roll-a-Ball の制作記録と検証',goal:'企画から実装、動作確認までの流れを追う'},
+ {id:'projects',name:'プロジェクト事例',en:'Case Studies',color:'#e8af85',description:'Stella の技術・運用と Roll-a-Ball の制作記録',goal:'企画から実装、動作確認までの流れを追う'},
  {id:'planning',name:'企画・進行管理',en:'Planning',color:'#efcb8c',description:'企画書・仕様書の書き方とひな形',goal:'次の試遊会で遊べる範囲と、誰が何を作るかを決める',
   ideas:['締め切りに合わせて作る範囲を絞る','作業を小さく分けて担当者と完了条件を決める']},
  {id:'tools',name:'ツール開発',en:'Tools Engineering',color:'#8cd4eb',description:'制作ツール・自動チェック・配布',goal:'チームが繰り返す作業を一つ選び、手間とミスを減らす',

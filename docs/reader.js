@@ -134,6 +134,7 @@ const paths=[
   ['Unity-Audio/topic1','効果音を重ねる','音楽の再生から一秒後に、短い音を一度鳴らします。']
  ],
  [
+  ['Project-Stella-Access','記事を共有する範囲を知る','下書きと掲載依頼の違いを確認します。'],
   ['Project-Roll-a-Ball','ゲームの全体を知る','どんなゲームをチームで作ったかをつかみます。'],
   ['Project-Roll-a-Ball-Tools','担当のつながりを追う','チェックポイントを例に、誰が何を作ったかを追います。'],
   ['Project-Roll-a-Ball-Testing','動作を確かめる','落ちた後、どこから再開するかを確認します。']
@@ -145,6 +146,7 @@ const paths=[
  ],
  [
   ['Project-Roll-a-Ball-Testing','道具が役立つ場面を探す','ブロックの配置やテストの準備を楽にする例を見ます。'],
+  ['Project-Stella-Technology','執筆ツールの仕組みを読む','見出しの挿入やプレビューに使うブラウザの機能を調べます。'],
   ['Team-GitHub-Actions','確認を自動化する','機械で検査できることと、人が遊んで確かめることを分けます。'],
   ['Unity-Build','配布前に起動を試す','完成したゲームを編集画面の外で動かします。']
  ],
@@ -155,6 +157,10 @@ const paths=[
  ]
 ]
 const topics={
+ projects:[
+  ['Stella の技術と運用を知る','Project-Stella-Technology Project-Stella-Access'],
+  ['Roll-a-Ball の制作をたどる','Project-Roll-a-Ball Project-Roll-a-Ball-Tools Project-Roll-a-Ball-Development Project-Roll-a-Ball-Testing']
+ ],
  common:[
   ['Unity を使えるようにする','Unity-Windows Unity-macOS Unity-Editor'],
   ['チームで作業を始める','Asset-Management GitHub-SourceTree Team-Setup Team-First-PR'],

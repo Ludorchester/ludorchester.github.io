@@ -2,10 +2,9 @@
 ;(()=>{
 const field=document.querySelector('#stars'),motion=document.querySelector('#live')
 const sky=field.getContext('2d'),ctx=motion.getContext('2d'),tau=Math.PI*2
-const orrery=document.querySelector('#orrery'),seed=document.querySelector('#seed')
+const orrery=document.querySelector('#orrery')
 // Only the standalone Wiki responds to the pointer. Editor and preview drift on their own.
 const readerParallax=!orrery&&location.href!=='about:srcdoc'
-const drift=(node,x,y)=>{node.style.translate=x.toFixed(3)+'px '+y.toFixed(3)+'px'}
 const media=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(a,x,b)=>Math.max(a,Math.min(x,b))
 let userMotion=!document.body.classList.contains('still')
@@ -101,7 +100,7 @@ function draw(){
 }
 function tick(now){
  if(!running)return
- // Use elapsed time so the sky and the editor's brass rings move together at any refresh rate.
+ // Editor drift is handled by CSS, independent of the canvas repaint rate.
  const dt=prev?Math.min(now-prev,50):0
  prev=now
  t+=dt/1000
@@ -109,15 +108,6 @@ function tick(now){
    const ease=1-Math.exp(-dt/365)
    offsetX+=(mouseX-offsetX)*ease
    offsetY+=(mouseY-offsetY)*ease
- }
- if(orrery){
-   // Two slow currents cross at different periods. Both mounts stay in phase
-   // so the instrument keeps drifting as it settles above the manuscript.
-   const amount=clamp(.55,w/1040,1)
-   const x=(12*Math.sin(t*.36)+4.2*Math.sin(t*.71+1.4))*amount
-   const y=(13*Math.sin(t*.48+.45)+3.6*Math.cos(t*.27+1.3))*amount
-   drift(orrery,x,y)
-   drift(seed,x*.33,y*.34)
  }
  draw()
  raf=requestAnimationFrame(tick)
@@ -132,7 +122,12 @@ function updateMotion(){
  control.innerHTML='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>'+(enabled?'<path d="M10 9v6m4-6v6"/>':'<path fill="currentColor" d="m10 8 6 4-6 4z"/>')+'</svg>'
  cancelAnimationFrame(raf);prev=0;running=enabled&&!document.hidden&&!document.querySelector('dialog.wide.ready[open]')
  if(running)raf=requestAnimationFrame(tick)
- if(!enabled){for(const a of document.getAnimations())a.cancel();mouseX=mouseY=offsetX=offsetY=0;orrery?.style.removeProperty('translate');seed?.style.removeProperty('translate');draw()}
+ if(!enabled){
+   // Keep the paused editor mounts at their current position.
+   for(const a of document.getAnimations())if(!orrery||!a.animationName)a.cancel()
+   mouseX=mouseY=offsetX=offsetY=0
+   draw()
+ }
 }
 function progress(){
  const line=$('#progress')

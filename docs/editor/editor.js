@@ -218,7 +218,7 @@ function openDoc(slug='Draft-'+crypto.randomUUID(),sample=false){
  $('toolToggle').disabled=locked
  for(let el of [$('title'),$('cat'),$('submit'),$('templates'),...$('tools').querySelectorAll('button:not(#sideToggle),select')])el.disabled=locked
  $('status').textContent=d.state
- categoryArt();closePanels();scrollTo(0,0);$('format').value='p'
+ categoryArt();closePanels();scrollTo({top:0,behavior:'instant'});$('format').value='p'
  persist();stats();launch()
  if(d.note&&d.state==='差し戻し')msg('修正依頼　'+d.note)
 }
@@ -1301,10 +1301,12 @@ let resizeSky
 addEventListener('resize',()=>{clearTimeout(resizeSky);resizeSky=setTimeout(paintNebula,150)})
 let landingScroll=0,returnTarget
 function startPage(){
+ const returning=!document.body.classList.contains('landing')
+ const from=returning?system.getBoundingClientRect():null
  dismissSlash()
  finishFlight()
  closePanels();dlg.close();showTools(false)
- $('orrery').append(system)
+ if(returning)mountStar($('orrery'))
  $('observatory').inert=false
  document.body.classList.remove('focused')
  $('focus').title='集中モード'
@@ -1329,11 +1331,15 @@ function startPage(){
    draftRow(list,b,a)
  }
  paintNebula()
- scrollTo(0,landingScroll)
+ scrollTo({top:landingScroll,behavior:'instant'})
  if(returnTarget){
    const target=returnTarget.closest('#recentDocs')?list.querySelector('button'):returnTarget
    if(target?.isConnected)target.focus({preventScroll:true})
    returnTarget=null
+ }
+ if(returning&&canFly(from)){
+   flyStar(from,780)
+   flight.push(document.querySelector('.welcome').animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'}))
  }
 }
 // Keep the original star and its orbit phase through the change of layout.
@@ -1342,41 +1348,50 @@ function finishFlight(){
  for(const a of flight)a.cancel()
  flight=[]
 }
+function mountStar(target){
+ if(target.moveBefore)target.moveBefore(system,null)
+ else target.append(system)
+}
+function canFly(from){
+ const y=from.top+from.height/2
+ return from.width>0&&y>0&&y<innerHeight&&!document.body.classList.contains('still')
+}
+function flyStar(from,duration){
+ const originY=from.top+from.height/2
+ const to=system.getBoundingClientRect()
+ if(!to.width)return
+ const dx=from.left+from.width/2-to.left-to.width/2
+ const dy=originY-to.top-to.height/2
+ const ratio=from.width/to.width
+ // Interpolate from the visible position, including when a flight is interrupted.
+ const path=[]
+ for(let j=0;j<=48;j++){
+   const t=j/48
+   const f=t*t*t*(10+t*(-15+6*t))
+   const x=dx*(1-f)+Math.sin(f*Math.PI)*Math.min(38,Math.abs(dy)*.2)
+   const y=dy*(1-f)-Math.sin(f*Math.PI)*Math.min(24,Math.abs(dx)*.16)
+   const scale=Math.pow(ratio,1-f)
+   path.push({transform:'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'})
+ }
+ flight.push(system.animate(path,{duration}))
+}
 function enterPaper(){
- finishFlight()
  const landing=document.body.classList.contains('landing')
  if(landing){landingScroll=scrollY;returnTarget=document.activeElement}
  const from=system.getBoundingClientRect()
- const originY=from.top+from.height/2
- const travel=landing&&originY>0&&originY<innerHeight&&!document.body.classList.contains('still')
+ const travel=landing&&canFly(from)
+ finishFlight()
  $('observatory').inert=true
  document.body.classList.remove('landing')
  $('editSettings').append($('motion'))
- if(landing){
-   if($('seed').moveBefore)$('seed').moveBefore(system,null)
-   else $('seed').append(system)
- }
+ if(landing)mountStar($('seed'))
  return ()=>{
    if(!travel)return
-   const to=system.getBoundingClientRect()
-   const dx=from.left+from.width/2-to.left-to.width/2
-   const dy=originY-to.top-to.height/2
-   const ratio=from.width/to.width
    const duration=1080
    function animate(el,keyframes,opts={}){
      flight.push(el.animate(keyframes,{duration,...opts}))
    }
-   // Ease along a shallow arc. Shrink the instrument before settling the core.
-   const path=[]
-   for(let j=0;j<=48;j++){
-     const t=j/48
-     const f=t*t*t*(10+t*(-15+6*t))
-     const x=dx*(1-f)+Math.sin(f*Math.PI)*Math.min(38,Math.abs(dy)*.2)
-     const y=dy*(1-f)-Math.sin(f*Math.PI)*Math.min(24,Math.abs(dx)*.16)
-     const scale=Math.pow(ratio,1-f)
-     path.push({transform:'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'})
-   }
-   animate(system,path)
+   flyStar(from,duration)
    animate(system.querySelector('.heart'),[{scale:1},{scale:1.06,offset:.34},{scale:$('seed').style.getPropertyValue('--power')}])
    const satellites=system.querySelector('.satellite')
    animate(satellites,[{opacity:1,rotate:'0deg'},{opacity:1,offset:.62},{opacity:$('seed').style.getPropertyValue('--power'),rotate:$('seed').style.getPropertyValue('--phase')}])

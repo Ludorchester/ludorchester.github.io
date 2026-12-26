@@ -1,0 +1,203 @@
+<h1>Stella の技術解説　記事検索、星空、Editor のプレビューと掲載依頼をどう実装したか</h1>
+
+<p>Stella Editor の本文で <code>/h</code> と打って、<strong>見出し</strong>を選ぶ。<br>
+その行に「遊び方」と書いてプレビューすると、本文に「遊び方」という見出しが立ち、目次にも同じ文字が並びます。</p>
+
+<p>書いたのは一度だけなのに、どうして二か所に出てくるのでしょうか。<br>
+まずはこの一行を追いかけて、Stella で使っているブラウザの機能と、GitHub や Discord とのつなぎ方を見ていきます。</p>
+
+<details>
+<summary>用語の意味を確認する（16語）</summary>
+<ul>
+<li><strong>HTML</strong>　見出し、段落、リンクなど、文章の構造を指定する書き方です。</li>
+<li><strong>JavaScript</strong>　ブラウザで記事を切り替えたり、操作に応じて表示を変えたりするプログラミング言語です。</li>
+<li><strong>localStorage</strong>　同じサイトを次に開いたときも、文字列を取り出せるブラウザの保存場所です。</li>
+<li><strong>IndexedDB</strong>　画像や文書などを、名前や番号を指定して保存・取得できるブラウザのデータベースです。</li>
+<li><strong>CSS</strong>　ページの色や配置、画面幅に応じた見た目を指定する書き方です。</li>
+<li><strong>iframe</strong>　ページの中に別の文書を表示するための枠です。</li>
+<li><strong>Python</strong>　Stella では、原稿の検査と公開用ファイルの作成に使うプログラミング言語です。</li>
+<li><strong>GitHub Pages</strong>　用意したファイルを GitHub からウェブサイトとして公開する仕組みです。</li>
+<li><strong>Canvas</strong>　ブラウザで星や光などの図形を描ける領域です。</li>
+<li><strong>SVG</strong>　線や円などの形を組み合わせて、拡大しても輪郭が保たれる図を描く形式です。</li>
+<li><strong>Cloudflare Workers</strong>　ブラウザの外で、リクエストを受けて処理を実行するサービスです。</li>
+<li><strong>GitHub App</strong>　許可した範囲で GitHub の操作を代行するアプリです。</li>
+<li><strong>ブランチ</strong>　ほかの変更と混ぜずに作業を進められる、変更履歴の枝分かれです。</li>
+<li><strong>プルリクエスト（PR）</strong>　原稿やコードの変更を見せ、取り込みを依頼する仕組みです。</li>
+<li><strong>GitHub Actions</strong>　変更や提案の到着をきっかけに、検査や通知などを自動で実行する仕組みです。</li>
+<li><strong>Webhook</strong>　決められた送信先にデータを送ると、別のサービスにその内容を届けられる仕組みです。</li>
+</ul>
+</details>
+
+<h2><a name="commands"></a>「/h」を見出しに変える</h2>
+
+<p>本文の入力欄には、<mark title="見出し、段落、リンクなど、文章の構造を指定する書き方です。">HTML</mark> の記事を表す <code>article</code> 要素を使っています。<br>
+ここに <code>contenteditable="true"</code> を付けると、表示している文章に直接カーソルを置いて編集できます。</p>
+
+<p>入力を受け取る <mark title="ブラウザで記事を切り替えたり、操作に応じて表示を変えたりするプログラミング言語です。">JavaScript</mark> の <code>updateSlash()</code> は、カーソルの直前までの文字を読みます。<br>
+行頭や空白の後ろに <code>/</code> があれば、続けて打った文字で候補を絞ります。<br>
+日本語を変換している間や、コード例の中では候補を出しません。</p>
+
+<p>実際のコマンド一覧から、見出しの行を抜き出すとこうなります。</p>
+
+<pre><code class="language-javascript">['h','見出し','Ctrl+Alt+1',()=&gt;cmd('formatBlock','h2'),['h1','heading']]</code></pre>
+
+<p>左から順に、入力する文字、表示名、ショートカット、選んだときに呼ぶ処理、別の呼び方です。<br>
+<strong>見出し</strong>を選ぶと、<code>executeSlash()</code> が入力した <code>/h</code> の範囲を選び直して消し、登録していた処理を呼びます。</p>
+
+<p>記事タイトルには一番上の階層の <code>h1</code> を使うので、本文の見出しは <code>h2</code>、その下の小見出しは <code>h3</code> です。<br>
+「遊び方」と書いた行は、次の形で原稿に残ります。</p>
+
+<pre><code class="language-html">&lt;h2&gt;遊び方&lt;/h2&gt;</code></pre>
+
+<p>Editor は本文から <code>querySelectorAll('h2,h3')</code> で見出しを順番に集め、各行の文字を目次に使います。<br>
+文字を大きく見せるだけの行と、目次に入る見出しを区別できるのは、このタグが残っているからです。</p>
+
+<h2><a name="draft"></a>書きかけの星を保存する</h2>
+
+<p>同じブラウザで下書きを開き直すと、文章も挿入した画像も戻ってきます。<br>
+保存するときには、文章と画像を二つの場所に分けます。</p>
+
+<table>
+<thead><tr><th>保存するもの</th><th>使う機能と読み書きの方法</th></tr></thead>
+<tbody>
+<tr><td>タイトル・本文・編集履歴</td><td><code>JSON.stringify()</code> で下書きのデータを文字列に変え、<mark title="同じサイトを次に開いたときも、文字列を取り出せるブラウザの保存場所です。">localStorage</mark> の <code>stellaEditorV1</code> に保存します。<br>開くときは <code>JSON.parse()</code> で元の形に戻します。</td></tr>
+<tr><td>挿入した画像</td><td><mark title="画像や文書などを、名前や番号を指定して保存・取得できるブラウザのデータベースです。">IndexedDB</mark> に <code>files</code> という保管場所を作り、画像のパスを手がかりに <code>put()</code> で保存し、<code>get()</code> で取り出します。</td></tr>
+</tbody>
+</table>
+
+<p>本文に残すのは、画像を指すパスです。<br>
+一文字書き足して原稿を保存するたびに、画像の中身まで文字列に変換し直さずに済みます。<br>
+どちらも端末のブラウザに保存されるので、別の端末には自動で引き継がれません。</p>
+
+<h2><a name="preview"></a>Wiki の画面に下書きを差し込む</h2>
+
+<p>プレビューでは、Stella の記事を読むときと同じ <code>reader.js</code> と、見た目を指定する <mark title="ページの色や配置、画面幅に応じた見た目を指定する書き方です。">CSS</mark> を使います。<br>
+Editor が用意するのは、読む画面をもう一つ開くための枠と、そこで見せる一記事分のデータです。</p>
+
+<ol>
+<li><strong>画面のひな形を読む</strong><br>
+<code>fetch('../index.html')</code> で Wiki の画面を取得します。<br>
+<code>DOMParser</code> で HTML の文字列を、要素を選んで編集できる文書に変えます。</li>
+<li><strong>下書きを渡す</strong><br>
+報告フォームやお知らせの処理を外し、記事の識別名、タイトル、本文、文字サイズなどを <code>stella-draft</code> という名前のデータにまとめて文書に加えます。</li>
+<li><strong>プレビューの枠に表示する</strong><br>
+組み立てた文書を <mark title="ページの中に別の文書を表示するための枠です。">iframe</mark> の <code>srcdoc</code> にセットします。<br>
+<code>sandbox="allow-scripts"</code> を指定して、記事の描画処理を動かしつつ、親の編集画面や保存領域へのアクセスを制限します。</li>
+</ol>
+
+<p>ここからは読む側の <code>reader.js</code> の仕事です。<br>
+下書きのデータが届いていれば、プレビューの中だけで記事一覧 <code>library</code> に一件を書き込みます。</p>
+
+<pre><code class="language-javascript">library[proof.slug]=proof.entry</code></pre>
+
+<p><code>proof.slug</code> が記事の識別名、<code>proof.entry</code> が今回の原稿です。<br>
+あとは通常の記事と同じ処理が、先ほどの <code>h2</code> を読んで本文と目次を作ります。<br>
+プレビューを閉じれば、この枠の中で差し替えた記事もなくなります。</p>
+
+<p class="checkpoint"><strong>試してみる</strong>　Editor で <code>/h</code> から「遊び方」、次の行で <code>/h2</code> から「操作方法」を作り、<strong>プレビュー</strong>を開きます。<br>
+目次で「操作方法」が「遊び方」の一段下に並んでいれば、二つの見出しの階層が伝わっています。<br>
+タイトルは空欄のまま試せます。</p>
+
+<h2><a name="search"></a>記事をまとめ、タイトルで検索する</h2>
+
+<p>公開用の記事は、一つずつ HTML で <code>articles/</code> に置きます。<br>
+たとえば<a href="#Unity-Time">コルーチンの教材</a>の原稿は <code>articles/Unity-Time.html</code> です。<br>
+一覧に出す短い題名と分類は <code>articles.json</code> に登録します。</p>
+
+<p><mark title="Stella では、原稿の検査と公開用ファイルの作成に使うプログラミング言語です。">Python</mark> で書いた <code>build.py</code> は、登録した記事を順に読み、リンク先や画像の存在を調べて <code>docs/library.js</code> にまとめます。<br>
+<mark title="用意したファイルを GitHub からウェブサイトとして公開する仕組みです。">GitHub Pages</mark> からこのファイルを読み込むと、ブラウザは <code>library['Unity-Time']</code> で記事を取り出せます。</p>
+
+<h3>「ぷれびゅー」で「プレビュー」が見つかる仕組み</h3>
+
+<p><code>reader.js</code> は一覧用の題名と正式な題名の両方を検索に使います。<br>
+入力された文字にも題名にも、次の処理をかけます。</p>
+
+<pre><code class="language-javascript">const normalize=s=&gt;s
+  .normalize('NFKC')
+  .toLowerCase()
+  .replace(/[ァ-ヶ]/g,c=&gt;
+    String.fromCharCode(c.charCodeAt(0)-96))</code></pre>
+
+<ul>
+<li><code>normalize('NFKC')</code> で、半角の「ﾌﾟ」と全角の「プ」などを同じ形にそろえます。</li>
+<li><code>toLowerCase()</code> で英字を小文字にそろえます。</li>
+<li><code>replace()</code> でカタカナを拾い、文字に割り当てられた番号から 96 を引いて、対応するひらがなに変えます。</li>
+</ul>
+
+<p>たとえば「プ」の番号は 12503、「ぷ」は 12407 です。<br>
+長音の「ー」は変えず、どちらの入力も「ぷれびゅー」として比べます。<br>
+検索欄で「Stella ぷれびゅー」と入力すると、空白で区切った二語がどちらも題名に含まれる、この記事が見つかります。</p>
+
+<h2><a name="stars"></a>背景の星と、原稿へ移る星を描く</h2>
+
+<p>Stella の星空には、ブラウザで図形を描く <mark title="ブラウザで星や光などの図形を描ける領域です。">Canvas</mark> と、線や図形を要素として扱える <mark title="線や円などの形を組み合わせて、拡大しても輪郭が保たれる図を描く形式です。">SVG</mark> の両方を使っています。<br>
+画面のどの星を見ているかで、動かし方が変わります。</p>
+
+<h3>遠くの星は Canvas に重ねて描く</h3>
+
+<p><code>sky.js</code> は、背景用の <code>stars</code> と動きのある光を描く <code>live</code> を重ねます。<br>
+星ごとに位置、明るさが変わる速さ、変化の始まりをずらす値を持たせ、<code>Math.sin()</code> で明るさを増減させます。</p>
+
+<p>次の描画をブラウザに頼むのが <code>requestAnimationFrame(tick)</code> です。<br>
+呼び出された時刻と前回の時刻との差を秒に直し、星の動きに使う時間を進めます。<br>
+動く光だけを描き直すので、背景の軌道を毎回引き直す必要がありません。</p>
+
+<h3>Editor の大きな星は SVG ごと動かす</h3>
+
+<p>中心の光、目盛り、周囲の小さな星を一つの SVG にまとめています。<br>
+外側の要素に、横方向の <code>sway</code> と縦方向の <code>lift</code> という二つの CSS アニメーションを重ねます。</p>
+
+<pre><code class="language-css">animation:
+  sway 9.6s -.9s ease-in-out alternate infinite,
+  lift 7.2s -4.8s ease-in-out alternate infinite !important;</code></pre>
+
+<p>横は片道 9.6 秒、縦は片道 7.2 秒。<br>
+負の秒数は、動きがすでにその秒数だけ進んだ位置から開始する指定です。<br>
+<code>alternate</code> で往復し、<code>ease-in-out</code> で両端に近づくほど減速します。<br>
+開始位置も少しずらすと、縦と横が別々のタイミングで折り返し、ゆったり漂う軌道になります。</p>
+
+<p><strong>新しい記事を書く</strong>を押すと、<code>getBoundingClientRect()</code> で移動前と移動先の星の位置と幅を測ります。<br>
+二つの中心の差と幅の比から途中の位置と大きさを計算し、<code>system.animate()</code> に渡すと、同じ星が弧を描いて原稿の隣へ移ります。</p>
+
+<h2><a name="submit"></a>「掲載を依頼」から GitHub と Discord につなぐ</h2>
+
+<p>原稿を送るときは、ブラウザから <mark title="ブラウザの外で、リクエストを受けて処理を実行するサービスです。">Cloudflare Workers</mark> にある二つの受付先を使います。<br>
+ログイン用の <code>/api/access</code> と掲載依頼用の <code>/api/review</code> です。</p>
+
+<ol>
+<li><strong>GitHub でログイン</strong><br>
+受付が GitHub で本人と組織への所属を確認し、有効期限付きの証明をブラウザに返します。</li>
+<li><strong>公開の掲載依頼を送る</strong><br>
+Editor が証明と原稿を送ります。<br>
+受付は所属を再確認し、記事の書式と画像を検査します。<br>
+既存の記事なら、編集を始めた時点の原稿と最新版も照合します。</li>
+<li><strong>変更を確認できる形にする</strong><br>
+専用の <mark title="許可した範囲で GitHub の操作を代行するアプリです。">GitHub App</mark> が作業用の<mark title="ほかの変更と混ぜずに作業を進められる、変更履歴の枝分かれです。">ブランチ</mark>に変更を記録し、<mark title="原稿やコードの変更を見せ、取り込みを依頼する仕組みです。">プルリクエスト（PR）</mark> を作ります。<br>
+受付が返した PR 番号を使って、Editor はその依頼を開くリンクを表示します。</li>
+</ol>
+
+<p>Discord への投稿は <mark title="変更や提案の到着をきっかけに、検査や通知などを自動で実行する仕組みです。">GitHub Actions</mark> が担当します。<br>
+GitHub から Discord へメッセージを送るには、投稿先ごとの <mark title="決められた送信先にデータを送ると、別のサービスにその内容を届けられる仕組みです。">Webhook</mark> を使います。</p>
+
+<table>
+<thead><tr><th>届くメッセージ</th><th>送信のきっかけと処理</th></tr></thead>
+<tbody>
+<tr><td>掲載依頼</td><td><code>pull_request</code> で依頼の受付処理を動かします。<br>受付の完了を <code>workflow_run</code> で受け取り、GitHub から PR 情報を取得してリンクを送ります。</td></tr>
+<tr><td>更新告知</td><td><code>main</code> の <code>updates.json</code> が更新されると、新しく追加された告知対象を選びます。<br>公開サイトの <code>updates.js</code> が用意したデータと一致したら、読者向けのリンクを送ります。</td></tr>
+</tbody>
+</table>
+
+<p>掲載依頼のリンクを開くと、担当者が確認する変更内容が表示されます。<br>
+更新告知のリンクを開くと、読者が読む記事が表示されます。<br>
+どこまでが公開されるかは、<a href="#Project-Stella-Access/visibility">下書きから Wiki 掲載までの公開範囲</a>で確認できます。</p>
+
+<details>
+<summary>機能別に実際のコードを読む</summary>
+<ul>
+<li><a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/docs/editor/editor.js">入力・画像の保存・プレビュー</a>　<code>executeSlash</code>、<code>indexedDB.open</code>、<code>stella-draft</code> を探します。</li>
+<li><a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/build.py">原稿の検査と集約</a> ／ <a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/docs/reader.js">タイトル検索と記事表示</a></li>
+<li><a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/docs/sky.js">背景の描画</a> ／ <a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/docs/editor/editor.css">大きな星の動き</a></li>
+<li><a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/review/worker.mjs">所属確認と PR 作成</a> ／ <a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/review/article.mjs">原稿と画像の検査</a></li>
+<li><a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/.github/workflows/pr-notify.yml">掲載依頼の通知</a> ／ <a href="https://github.com/Ludorchester/ludorchester.github.io/blob/main/stella_updates.py">公開後の更新告知</a></li>
+</ul>
+</details>

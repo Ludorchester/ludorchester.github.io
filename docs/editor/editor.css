@@ -1,6 +1,6 @@
 /* The article theme, insignia, star field and type scales come from the local Stella reader. */
 body.A { --header:72px; --read:18px; --muted:#c5cbda; --line:#343746; }
-html { scroll-padding-top:calc(var(--header, 72px) + 85px); }
+html { scrollbar-gutter:stable; scroll-padding-top:calc(var(--header, 72px) + 85px); }
 button,select,summary { touch-action:manipulation; }
 button { border-radius:7px; font-weight:500; }
 button:disabled,select:disabled { opacity:.52; cursor:default; }
@@ -159,7 +159,7 @@ dialog.wide.leaving { pointer-events:none; }
   #cat { font-size:15px; }
   .eyeline { margin-bottom:5px; }
   .A article { padding-top:20px; font-size:min(var(--read),22px); }
-  html { scroll-padding-top:154px; }
+  html { scrollbar-gutter:stable; scroll-padding-top:154px; }
   #panel { padding:12px; }
   .dialogTitle { padding:10px 8px; gap:2px; }
   .dialogTitle h2 { padding-inline-start:42px; font-size:clamp(16px,5vw,19px); }
@@ -267,7 +267,25 @@ dialog.wide.leaving { pointer-events:none; }
   #title { font-size:clamp(21px,5.4vw,29px); }
 }
 @media(max-width:355px){ .readerLink a .ic { display:none; } .readerLink a { font-size:12px; } }
-#orrery,#seed { will-change:translate; }
+/* Independent periods keep the star floating even when the canvas is busy.
+   The child SVG owns the flight transform, so it can change mounts mid-drift. */
+#orrery { --mid:-50%; --sway:clamp(8px,1.4vw,15px); --lift:clamp(9px,1.5vw,16px); }
+#seed { --mid:0%; --sway:4px; --lift:5px; }
+@media (prefers-reduced-motion:no-preference) {
+  #orrery,#seed {
+    will-change:transform,translate;
+    animation:sway 9.6s -.9s ease-in-out alternate infinite, lift 7.2s -4.8s ease-in-out alternate infinite !important;
+  }
+  body.still :is(#orrery,#seed),body:has(dialog.wide.ready[open]) :is(#orrery,#seed) { animation-play-state:paused !important; }
+}
+@keyframes sway {
+  from { transform:translate3d(calc(var(--mid) - var(--sway)),var(--mid),0); }
+  to { transform:translate3d(calc(var(--mid) + var(--sway)),var(--mid),0); }
+}
+@keyframes lift {
+  from { translate:0 calc(-1 * var(--lift)); }
+  to { translate:0 var(--lift); }
+}
 .system .satellite path { animation:glide 8.6s ease-in-out infinite alternate; }
 .system .satellite g:nth-child(2n) path { animation-duration:6.8s; animation-delay:-3.6s; }
 .system .satellite g:nth-child(3n) path { animation-duration:10.3s; animation-delay:-9s; }
@@ -289,6 +307,20 @@ body:has(dialog.wide.ready[open]) #observatory *,body:has(dialog.wide.ready[open
 #seed .system .heart { transform-origin:0 0; }
 .miniStar { color:var(--tone); background:radial-gradient(color-mix(in srgb,var(--tone) 33%,transparent),transparent 72%); }
 .miniStar:before { transform:rotate(var(--phase)); }
+@media (prefers-reduced-motion:no-preference) {
+  .miniStar { transition:box-shadow .55s ease; }
+  .miniStar:before { transition:transform .85s cubic-bezier(.2,.65,.28,1); }
+  .miniStar .north { transition:scale .6s ease,filter .6s ease; }
+  body:not(.still) #recentDocs button:is(:hover,:focus-visible,:active) .miniStar {
+    box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent);
+  }
+  body:not(.still) #recentDocs button:is(:hover,:focus-visible,:active) .miniStar:before {
+    transform:rotate(calc(var(--phase) + 50deg));
+  }
+  body:not(.still) #recentDocs button:is(:hover,:focus-visible,:active) .miniStar .north {
+    scale:1.12; filter:drop-shadow(0 0 4px currentColor);
+  }
+}
 #side nav button { text-wrap:pretty; }
 #side nav { scrollbar-color:#6e5b40 transparent; }
 #panel input { position:sticky; top:71px; background:#101624; }

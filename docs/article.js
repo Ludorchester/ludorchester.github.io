@@ -90,7 +90,9 @@ function decorateCode(el){
  const code=$('code',el);if(!code)return
  const source=code.textContent
  const cs=code.classList.contains('language-csharp')
- const label=cs?'C#':code.classList.contains('language-markdown')?'Markdown':'Text'
+ const languages={markdown:'Markdown',javascript:'JavaScript',html:'HTML',css:'CSS'}
+ const type=Object.keys(languages).find(key=>code.classList.contains('language-'+key))
+ const label=cs?'C#':type?languages[type]:'Text'
  const filename=cs?source.match(/\bclass\s+(\w+)\s*:\s*(MonoBehaviour|ScriptableObject)/)?.[1]:null
  const wrap=document.createElement('section');wrap.className='listing'
  wrap.innerHTML='<div class="codebar"><strong>'+label+'</strong><span>'+(filename?esc(filename)+'.cs':cs?'コード例':'')+'</span><button data-fold="1" title="長い行を折り返す" aria-label="長い行を折り返す" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a4 4 0 0 1 0 8h-6m3-3-3 3 3 3M3 17h4"/></svg></button><button data-copy="1" aria-label="コードをコピー">'+ic('copy')+'<span>コピー</span></button></div>'
