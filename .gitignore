@@ -29,3 +29,5 @@
 !docs/downloads/plan.pptx
 !docs/downloads/spec.pdf
 !docs/downloads/spec.pptx
+!.github/workflows/pr-received.yml
+!.github/workflows/pr-notify.yml

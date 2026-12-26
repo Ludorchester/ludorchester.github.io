@@ -1,18 +1,20 @@
 name: Stella PR notification
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, ready_for_review]
-# Only read the event. Never check out or execute PR-controlled code in this workflow.
-permissions: {}
+  workflow_run:
+    workflows: [Stella review request]
+    types: [completed]
+permissions:
+  pull-requests: read
+  contents: read
 jobs:
   notify:
-    if: github.run_attempt == 1 && !github.event.pull_request.draft
+    if: github.run_attempt == 1 && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: Discord に掲載依頼を通知
         env:
+          TOKEN: ${{ github.token }}
           HOOK: ${{ secrets.STELLA_PR_WEBHOOK }}
         run: |
           python3 - <<'PY'
@@ -24,13 +26,30 @@ jobs:
               def redirect_request(self, *args):
                   return None
 
-          pr = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['pull_request']
+          run = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['workflow_run']
+          if run['path'] != '.github/workflows/pr-received.yml':
+              raise SystemExit('Unexpected event source')
+          # Read metadata from GitHub only. No checkout, cache or artifacts from the incoming PR.
+          base = os.environ['GITHUB_API_URL']+'/repos/'+os.environ['GITHUB_REPOSITORY']
+          client = build_opener(NoRedirect)
+          def metadata(path):
+              req = Request(base+path, headers={'Authorization':'Bearer '+os.environ['TOKEN']})
+              with client.open(req,timeout=15) as r:
+                  return json.load(r)
+          refs = run['pull_requests'] or metadata('/commits/'+run['head_sha']+'/pulls')
+          for ref in refs:
+              pr = metadata('/pulls/'+str(int(ref['number'])))
+              if (pr['head']['sha']==run['head_sha'] and pr['base']['ref']=='main'
+                      and pr['state']=='open' and not pr['draft']):
+                  break
+          else:
+              raise SystemExit('No matching open PR')
           hook = os.environ['HOOK'].strip()
           if not re.fullmatch(r'https://discord\.com/api/webhooks/\d+/[\w-]+', hook):
               raise SystemExit('Check STELLA_PR_WEBHOOK.')
           title = re.sub(r'([\\\x60*_~<>|[\]()])', r'\\\1', pr['title'][:180])
           url = pr['html_url']
-          body = f"✦　**Stella へ掲載依頼が届きました**\n{title}\n\n投稿者　{pr['user']['login']}\nPR #{pr['number']}　<{url}>"
+          body = f"✦　**Stella にレビュー依頼が届きました**\n{title}\n\n投稿者　{pr['user']['login']}\nPR #{pr['number']}　<{url}>"
           data = json.dumps({'content':body,'allowed_mentions':{'parse':[]}}).encode()
           client = build_opener(NoRedirect)
           def call(path, payload=None):
