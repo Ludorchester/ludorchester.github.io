@@ -91,7 +91,8 @@ def payload(items):
         heading = f'✦　更新まとめ（{len(items)}件）'
     if first['target'] == 'editor':
         lines = [line.replace(SITE + '#editor', SITE + 'editor/') for line in lines]
-    if item['id'] == 'stella-editor-launch':
+    editor_release = item['id'] in {'stella-editor-launch', 'stella-editor-submit'}
+    if editor_release:
         heading = '✦　大型アップデート'
     embed = {
         'author': {'name': heading + '　·　' + item['date'].replace('-', '.')},
@@ -99,7 +100,7 @@ def payload(items):
         'color': PALETTE[item['kind']] if len(items) == 1 else PALETTE['お知らせ'],
         'description': '\n'.join(lines),
     }
-    if item['id'] == 'stella-editor-launch':
+    if editor_release:
         embed['image'] = {'url': SITE + 'images/stella-editor.png'}
         embed['color'] = 0xF4CB81
     if len(items) > 1:

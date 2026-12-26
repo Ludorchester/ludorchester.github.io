@@ -1,5 +1,19 @@
 [
   {
+    "id": "stella-editor-submit",
+    "date": "2026-12-27",
+    "kind": "機能追加",
+    "title": "🌠 書き上げた星を、Stella Editor からそのまま届けよう！",
+    "summary": "「やっと動いた！」そのときのひと工夫が、次の誰かの道しるべになります。Ludorchester メンバーのみなさん、GitHub でログインしてみてください。✦ タイトルが未定でも、Wiki と同じ見た目でプレビュー。✦ 書き上げたら「掲載を依頼」で公開の掲載依頼（PR）を自動作成。✦ ZIP の受け渡しも、GitHub での手作業も不要です。原稿・画像・GitHub ユーザー名は依頼時に公開され、担当者の確認後に Wiki に掲載されます。",
+    "links": [
+      {
+        "label": "🌟　Stella Editor で最初の一行を書く",
+        "target": "editor"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "stella-editor-launch",
     "date": "2026-12-26",
     "kind": "機能追加",

@@ -45,6 +45,13 @@ class UpdatesTest(unittest.TestCase):
         self.assertEqual(embed['image']['url'], news.SITE + 'images/stella-editor.png')
         self.assertNotIn('image', news.payload([dict(launch, id='other')])['embeds'][0])
 
+    def test_editor_submit(self):
+        item = dict(self.item, id='stella-editor-submit', links=[dict(label='書く', target='editor')])
+        embed = news.payload([item])['embeds'][0]
+        self.assertIn('大型アップデート', embed['author']['name'])
+        self.assertIn(news.SITE + 'editor/', embed['description'])
+        self.assertEqual(embed['image']['url'], news.SITE + 'images/stella-editor.png')
+
     def test_related_and_category(self):
         links = self.item['links'] + [dict(label='使い方', target='Home')]
         item = dict(self.item, links=links, summary='一文目です。二文目です。')
