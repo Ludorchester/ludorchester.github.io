@@ -16,7 +16,7 @@ async function github(url,token,data,raw=false,optional=false) {
 }
 
 async function identify(env,code,verifier) {
-  const fail=new Problem('本人確認に失敗しました。もう一度「掲載を依頼」を押してください。',401)
+  const fail=new Problem('本人確認に失敗しました。もう一度 GitHub でログインしてください。',401)
   if(typeof code!=='string'||!/^[a-zA-Z0-9_-]{8,128}$/.test(code)||
      typeof verifier!=='string'||!/^[\w-]{43}$/.test(verifier))throw fail
   const auth=await github('https://github.com/login/oauth/access_token',null,{
@@ -30,7 +30,7 @@ async function identify(env,code,verifier) {
 }
 
 // Install the dedicated GitHub App only on the Stella repository.
-async function installationToken(env) {
+async function installationToken(env,review) {
   const now=Math.floor(Date.now()/1000)
   const json=obj=>base64url(encoder.encode(JSON.stringify(obj)))
   const payload=json({alg:'RS256',typ:'JWT'})+'.'+json({iat:now-60,exp:now+300,iss:env.CLIENT_ID})
@@ -40,10 +40,35 @@ async function installationToken(env) {
   const jwt=payload+'.'+base64url(new Uint8Array(signature))
   const {id}=await github(repo+'/installation',jwt)
   const {token}=await github(api+'/app/installations/'+id+'/access_tokens',jwt,{
-    repositories:['ludorchester.github.io'],permissions:{contents:'write',pull_requests:'write'}
+    repositories:['ludorchester.github.io'],permissions:review?{members:'read',contents:'write',pull_requests:'write'}:{members:'read'}
   })
   if(!token)throw new Error('No installation')
   return token
+}
+
+// A short editor session contains only a signed GitHub identity. Membership
+// is never cached. GitHub tokens and signing material stay inside the Worker.
+const invalidSession=()=>new Problem('本人確認の期限が切れました。ページを再読み込みしてログインしてください。',401)
+async function sessionKey(env){
+  if(!env.CLIENT_SECRET)throw new Error('Missing configuration')
+  return crypto.subtle.importKey('raw',encoder.encode(env.CLIENT_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign','verify'])
+}
+const sessionData=text=>encoder.encode('stella-editor-v1:'+origin+':'+text)
+async function issueSession(env,user){
+  const data=user.id+'.'+user.login+'.'+(Date.now()+4*60*60*1000)
+  const mac=await crypto.subtle.sign('HMAC',await sessionKey(env),sessionData(data))
+  return data+'.'+base64url(new Uint8Array(mac))
+}
+async function verifySession(env,value){
+  if(typeof value!=='string'||!/^\d{1,16}\.[a-zA-Z0-9-]{1,39}\.\d{13}\.[\w-]{43}$/.test(value))throw invalidSession()
+  const [id,login,expires,signature]=value.split('.')
+  const bytes=Uint8Array.from(atob(signature.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0))
+  if(+expires<=Date.now()||!await crypto.subtle.verify('HMAC',await sessionKey(env),bytes,sessionData(value.slice(0,-44))))throw invalidSession()
+  return {id:Number(id),login}
+}
+async function requireMember(token,user){
+  const member=await github(api+'/orgs/Ludorchester/memberships/'+user.login,token,undefined,false,true)
+  if(member?.state!=='active'||member.user?.id!==user.id)throw new Problem('Ludorchester のメンバーのみ利用できます。',403)
 }
 
 export async function createReview(draft,user,request) {
@@ -98,7 +123,9 @@ export async function parseRequest(req){
 
 export default {
   async fetch(req,env){
-    if(req.headers.get('Origin')!==origin||new URL(req.url).pathname!=='/api/review')return new Response(null,{status:403})
+    const path=new URL(req.url).pathname
+    const review=path==='/api/review'
+    if(req.headers.get('Origin')!==origin||(!review&&path!=='/api/access'))return new Response(null,{status:403})
     const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type',
       'Access-Control-Allow-Methods':'POST','Cache-Control':'no-store','Vary':'Origin'}
     if(req.method==='OPTIONS')return new Response(null,{status:204,headers})
@@ -108,10 +135,12 @@ export default {
         if(!(await env.LIMITER.limit({key})).success)throw new Problem('少し時間を置いてお試しください。',429)
       }
       await limit('ip:'+req.headers.get('CF-Connecting-IP'))
-      const {draft,code,verifier}=await parseRequest(req)
-      const user=await identify(env,code,verifier)
+      const {draft,code,verifier,session}=await parseRequest(req)
+      const user=review?await verifySession(env,session):await identify(env,code,verifier)
       await limit('user:'+user.id)
-      const token=await installationToken(env)
+      const token=await installationToken(env,review)
+      await requireMember(token,user)
+      if(!review)return Response.json({session:await issueSession(env,user)},{headers})
       const result=await createReview(draft,user,(path,...args)=>github(repo+path,token,...args))
       return Response.json(result,{headers})
     }catch(err){

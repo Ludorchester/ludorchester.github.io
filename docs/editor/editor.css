@@ -459,3 +459,17 @@ body:not(.landing) { overflow-x:clip; }
 #recentDocs .deleteDraft,#panel .deleteDraft { display:grid; place-content:center; width:44px; height:44px; padding:0; color:#a7aec1; }
 #recentDocs .deleteDraft .ic,#panel .deleteDraft .ic { display:block; color:inherit; width:18px; height:18px; }
 #recentDocs .deleteDraft:hover,#panel .deleteDraft:hover,#panel .danger { color:#ffbcb8; background:#3f202b; border-color:#a46161; }
+
+body.locked > :not(#universe,#gate), body:not(.locked) #gate { display:none !important; }
+#gate {
+  min-height:100svh; padding:44px 18px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; position:relative;
+  background:radial-gradient(ellipse at 50% 36%, #60508730, transparent 55%);
+}
+#gate .gateStar { color:#ffe8b5; font:62px/1 Georgia,serif; text-shadow:0 0 27px #ffca79,0 0 80px #ffdb96; }
+#gate h1 { color:#ffe4b2; font:normal clamp(36px,7vw,58px)/1.3 Georgia,serif; margin:14px 0 16px; letter-spacing:.03em; }
+#gate p { color:#cfd3e3; font-size:clamp(14px,2.6vw,17px); line-height:1.95; text-wrap:balance; }
+#gate :is(button,a) { display:flex; justify-content:center; align-items:center; width:min(290px,90%); min-height:48px; font-size:16px; }
+#gate button { margin:30px auto 8px; }
+#gate a { color:var(--accent); }
+#gate #accessStatus { max-width:32em; min-height:2em; margin-top:12px; color:#ffdfad; }

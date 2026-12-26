@@ -1,4 +1,63 @@
 const $=id=>id.startsWith('#')?document.querySelector(id):document.getElementById(id), art=document.querySelector('article'),dlg=document.querySelector('dialog'),panel=$('panel')
+const localReview=location.origin==='http://127.0.0.1:8776'
+const intake=localReview?location.origin:document.querySelector('meta[name="stella-intake"]')?.content
+const pendingKey='StellaAccessIntent'
+const clientId=document.querySelector('meta[name="stella-client"]')?.content
+const b64url=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+const route='Editor'
+const statusLine=$('accessStatus')
+function lockEditor(reason){
+ if(dlg.open)dlg.close()
+ document.body.classList.add('locked')
+ statusLine.textContent=reason
+ $('signIn').disabled=false
+}
+async function signIn(){
+ $('signIn').disabled=true
+ try{
+   const verifier=b64url(crypto.getRandomValues(new Uint8Array(32)))
+   const challenge=b64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))))
+   const state=crypto.randomUUID()
+   const slug=new URLSearchParams(location.search).get('article')
+   sessionStorage.setItem(pendingKey,JSON.stringify({slug,state,verifier,at:Date.now()}))
+   const params=new URLSearchParams({client_id:clientId,redirect_uri:location.origin+'/editor/',state,code_challenge:challenge,code_challenge_method:'S256'})
+   location.assign('https://github.com/login/oauth/authorize?'+params)
+ }catch{lockEditor('このブラウザで本人確認を開始できませんでした。')}
+}
+async function enterEditor(){
+ const query=new URLSearchParams(location.search)
+ if(localReview)return openWorkspace(null,query.get('article'))
+ if(location.origin!=='https://ludorchester.github.io'||!intake||!clientId){
+   statusLine.textContent='Stella の本番サイトからお開きください。'
+   $('signIn').disabled=true
+   return
+ }
+ $('signIn').onclick=signIn
+ if(query.has('expired'))statusLine.textContent='下書きを保存しました。再度ログインして所属を確認してください。'
+ if(!query.has('code')&&!query.has('error'))return
+ history.replaceState(null,'',location.pathname)
+ $('signIn').disabled=true
+ statusLine.textContent='Ludorchester の所属を確認しています…'
+ let intent,session
+ try{
+   intent=JSON.parse(sessionStorage.getItem(pendingKey)||'null')
+   sessionStorage.removeItem(pendingKey)
+   if(!intent?.state||query.get('state')!==intent.state||Date.now()-intent.at>600000)
+     return lockEditor('本人確認の期限が切れました。もう一度ログインしてください。')
+   if(query.has('error')||!query.get('code'))return lockEditor('GitHub で本人確認できませんでした。')
+   const response=await fetch(intake+'/api/access',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000),body:JSON.stringify({code:query.get('code'),verifier:intent.verifier})})
+   const result=await response.json()
+   if(!response.ok||!result.session)return lockEditor(result.message||'所属を確認できませんでした。')
+   session=result.session
+ }catch{return lockEditor('通信に失敗しました。もう一度ログインしてください。')}
+ openWorkspace(session,intent.slug)
+}
+addEventListener('pageshow',event=>{if(event.persisted&&!localReview)location.reload()})
+enterEditor()
+
+// Do not initialize draft storage, editing controls or shortcuts until login.
+function openWorkspace(session,editSlug){
+ document.body.classList.remove('locked')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function readDrafts(){
  try{return JSON.parse(localStorage.stellaEditorV1||'{"docs":{}}')}
@@ -16,8 +75,6 @@ const star='<svg class="north" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const glyphs={
 search:'<circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/>',arrow:'<path d="M3 12h17m-7-7 7 7-7 7"/>',back:'<path d="M21 12H4m7-7-7 7 7 7"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>',book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',home:'<path d="M2 11 12 3l10 8M5 10v11h5v-6h4v6h5V10"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',spark:'<path d="m12 1 2 8 8 3-8 2-2 9-2-9-9-2 9-3z"/>',right:'<path d="m9 5 7 7-7 7"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/>'}
 const ic=(k)=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+glyphs[k]+'</svg>'
-// Editor controls. The shared sky script expects the reader's route and selector.
-const route='Editor'
 Object.assign(glyphs,{
  keyboard:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15h8"/>',
  quill:'<path d="M3 22 17 8M6 19C5 3 18 3 22 2l-2 9-6 2h4c-3 5-7 6-12 6Z"/>',
@@ -1040,11 +1097,6 @@ function showPackage(data,zip){
  save.click()
 }
 // The editor sends an article, never a repository tree or GitHub token.
-const localReview=location.hostname==='127.0.0.1'
-const intake=localReview?location.origin:document.querySelector('meta[name="stella-intake"]')?.content
-const pendingKey='StellaReviewIntent'
-const clientId=document.querySelector('meta[name="stella-client"]')?.content
-const b64url=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 async function manuscript(data){
  const {slug,title,body,cat}=data
  const assets={}
@@ -1069,12 +1121,12 @@ async function manuscript(data){
 }
 function confirmReview(data){
  modal('掲載を依頼',data.title)
- const text=localReview?'ローカル確認用です。GitHub には投稿されず、Discord にも通知されません。':'GitHub アカウントがあれば、編集権限がなくても依頼できます。本人確認後、原稿・画像と GitHub のユーザー名が公開の掲載依頼（PR）に載ります。個人情報や未公開の素材を含めないでください。'
+ const text=localReview?'ローカル確認用です。GitHub には投稿されず、Discord にも通知されません。':'依頼すると、承認前から原稿・画像と GitHub のユーザー名が公開の掲載依頼（PR）に載ります。個人情報や未公開の素材を含めないでください。'
  panel.insertAdjacentHTML('beforeend','<p>担当者が内容を確認し、承認すると Wiki に掲載されます。</p><p class="submission">'+text+'</p>')
- btn(localReview?'掲載依頼を試す':'GitHub で本人確認して依頼する',()=>sendReview(data),true)
+ btn(localReview?'掲載依頼を試す':'公開の掲載依頼を送る',()=>sendReview(data),true)
  btn('編集に戻る',()=>dlg.close())
 }
-async function sendReview(data,auth){
+async function sendReview(data){
  if($('submit').disabled)return
  $('submit').disabled=true
  modal('掲載依頼を準備しています')
@@ -1085,20 +1137,13 @@ async function sendReview(data,auth){
    validate(data)
    if(!persist())throw Error('下書きを保存できません。ブラウザの空き容量を確認してください。')
    const draft=await manuscript(data)
-   const hash=await digest(encode(JSON.stringify(draft)))
-   if(!localReview&&!auth){
-     const verifier=b64url(crypto.getRandomValues(new Uint8Array(32)))
-     const challenge=b64url(new Uint8Array(await crypto.subtle.digest('SHA-256',encode(verifier))))
-     const state=crypto.randomUUID()
-     sessionStorage.setItem(pendingKey,JSON.stringify({slug:data.slug,state,verifier,hash,at:Date.now()}))
-     const params=new URLSearchParams({client_id:clientId,redirect_uri:location.origin+'/editor/',state,code_challenge:challenge,code_challenge_method:'S256'})
-     location.assign('https://github.com/login/oauth/authorize?'+params)
+   $('heading').textContent='掲載を依頼しています…'
+   const response=await fetch(intake+'/api/review',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000),body:JSON.stringify({draft,session})})
+   const result=await response.json()
+   if(!localReview&&[401,403].includes(response.status)){
+     location.replace('/editor/?expired=1')
      return
    }
-   if(!localReview&&hash!==auth.hash)throw Error('本人確認中に原稿が変わったので送信を止めました。内容を確認して再度お試しください。')
-   $('heading').textContent='掲載を依頼しています…'
-   const response=await fetch(intake+'/api/review',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000),body:JSON.stringify({draft,code:auth?.code,verifier:auth?.verifier})})
-   const result=await response.json()
    if(!response.ok)throw Error(result.message||'依頼を受け付けられませんでした。')
    if(!Number.isSafeInteger(result.number)||result.number<1||!!result.simulated!==localReview)throw Error('受付結果を確認できません。掲載依頼一覧をご確認ください。')
    if(localReview){
@@ -1123,21 +1168,6 @@ async function sendReview(data,auth){
    $('closeBtn').disabled=false
    dlg.oncancel=null
  }
-}
-function resumeReview(){
- const query=new URLSearchParams(location.search)
- if(!query.has('code')&&!query.has('error'))return
- history.replaceState(null,'',location.pathname)
- if(localReview)return
- const intent=JSON.parse(sessionStorage.getItem(pendingKey)||'null')
- sessionStorage.removeItem(pendingKey)
- if(!intent||!intent.state||query.get('state')!==intent.state||!Object.hasOwn(db.docs,intent.slug)||Date.now()-intent.at>600000){
-   modal('本人確認の期限が切れました','送信していません。下書きを開いて、もう一度お試しください。')
-   return
- }
- openDoc(intent.slug)
- if(query.has('error')||!query.get('code'))return msg('掲載依頼をキャンセルしました。')
- sendReview(output(),{...intent,code:query.get('code')})
 }
 async function run(action){
  const data=output()
@@ -1371,6 +1401,5 @@ $('start').onclick=()=>$('newDoc').click()
 $('seeDrafts').onclick=()=>$('drafts').click()
 $('choose').onclick=()=>showTemplates(true)
 startPage()
-const editSlug=new URLSearchParams(location.search).get('article')
-if(Object.hasOwn(library,editSlug)&&editSlug)openDoc(editSlug)
-else resumeReview()
+if(editSlug&&Object.hasOwn(library,editSlug))openDoc(editSlug)
+}
