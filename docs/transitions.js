@@ -42,49 +42,12 @@ function removeAfter(el,animation){
  animation.finished.then(remove,remove)
 }
 
-// On the way into the Editor the same stars stay in place across the two
-// documents. Leave the bright centre clear and let the outer dial drift.
-let night
-function nightSky(){
- if(!night){
-   const dial='<g stroke="#e7c587" stroke-width=".65" opacity=".55">'+
-     '<circle r="173" stroke-dasharray="1 7"/><path d="M-161-42A166 166 0 0 1 161-42M161 42A166 166 0 0 1-161 42"/>'+
-     series(12,i=>'<path transform="rotate('+i*30+')" d="M0-158v-14m-3 7 3-5 3 5-3 5Z"/>')+'</g>'+
-     series(8,i=>'<g color="#ffdf9b" transform="rotate('+i*45+') translate(0 -166) scale('+(i%2?.33:.56)+')">'+spark+'</g>')
-   night='<div class="passage-dust">'+svg('0 0 1440 900',dust(317,395,1440,900))+'</div>'+
-     '<div class="passage-dial">'+svg('-190 -190 380 380',dial)+'</div>'
- }
- return night
-}
-function curtain(toEditor){
+// Use the same short 星灯 on both sides of the sign-in screen.
+function curtain(){
  clear()
- const veil=layer('light','<div class="passage-emblem"><div></div>'+compass+'</div>'+(toEditor?nightSky():''))
- if(toEditor)veil.classList.add('passage-dawn')
- return veil
-}
-function dawn(veil,arriving){
- const emblem=veil.firstElementChild
- const dial=veil.querySelector('.passage-dial')
- const glow=emblem.firstElementChild
- const timing={duration:arriving?1450:500,fill:'both',easing:soft}
- const rest='translateY(0) scale(1)'
- emblem.animate(arriving?[{transform:rest},{transform:'translateY(-6px) scale(1.09)'}]:
-   [{transform:'translateY(9px) scale(.84)',opacity:.32},{transform:rest,opacity:1}],timing)
- dial.animate(arriving?[{transform:'rotate(0deg)'},{transform:'rotate(8deg)',opacity:0}]:
-   [{transform:'rotate(-4deg)',opacity:0},{transform:'rotate(0deg)',opacity:1}],timing)
- glow.animate(arriving?[{transform:'scale(1)',opacity:.76},{transform:'scale(1.35)',opacity:1,offset:.34},{transform:'scale(1.82)',opacity:0}]:
-   [{transform:'scale(.58)',opacity:.15},{transform:'scale(1)',opacity:.76}],timing)
- if(!arriving)return veil.animate([{opacity:0},{opacity:1}],timing)
- // Hand hit testing back to the Editor once the controls become legible.
- veil.animate([{pointerEvents:'auto',offset:0},{pointerEvents:'auto',offset:.61},
-   {pointerEvents:'none',offset:.62},{pointerEvents:'none',offset:1}],
-   {duration:timing.duration,fill:'both'})
- // Keep the veil opaque for one quiet beat while the glow opens.
- return veil.animate([{opacity:1,easing:soft},{opacity:1,offset:.26,easing:soft},{opacity:0}],
-   {duration:timing.duration,fill:'both'})
+ return layer('light','<div class="passage-emblem"><div></div>'+compass+'</div>')
 }
 function light(veil,arriving){
- if(veil.classList.contains('passage-dawn'))return dawn(veil,arriving)
  const emblem=veil.firstElementChild
  const timing={duration:arriving?inMs:outMs,fill:'both',easing:soft}
  const rest='translateY(0) scale(1)'
@@ -98,7 +61,7 @@ function light(veil,arriving){
 
 function leave(url){
  leaving=true
- const exit=light(curtain(!editor),false)
+ const exit=light(curtain(),false)
  const navigate=()=>{
    if(!leaving)return
    try{sessionStorage.setItem(key,JSON.stringify({path:url.pathname,at:Date.now()}))}catch{}
@@ -117,11 +80,10 @@ try{
  if(pending&&enabled()&&localStorage.getItem('StellaMotion')!=='off'){
    const {path,at}=JSON.parse(pending)
    if(path===location.pathname&&Date.now()-at<10000&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
-     const cover=curtain(editor)
+     const cover=curtain()
      document.addEventListener('DOMContentLoaded',()=>{
        if(active!==cover)return
        if(!enabled())return clear()
-       if(editor)cover.addEventListener('click',clear,{once:true})
        removeAfter(cover,light(cover,true))
      },{once:true})
    }
@@ -166,9 +128,6 @@ document.addEventListener('pageready',event=>{
  if(!changed||leaving)return
  clear()
  if(requested&&requested===location.hash&&enabled())nebula()
-})
-addEventListener('keydown',event=>{
- if(editor&&active?.classList.contains('passage-dawn')&&(event.key==='Escape'||event.key==='Tab'))clear()
 })
 addEventListener('pagehide',()=>{leaving=false;clear()})
 })()
