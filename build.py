@@ -80,7 +80,7 @@ html = re.sub(r'((?:href|src)=")([\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', versi
 index.write_bytes(html.encode())
 # Keep the editor shell and controls in sync after a cached visit.
 editor = site / "editor" / "index.html"
-html = re.sub(r'((?:href|src)=")((?:editor|\.\./sky)\.(?:css|js))(?:\?v=[0-9a-f]+)?"',
+html = re.sub(r'((?:href|src)=")((?:editor|nebula|\.\./sky)\.(?:css|js))(?:\?v=[0-9a-f]+)?"',
               lambda match: version_asset(match, editor.parent), editor.read_text(encoding="utf8"))
 editor.write_bytes(html.encode())
 print(len(entries), "articles,", len(targets), "internal links,", len(images), "images")

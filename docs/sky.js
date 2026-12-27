@@ -82,9 +82,14 @@ function draw(){
    const u=arc.phase+i*.25+t*arc.speed*.48
    let [x,y]=orbitPoint(arc,u)
    if(x<-20||x>w+20||y<-20||y>h+20)continue
+   let tailX=x,tailY=y
+   const step=.0016*Math.sign(arc.speed)
+   ctx.lineWidth=1.2;ctx.strokeStyle=arc.gold?'#ffe6ad':'#aad6ff'
    for(let n=0;n<12;n++){
-    ctx.beginPath();ctx.moveTo(...orbitPoint(arc,u-n*.0016*Math.sign(arc.speed)));ctx.lineTo(...orbitPoint(arc,u-(n+1)*.0016*Math.sign(arc.speed)))
-    ctx.lineWidth=1.2;ctx.strokeStyle=arc.gold?'#ffe6ad':'#aad6ff';ctx.globalAlpha=(1-n/12)**2*.75;ctx.stroke()
+    ctx.beginPath();ctx.moveTo(tailX,tailY)
+    ;[tailX,tailY]=orbitPoint(arc,u-(n+1)*step)
+    ctx.lineTo(tailX,tailY)
+    ctx.globalAlpha=(1-n/12)**2*.75;ctx.stroke()
    }
    flare(ctx,x,y,arc.gold?5.3:3.7,.87,!arc.gold)
   }

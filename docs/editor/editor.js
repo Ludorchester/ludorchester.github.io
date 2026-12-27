@@ -161,12 +161,12 @@ $('title').addEventListener('input',fitTitle)
 $('title').onkeydown=e=>{
  if(e.key==='Enter'&&!e.isComposing&&!e.ctrlKey&&!e.metaKey){e.preventDefault();art.focus()}
 }
-function highlightHeading(node){
- const headings=[...art.querySelectorAll('h2,h3')]
+function highlightHeading(node,headings=Array.from(art.querySelectorAll('h2,h3'))){
  let active=headings.indexOf(node)
  document.querySelectorAll('#side nav button').forEach((b,i)=>{
-   if(i===active)b.setAttribute('aria-current','location')
-   else b.removeAttribute('aria-current')
+   if(i===active){
+     if(b.getAttribute('aria-current')!=='location')b.setAttribute('aria-current','location')
+   }else if(b.hasAttribute('aria-current'))b.removeAttribute('aria-current')
  })
 }
 function syncTools(){
@@ -178,7 +178,7 @@ function syncTools(){
    b.setAttribute('aria-pressed',document.queryCommandState(b.dataset.c))
  }
  const heads=[...art.querySelectorAll('h2,h3')]
- highlightHeading(heads.filter(h=>h.contains(el)||h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING).pop()||heads[0])
+ highlightHeading(heads.filter(h=>h.contains(el)||h.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING).pop()||heads[0],heads)
 }
 
 function persist(next=db){
@@ -224,29 +224,46 @@ function openDoc(slug='Draft-'+crypto.randomUUID(),sample=false){
 }
 const marks=()=>[...art.querySelectorAll('mark[title]')]
 function stats(){
- let nav=document.querySelector('nav');nav.replaceChildren()
- art.querySelectorAll('h2,h3').forEach(h=>{
- let b=document.createElement('button')
- b.textContent=h.textContent||'見出しを入力'
- b.classList.toggle('sub',h.tagName==='H3')
- b.onclick=()=>{
-   closePanels()
-   highlightHeading(h)
-   h.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
- }
- nav.append(b)})
- highlightHeading(art.querySelector('h2,h3'))
- if(!nav.children.length)nav.textContent='本文で /h と入力して Enter を押すと、見出しがここに並びます。'
  const length=art.innerText.trim().length
+ const nav=document.querySelector('#side nav')
+ const heads=Array.from(art.querySelectorAll('h2,h3'))
+ const empty='本文で /h と入力して Enter を押すと、見出しがここに並びます。'
+ if(!heads.length){
+   if(nav.textContent!==empty||nav.childElementCount)nav.textContent=empty
+ }else{
+   if(!nav.childElementCount)nav.replaceChildren()
+   while(nav.childElementCount>heads.length)nav.lastElementChild.remove()
+   heads.forEach((h,i)=>{
+     let b=nav.children[i]
+     if(!b){
+       b=document.createElement('button')
+       b.onclick=()=>{
+         const current=art.querySelectorAll('h2,h3')
+         const heading=current[i]
+         if(!heading)return
+         closePanels()
+         highlightHeading(heading,Array.from(current))
+         heading.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+       }
+       nav.append(b)
+     }
+     const title=h.textContent||'見出しを入力'
+     if(b.textContent!==title)b.textContent=title
+     b.classList.toggle('sub',h.tagName==='H3')
+   })
+   highlightHeading(heads[0],heads)
+ }
  const power=Math.min(1,.26+Math.log10(length+1)*.215)
  $('seed').style.setProperty('--power',power)
  const points=$('seed').querySelector('.satellite')
- const chapters=art.querySelectorAll('h2').length
+ const chapters=heads.filter(h=>h.tagName==='H2').length
  if(points.dataset.chapters!==String(chapters)){
    points.dataset.chapters=chapters
    Array.from(points.children).forEach((node,i)=>node.style.opacity=i<chapters?1:.16)
  }
- $('count').textContent=length+' 文字'+(marks().length?'　・　説明を付けた言葉 '+marks().length+' 件':'')
+ const terms=marks().length
+ const count=length+' 文字'+(terms?'　・　説明を付けた言葉 '+terms+' 件':'')
+ if($('count').textContent!==count)$('count').textContent=count
 }
 function snapshot(label){
  d.versions.unshift({title:d.title,cat:d.cat,body:d.body,label:now()+'　'+label});d.versions.length=Math.min(30,d.versions.length)
@@ -263,7 +280,7 @@ function save(){
    if(list.parentElement.childNodes.length===1)list.parentElement.replaceWith(list)
  })
  copy.querySelectorAll('strike').forEach(x=>{const tag=document.createElement('s');tag.append(...x.childNodes);x.replaceWith(tag)})
- copy.querySelectorAll('*').forEach(x=>{x.removeAttribute('style');x.removeAttribute('data-editing');if(x.tagName==='DIV')x.replaceWith(...x.childNodes,document.createElement('br'))})
+ copy.querySelectorAll('[style],[data-editing],div').forEach(x=>{x.removeAttribute('style');x.removeAttribute('data-editing');if(x.tagName==='DIV')x.replaceWith(...x.childNodes,document.createElement('br'))})
  for(const img of copy.querySelectorAll('img[data-path]')){
    img.setAttribute('src',img.dataset.path);img.removeAttribute('data-path')
  }
@@ -1191,89 +1208,39 @@ async function run(action){
 }
 for(const key of ['preview','submit','download'])$(key).onclick=()=>run(key)
 
-// A seeded, layered night sky. Only rasterize the clouds once per size.
+// Keep the current sky visible until its replacement is ready.
+let skyWorker=null
 function paintNebula(){
  const c=$('nebula')
  const w=c.clientWidth,h=c.clientHeight
- if(!w||!h||c.dataset.size===w+'x'+h)return
- c.dataset.size=w+'x'+h
  const scale=Math.min(1.5,devicePixelRatio,1750/w)
- c.width=Math.round(w*scale);c.height=Math.round(h*scale)
- const ctx=c.getContext('2d')
- let seed=1876
- const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
- const grid=Float32Array.from({length:65536},rand)
- function noise(x,y){
-   let ix=Math.floor(x),iy=Math.floor(y)
-   let fx=x-ix,fy=y-iy
-   fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy)
-   const k=ix+256*iy
-   return (grid[k&65535]*(1-fx)+grid[(k+1)&65535]*fx)*(1-fy)+(grid[(k+256)&65535]*(1-fx)+grid[(k+257)&65535]*fx)*fy
+ const key=w+'x'+h+'@'+scale
+ if(!w||!h||c.dataset.size===key)return
+ c.dataset.size=key
+ skyWorker?.terminate()
+ skyWorker=null
+ const size={w,h,scale,width:Math.round(w*scale),height:Math.round(h*scale)}
+ function finish(bitmap){
+   skyWorker?.terminate()
+   skyWorker=null
+   c.width=size.width
+   c.height=size.height
+   if(!bitmap)return renderNebula(c,size)
+   try{c.getContext('2d').drawImage(bitmap,0,0)}
+   finally{bitmap.close()}
  }
- function cloud(x,y){
-   let n=0,a=.46
-   for(let i=0;i<8;i++){
-     n+=a*noise(x,y)
-     const m=x*1.74-y*1.08
-     y=x*1.08+y*1.74;x=m;a*=.565
+ if(!window.Worker||!window.OffscreenCanvas)return finish()
+ try{
+   const worker=skyWorker=new Worker($('nebulaScript').src)
+   worker.onmessage=({data})=>{
+     if(worker!==skyWorker)return data.close()
+     finish(data)
    }
-   return n
- }
- const img=ctx.createImageData(c.width,c.height),data=img.data
- const mobile=w<761
- for(let y=0,p=0;y<c.height;y++){
-   const v=y/c.height
-   for(let x=0;x<c.width;x++,p+=4){
-     const u=x/c.width,X=(u-(mobile?.5:.735))*w/h,Y=v-(mobile?.24:.45)
-     const n=cloud(X*3.1+11,Y*3.1+9)
-     const f=cloud(8*X+n*2,8*Y+n*3)
-     const y1=Y+.43*X+.09*Math.sin(7*X)+.39*(n-.54)+.10*(f-.55)
-     const dist=Math.abs(y1)
-     const density=Math.exp(-dist*4.8)
-     const light=Math.max(0,.35+1.9*(f-.45)+.55*(n-.5))
-     const strength=density*light*light
-     const gold=Math.exp(-Math.abs(y1+.025)*27)*Math.max(0,n-.46)*strength
-     const purple=Math.exp(-Math.abs(y1-.055)*7)*n
-     const grain=rand()*3
-     data[p]=5+strength*46+purple*24+gold*510+grain
-     data[p+1]=9+strength*80+purple*8+gold*284+grain
-     data[p+2]=22+strength*147+purple*42+gold*102+grain
-     data[p+3]=255
+   worker.onerror=worker.onmessageerror=()=>{
+     if(worker===skyWorker)finish()
    }
- }
- ctx.putImageData(img,0,0)
- ctx.scale(scale,scale)
- ctx.globalCompositeOperation='lighter'
- const cx=w*(mobile?.5:.735),cy=h*(mobile?.24:.45)
- const jitter=()=>rand()+rand()+rand()+rand()-2
- for(let j=0;j<Math.min(w*h*.041,48000);j++){
-   const x=w*rand(),u=(x-cx)/h
-   const y=j%4?cy+h*(-.43*u-.09*Math.sin(7*u)+jitter()*(.035+rand()*.127)):h*rand()
-   const r=.3+rand()**7*1.25
-   ctx.fillStyle=rand()<.39?'#ffcf88':'#aacfff'
-   ctx.globalAlpha=(.03+.5*rand()**3)*(j%4?.7:1)
-   ctx.fillRect(x,y,r,r)
- }
- for(let j=0;j<w*h/550;j++){
-   const x=w*rand(),y=h*rand(),r=.25+rand()**4*1.12
-   const warm=rand()>.54
-   ctx.fillStyle=warm?'#ffdb9f':'#b7d8ff'
-   ctx.globalAlpha=.22+rand()*.75
-   ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()
-   if(r>1.05){
-     const g=ctx.createRadialGradient(x,y,0,x,y,r*7)
-     g.addColorStop(0,warm?'#ffb94785':'#76afff99');g.addColorStop(1,'transparent')
-     ctx.fillStyle=g;ctx.fillRect(x-10,y-10,20,20)
-     if(j%3===0){
-       ctx.fillStyle='#ffebbf';ctx.beginPath()
-       for(let k=0;k<8;k++){
-         const a=k*Math.PI/4,l=k%2?.68:6
-         ctx.lineTo(x+l*Math.cos(a),y+l*1.4*Math.sin(a))
-       }
-       ctx.fill()
-     }
-   }
- }
+   worker.postMessage(size)
+ }catch{finish()}
 }
 const repeatArt=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
 function astrolabe(key){
