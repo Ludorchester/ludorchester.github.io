@@ -1,5 +1,23 @@
 [
   {
+    "id": "stella-editor-performance",
+    "date": "2026-12-27",
+    "kind": "修正",
+    "title": "🌠 Stella と Stella Editor の動作を軽くしました",
+    "summary": "星の見た目や漂い方はそのままに、星空を描くときの負荷を減らしました。Stella Editor では、背景の星雲を描いている間も操作しやすいようにしました。長い記事でも、一文字打つたびに目次を作り直さずに済むようになりました。下書きはこれまでどおり自動保存されます。",
+    "links": [
+      {
+        "label": "Stella Editor で続きを書く",
+        "target": "editor"
+      },
+      {
+        "label": "Stella を開く",
+        "target": "Home"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "stella-tech-and-access",
     "date": "2026-12-27",
     "kind": "新着記事",
