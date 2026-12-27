@@ -1,5 +1,23 @@
 [
   {
+    "id": "stella-star-passage",
+    "date": "2026-12-27",
+    "kind": "機能追加",
+    "title": "🌠 読む時間から、星を灯す時間へ。Stella に「星灯」と「星雲」が登場",
+    "summary": "Wiki の「記事を書く」を押してみてください。夜空の真ん中に金色の星が灯り、ゆっくりと Stella Editor が現れます。Wiki でページを移るときは、画面の両端に淡い星雲が広がります。原稿ではカテゴリーに合わせて光の色が変わり、大見出しを増やすと小さな星が一つずつ灯ります。静かに読み書きしたいときは「動きを止める」をどうぞ。",
+    "links": [
+      {
+        "label": "Stella を開いて「記事を書く」を試す",
+        "target": "Home"
+      },
+      {
+        "label": "星の光を表現する仕組みを読む",
+        "target": "Project-Stella-Technology"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "stella-editor-performance",
     "date": "2026-12-27",
     "kind": "修正",
