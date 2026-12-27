@@ -8,7 +8,7 @@ import {Problem,digest} from './article.mjs'
 
 const root=fileURLToPath(new URL('../docs/',import.meta.url))
 const host='127.0.0.1:8776'
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.pdf':'application/pdf','.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'}
+const types={'.svg':'image/svg+xml','.ico':'image/x-icon','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.pdf':'application/pdf','.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'}
 const read=path=>readFile(resolve(root,path),'utf8').then(text=>text.replaceAll('\r\n','\n'))
 
 export function fakeRepository(){

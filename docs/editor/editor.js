@@ -59,13 +59,19 @@ enterEditor()
 function openWorkspace(session,editSlug){
  document.body.classList.remove('locked')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function readDrafts(){
- try{return JSON.parse(localStorage.stellaEditorV1||'{"docs":{}}')}
- catch{return {docs:{}}}
+// Read the snapshot and its conflict marker together. Never overwrite unreadable drafts.
+let storedDrafts,db
+try{
+ storedDrafts=localStorage.getItem('stellaEditorV1')
+ db=storedDrafts===null?{docs:{}}:JSON.parse(storedDrafts)
+ if(!db?.docs||typeof db.docs!=='object'||Array.isArray(db.docs)||
+    Object.values(db.docs).some(a=>!a||typeof a.slug!=='string'||typeof a.body!=='string'||typeof a.title!=='string'||!Array.isArray(a.versions)||!sections.some(s=>s.id===a.cat)))throw Error()
+}catch{
+ lockEditor('このブラウザの下書きを読み込めません。上書きを防ぐため保存を停止しました。ブラウザの保存設定を確認してください。')
+ $('signIn').textContent='もう一度読み込む'
+ $('signIn').onclick=()=>location.reload()
+ return
 }
-const db=readDrafts()
-let storedDrafts
-try{storedDrafts=localStorage.getItem('stellaEditorV1')}catch{}
 let d,timer,rng
 const now=()=>new Date().toLocaleString('ja-JP')
 const msg=s=>{if(dlg.open){panel.append(Object.assign(document.createElement('p'),{textContent:s}));return}
@@ -103,7 +109,6 @@ function categoryArt(){
  const i=$('cat').selectedIndex
  $('english').textContent=sections[i].en
  $('seed').style.setProperty('--tone',sections[i].color)
- $('seed').style.setProperty('--phase',(i*37+180)%360-180+'deg')
  document.body.style.setProperty('--tint',sections[i].color)
 }
 function textSize(delta){
@@ -973,7 +978,7 @@ async function previewArticle(data,editorY){
  const response=await fetch('../index.html',{cache:'no-cache'})
  if(!response.ok)throw Error('プレビューを読み込めません。もう一度お試しください。')
  const page=new DOMParser().parseFromString(await response.text(),'text/html')
- page.querySelectorAll('#fb-open,#fb-panel,script[src^="feedback."],script[src^="updates."]').forEach(el=>el.remove())
+ page.querySelectorAll('#fb-open,#fb-panel,script[src^="feedback."],script[src^="updates."],script[src^="transitions."]').forEach(el=>el.remove())
  for(const node of page.querySelectorAll('link[href],script[src]')){
    const attr=node.localName==='script'?'src':'href'
    node.setAttribute(attr,new URL(node.getAttribute(attr),response.url).href)
@@ -1242,27 +1247,6 @@ function paintNebula(){
    worker.postMessage(size)
  }catch{finish()}
 }
-const repeatArt=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
-function astrolabe(key){
- const dot='<path d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fff0bf" stroke="none"/>'
- const rotate=(angle,content)=>'<g transform="rotate('+angle+')">'+content+'</g>'
- return '<svg class="system" viewBox="-360 -300 720 600" fill="none" aria-hidden="true">'+
- '<defs><radialGradient id="'+key+'light"><stop stop-color="#fffdec"/><stop offset=".07" stop-color="#ffdf89" stop-opacity=".97"/><stop offset=".22" stop-color="#ffb654" stop-opacity=".48"/><stop offset=".6" stop-color="#ee903d" stop-opacity=".12"/><stop offset="1" stop-color="#ffb446" stop-opacity="0"/></radialGradient>'+
- '<linearGradient id="'+key+'g" x2="0" y2="1"><stop stop-color="#fff4be"/><stop offset=".5" stop-color="#ffdf92"/><stop offset="1" stop-color="#e8a753"/></linearGradient></defs>'+
- '<g stroke="#f0c683" stroke-width=".8">'+
- '<g opacity=".67"><ellipse rx="349" ry="99" transform="rotate(-23)"/><ellipse rx="369" ry="108" stroke-dasharray="1 6" transform="rotate(-23)"/><ellipse rx="292" ry="77" transform="rotate(27)" stroke-opacity=".68"/><ellipse rx="262" ry="130" transform="rotate(-52)" stroke-opacity=".56"/><circle r="231" stroke-dasharray="1 6"/><circle r="191"/><circle r="184" stroke-opacity=".55"/><circle r="119" stroke-dasharray="2 5"/></g>'+
- '<g class="turn">'+repeatArt(120,i=>rotate(i*3,'<path d="M0-191v'+(i%10?i%5?4:9:14)+'" opacity="'+(i%5?.5:1)+'"/>'))+
- repeatArt(12,i=>rotate(i*30,'<path d="M0-201l3 5-3 5-3-5z" fill="#f6d79e"/>'))+'</g>'+
- '<g opacity=".6"><path d="M-273 0H273M0-258V258"/><circle r="84"/><circle r="88" stroke-dasharray="1 3"/>'+
- repeatArt(8,i=>rotate(i*45,'<path d="M0-144V-47M-6-122l6-14 6 14"/>'))+'</g>'+
- '<g class="turn reverse">'+repeatArt(5,i=>rotate([15,81,143,234,311][i],'<g transform="translate(0 -231)"><circle r="7" fill="#172038"/>'+dot+'</g>'))+'</g>'+
- '<g class="satellite">'+[[-299,151],[279,-152],[187,104],[-151,-118],[48,-182],[-95,178],[261,43],[-216,8]].map(([x,y],j)=>'<g transform="translate('+x+' '+y+') scale('+(j%3?.71:1.1)+')">'+dot+'</g>').join('')+'</g></g>'+
- '<g class="heart"><circle r="175" fill="url(#'+key+'light)"/>'+
- repeatArt(24,i=>rotate(i*15,'<path d="M-1 0 0-'+(i%6?i%3?102:158:251)+' 1 0Z" fill="#ffdf96" opacity="'+(i%3?.34:.9)+'"/>'))+
- repeatArt(8,i=>rotate(i*45,'<g transform="scale('+(i%2?.44:i%4?.76:1)+')"><path d="M0-157Q6-38 24-24L0 0Z" fill="url(#'+key+'g)"/><path d="M0-157Q-6-38-24-24L0 0Z" fill="#fff9d8"/></g>'))+
- '<circle r="76" fill="url(#'+key+'light)"/><path d="M0-62Q3-3 62 0Q3 3 0 62Q-3 3-62 0Q-3-3 0-62" fill="#fffef4"/></g></svg>'
-}
-$('orrery').innerHTML=astrolabe('welcome')
 const system=$('orrery').firstElementChild
 let resizeSky
 addEventListener('resize',()=>{clearTimeout(resizeSky);resizeSky=setTimeout(paintNebula,150)})
@@ -1281,6 +1265,8 @@ function startPage(){
  document.body.classList.add('landing')
  $('motionDock').append($('motion'))
  const list=$('recentDocs')
+ const fromRecent=list.contains(returnTarget||null)
+ let currentDraftButton
  list.replaceChildren()
  const recent=Object.values(db.docs).filter(a=>a.state!=='承認済み'&&(a.title||a.body)).sort((a,b)=>(b.modified||0)-(a.modified||0)).slice(0,3)
  if(!recent.length&&!db.hideSample){
@@ -1295,12 +1281,13 @@ function startPage(){
    b.style.setProperty('--tone',sections[i].color)
    b.style.setProperty('--phase',(i*37-40)+'deg')
    b.onclick=()=>openDoc(a.slug,true)
+   if(a===d)currentDraftButton=b
    draftRow(list,b,a)
  }
  paintNebula()
  scrollTo({top:landingScroll,behavior:'instant'})
  if(returnTarget){
-   const target=returnTarget.closest('#recentDocs')?list.querySelector('button'):returnTarget
+   const target=fromRecent?(currentDraftButton||list.querySelector('button')||$('start')):returnTarget
    if(target?.isConnected)target.focus({preventScroll:true})
    returnTarget=null
  }
@@ -1309,7 +1296,7 @@ function startPage(){
    flight.push(document.querySelector('.welcome').animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'}))
  }
 }
-// Keep the original star and its orbit phase through the change of layout.
+// Move the same layers only during the transition between screens.
 let flight=[]
 function finishFlight(){
  for(const a of flight)a.cancel()
@@ -1359,10 +1346,6 @@ function enterPaper(){
      flight.push(el.animate(keyframes,{duration,...opts}))
    }
    flyStar(from,duration)
-   animate(system.querySelector('.heart'),[{scale:1},{scale:1.06,offset:.34},{scale:$('seed').style.getPropertyValue('--power')}])
-   const satellites=system.querySelector('.satellite')
-   animate(satellites,[{opacity:1,rotate:'0deg'},{opacity:1,offset:.62},{opacity:$('seed').style.getPropertyValue('--power'),rotate:$('seed').style.getPropertyValue('--phase')}])
-   for(const point of satellites.children)animate(point,[{opacity:1},{opacity:1,offset:.38},{opacity:point.style.opacity}])
    animate($('observatory'),[{maskPosition:'0 0'},{maskPosition:'0 var(--mask-shift)'}],{easing:'ease-in-out'})
    animate($('nebula'),[{opacity:1,transform:'translateY(0)'},{opacity:.67,offset:.45},{opacity:.54,transform:'translateY(var(--rise))'}],{easing:'ease-in-out'})
    for(const el of document.querySelectorAll('.utility,.eyeline,#title,.workspace')){

@@ -9,7 +9,7 @@ const media=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(a,x,b)=>Math.max(a,Math.min(x,b))
 let userMotion=!document.body.classList.contains('still')
 try{userMotion=localStorage.getItem('StellaMotion')!=='off'}catch{}
-let w=0,h=0,px=1,starList=[],arcs=[],running=false,t=0,prev=0,raf=0,resizeFrame=0,activeRoute=route
+let w=0,h=0,px=1,starList=[],arcs=[],running=false,t=0,prev=0,raf=0,resizeFrame=0
 let lastPaint=-Infinity
 let mouseX=0,mouseY=0,offsetX=0,offsetY=0
 function flare(c,x,y,r,intensity,cold=false){
@@ -106,11 +106,9 @@ function draw(){
 }
 function tick(now){
  if(!running)return
- // The editor's star uses compositor animations. Limit canvas repainting
- // independently so the detailed background does not block interaction.
+ // Limit background repainting independently of the editor's CSS effects.
  if(orrery && now-lastPaint<33){raf=requestAnimationFrame(tick);return}
  lastPaint=now
- // Editor drift is handled by CSS, independent of the canvas repaint rate.
  const dt=prev?Math.min(now-prev,50):0
  prev=now
  t+=dt/1000
@@ -145,21 +143,6 @@ function progress(){
  const scrollable=document.documentElement.scrollHeight-innerHeight
  line.style.transform='scaleX('+(library[route]&&scrollable>0?clamp(0,scrollY/scrollable,1):0)+')'
 }
-function animatePage(){
- updateMotion();progress()
- const changed=activeRoute!==route
- activeRoute=route
- if(!running||!changed)return
- const ease='cubic-bezier(.16,.8,.25,1)'
- const duration=245
- // Opacity/transform on a banner ancestor isolates its screen blend from the sky.
- const surfaces=route==='Home'?all('.titleblock,.notice,.front>.sectiontitle,.resources'):[$('main')]
- for(const el of surfaces)el.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration,easing:ease})
- const ray=$('#passage')
- ray.animate([{opacity:0,transform:'scaleX(.02)'},{opacity:1,offset:.24},{opacity:.64,offset:.56},{opacity:0,transform:'scaleX(1)'}],{duration:335,easing:'ease-out'})
- $('#passage i').animate([{opacity:0,transform:'scale(.25) rotate(-45deg)'},{opacity:1,offset:.32,transform:'scale(1.1)'},{opacity:0,transform:'scale(.35) rotate(45deg)'}],{duration:310})
- if(route==='Home')all('.card').forEach((x,i)=>x.animate([{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:175,delay:i*19,easing:ease,fill:'backwards'}))
-}
 document.addEventListener('click',e=>{
  if(e.target.closest('#motion')){
  userMotion=!userMotion
@@ -179,7 +162,7 @@ document.addEventListener('savedstar',e=>{
  a.onfinish=a.oncancel=()=>star.remove()
  }
 })
-document.addEventListener('pageready',animatePage)
+document.addEventListener('pageready',()=>{updateMotion();progress()})
 document.addEventListener('visibilitychange',updateMotion)
 if(orrery)document.addEventListener('previewchange',updateMotion)
 media.addEventListener('change',updateMotion)

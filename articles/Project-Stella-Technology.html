@@ -142,19 +142,27 @@ Editor が用意するのは、読む画面をもう一つ開くための枠と�
 呼び出された時刻と前回の時刻との差を秒に直し、星の動きに使う時間を進めます。<br>
 動く光だけを描き直すので、背景の軌道を毎回引き直す必要がありません。</p>
 
-<h3>Editor の大きな星は SVG ごと動かす</h3>
+<h3>Editor の星は、光を重ねて表情を変える</h3>
 
-<p>中心の光、目盛り、周囲の小さな星を一つの SVG にまとめています。<br>
-外側の要素に、横方向の <code>sway</code> と縦方向の <code>lift</code> という二つの CSS アニメーションを重ねます。</p>
+<p>Editor のホームで大きな星を見てみてください。<br>
+軌道の目盛りと星の中心は同じ場所にあり、中心の周りの光だけがゆっくり明るくなったり暗くなったりします。</p>
 
-<pre><code class="language-css">animation:
-  sway 9.6s -.9s ease-in-out alternate infinite,
-  lift 7.2s -4.8s ease-in-out alternate infinite !important;</code></pre>
+<p>軌道と星の中心には、線や図形で絵を表す SVG 形式の画像を使っています。<br>
+その間に淡い光を重ね、CSS の <code>opacity</code> で光の濃さを変えます。<br>
+<code>0</code> で透明になり、<code>1</code> で元の濃さになります。</p>
 
-<p>横は片道 9.6 秒、縦は片道 7.2 秒。<br>
-負の秒数は、動きがすでにその秒数だけ進んだ位置から開始する指定です。<br>
-<code>alternate</code> で往復し、<code>ease-in-out</code> で両端に近づくほど減速します。<br>
-開始位置も少しずらすと、縦と横が別々のタイミングで折り返し、ゆったり漂う軌道になります。</p>
+<pre><code class="language-css">.system .aura { animation:starlight 4.8s ease-in-out infinite alternate; }
+@keyframes starlight {
+  from { opacity:.10; }
+  to { opacity:.52; }
+}</code></pre>
+
+<p>4.8 秒かけて光を強くし、<code>alternate</code> で次の 4.8 秒は逆に弱くします。<br>
+<code>ease-in-out</code> を指定すると、明るさが切り替わる前後の変化が緩やかになります。<br>
+動きを止めたときは、一定の明るさで表示します。</p>
+
+<p>編集画面では、カテゴリーを変えると光の色が変わります。<br>
+本文が長くなると中心の星が明るくなり、大見出しを増やすと周りの小さな星が一つずつ、最大八つまで灯ります。</p>
 
 <p><strong>新しい記事を書く</strong>を押すと、<code>getBoundingClientRect()</code> で移動前と移動先の星の位置と幅を測ります。<br>
 二つの中心の差と幅の比から途中の位置と大きさを計算し、<code>system.animate()</code> に渡すと、同じ星が弧を描いて原稿の隣へ移ります。</p>

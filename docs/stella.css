@@ -20,18 +20,48 @@ header{background:#070910e8;border-color:#b9986644;box-shadow:0 8px 32px #0002}
 .medallion i:nth-child(2){inset:5%;animation-duration:64s;animation-delay:-15s;animation-direction:reverse;color:#d1e1ff}
 .medallion i:nth-child(3){inset:2.4%;animation-duration:81s;animation-delay:-47s}
 .medallion i:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -52deg,transparent,#ffd27e 52deg,transparent 53deg);mask-image:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.3px),transparent 100%)}
-.medallion i:after,.burst,#passage i:after{content:'';position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:13px;height:18px;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 58%,50% 100%,40% 58%,0 50%,40% 40%);background:#fff4cb}
+.medallion i:after,.burst{content:'';position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:13px;height:18px;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 58%,50% 100%,40% 58%,0 50%,40% 40%);background:#fff4cb}
 .medallion i{filter:drop-shadow(0 0 5px #f4be62)}
 .medallion i:nth-child(2):after{width:8px;height:12px;background:#e1eaff}
 .medallion i:nth-child(3):after{width:7px;height:10px}
 @keyframes revolve{to{transform:rotate(360deg)}}
 #motion{padding:3px;color:var(--soft);border-radius:50%}
 #motion:hover{color:var(--accent)}#motion:disabled{opacity:.65;cursor:default}
-#passage,#progress{position:absolute;pointer-events:none;left:0;bottom:-1px;width:100%}
+#progress{position:absolute;pointer-events:none;left:0;bottom:-1px;width:100%}
 #progress{height:2px;background:linear-gradient(90deg,#9a7545,#ffe2a4);transform-origin:left;transform:scaleX(0)}
-#passage{height:2px;opacity:0;background:linear-gradient(90deg,transparent,#c7914f 10%,#fff6cd 50%,#c7914f 90%,transparent);box-shadow:0 0 14px #ffc65b77}
-#passage i{position:absolute;top:0;left:50%;filter:drop-shadow(0 0 6px #ffe1a7)}
-#passage i:after{width:23px;height:26px}
+/* 星灯 and 星雲 are decorative and never receive input. */
+.passage-light,.passage-mist { position:fixed; inset:0; z-index:100; pointer-events:none; overflow:hidden; contain:strict }
+.passage-light { background:radial-gradient(ellipse at center,#35273a 0%,#16172a 16%,#0a0c18 43%,#04060e 85%); display:grid; place-items:center }
+.passage-emblem { position:relative; width:clamp(145px,19vmin,225px); aspect-ratio:1 }
+.passage-emblem div { position:absolute; inset:-35%; background:radial-gradient(closest-side,#fffadb 0%,#ffbe5f66 10%,#e9a45122 35%,transparent) }
+.passage-emblem svg,.passage-mist svg { position:relative; display:block; width:100%; height:auto; overflow:visible }
+/* A deeper night only on entry to the Editor. A tap dismisses the light
+   without activating a control obscured by it. */
+.passage-dawn {
+ pointer-events:auto;
+ background:
+  radial-gradient(ellipse at center,#463044 0%,#23203888 16%,transparent 43%),
+  radial-gradient(ellipse 68% 34% at 16% 72%,#36406c44,transparent),
+  radial-gradient(ellipse 52% 28% at 83% 28%,#57458438,transparent),
+  linear-gradient(155deg,#030611 12%,#0e162d 47%,#101326 53%,#040711 86%);
+}
+.passage-dawn .passage-emblem { width:clamp(178px,28vmin,288px); z-index:1 }
+.passage-dawn .passage-emblem div { inset:-48% }
+.passage-dust,.passage-dial { position:absolute; grid-area:1/1; place-self:center; pointer-events:none }
+.passage-dust { width:max(100vw,160vh); opacity:.72; mask-image:radial-gradient(circle,transparent 3%,#000 30%) }
+.passage-dial { width:clamp(242px,38vmin,391px) }
+.passage-dawn svg { display:block; width:100%; height:auto }
+.passage-mist div { position:absolute; left:0; top:0; bottom:0; width:clamp(110px,22vw,420px); overflow:hidden; background:
+ radial-gradient(ellipse 65% 44% at 0 43%,#92c4ff55,transparent),
+ radial-gradient(ellipse 110% 47% at -18% 24%,#5154b786,transparent),
+ radial-gradient(ellipse 95% 39% at -15% 72%,#b76c9752,transparent);
+ mask-image:linear-gradient(90deg,#000 0%,#000d 22%,transparent 100%) }
+.passage-mist div:last-child { left:auto; right:0; scale:-1 1; background:
+ radial-gradient(ellipse 80% 44% at 0 58%,#ebb46d52,transparent),
+ radial-gradient(ellipse 96% 32% at 0 22%,#ad74c954,transparent),
+ radial-gradient(ellipse 114% 67% at -19% 78%,#3957aa88,transparent) }
+.passage-mist svg { min-height:100% }
+@media (prefers-reduced-motion:reduce){.passage-light,.passage-mist{display:none}}
 .burst{position:fixed;width:7px;height:8px;z-index:25;pointer-events:none;background:#ffe7a7}
 .A .front>.sectiontitle{margin:6px 0 18px;position:relative}
 .A .front>.sectiontitle:before{content:"";flex:1;order:1;height:1px;background:linear-gradient(90deg,#c8aa7466,transparent)}

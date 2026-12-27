@@ -131,6 +131,12 @@ class UpdatesTest(unittest.TestCase):
         self.assertIn('403', str(ctx.exception))
         self.assertNotIn(url, str(ctx.exception))
 
+    def test_scenario_destination(self):
+        items = [dict(self.item, links=[dict(label='シナリオ', target='s8')])]
+        with patch.object(news.Path, 'read_text', side_effect=[json.dumps(items), '[]']):
+            self.assertEqual(news.load_updates(), items)
+        self.assertIn('#s8', news.payload(items)['embeds'][0]['description'])
+
     def test_invalid_input(self):
         for items in ([self.item] * 2, [dict(self.item, links=[dict(label='x', target='missing')])]):
             with patch.object(news.Path, 'read_text', side_effect=[json.dumps(items), '[["Start-Here","Guide","common"]]']):
