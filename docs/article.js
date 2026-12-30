@@ -63,7 +63,7 @@ function dressArticle(art,k){
  const editUrl='https://github.com/Ludorchester/ludorchester.github.io/edit/main/articles/'+encodeURIComponent(k)+'.html'
  const contribution=`<div class="contribute">
    <button type="button" data-suggest aria-haspopup="dialog">この記事の修正を提案</button>
-   <span>本文を選んで右下の「要望・バグ報告」を押すと、選んだ箇所を引用できます。</span>
+   <span>本文を選んでヘッダーの「要望・バグ報告」を押すと、選んだ箇所を引用できます。</span>
    <details>
      <summary>自分で原稿を編集する</summary>
      <a href="editor/?article=${encodeURIComponent(k)}">Stella Editor でこの記事を開く →</a>

@@ -66,31 +66,14 @@ try{
 }catch{}
 const isSaved=k=>saved.includes(k),saveBtn=k=>'<button class="bookmark" data-book="'+k+'" aria-pressed="'+isSaved(k)+'" title="'+(isSaved(k)?'保存を解除':'記事を保存')+'">'+ic('save')+'</button>'
 const link=(slug,text,cls='')=>'<a class="'+cls+'" href="'+(slug==='editor'?'editor/':'#'+slug)+'">'+text+'</a>'
-const buttonSearch='<button class="searchBtn" data-find title="タイトルで記事を検索">'+ic('search')+'<span>記事を検索</span><kbd>/</kbd></button>'
+const buttonSearch='<button class="searchBtn" data-find title="分野名・記事タイトルを検索">'+ic('search')+'<span>記事を検索</span><kbd>/</kbd></button>'
 const searchbar=()=>'<label class="bigsearch">'+ic('search')+'<input type="search" placeholder="タイトルの一部を入力" aria-label="タイトルで記事を検索" value="'+esc(q)+'"><kbd>/</kbd></label>'
 function buildHeader(){
  document.body.dataset.view=route==="Home"?"home":library[route]?"article":"index"
  $('header').innerHTML='<div class="bar">'+link('Home','<span class="logo"></span><span>Ludorchester</span>','brand')+'<div class="nav">'+link('Home','ホーム',route==='Home'?'here':'')+link('Learning-Roadmap','学習ロードマップ',route==='Learning-Roadmap'?'here':'')+link('all','記事一覧',route==='all'?'here':'')+'</div><div class="tools"><a class="editor-link" href="editor/" aria-label="Stella Editor で記事を書く" title="記事を書く"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22 17 8M6 19C5 3 18 3 22 2l-2 9-6 2h4c-3 5-7 6-12 6Z"/></svg><span>記事を書く</span></a>'+buttonSearch+'<a href="#saved" class="saved" aria-label="保存した記事" title="保存した記事">'+ic('save')+'<span>保存した記事</span></a><button id="motion" aria-label="背景と画面遷移の動き" title="アニメーションの切り替え"></button></div></div><div id="progress" aria-hidden="true"></div>'
 }
-function sectionCards(){
- return roles.map((i,n)=>{
-  const total=category(i).length
-  const count=total?total+' 記事':'0 記事　執筆候補を見る'
-  return '<a href="#s'+i+'" class="card" style="--order:'+n+';--tone:'+colors[i]+'">'+crest(i)+'<div><small><b>'+num(n+1)+'</b>'+en[i]+'</small><h3>'+groups[i]+'</h3><p>'+descriptions[i]+'</p><span class="count">'+count+ic('arrow')+'</span></div></a>'
- }).join('')
-}
-function resources(){
- return '<nav class="resources" aria-label="全員向けの資料">'+shared.map(i=>link('s'+i,crest(i)+'<div><strong>'+groups[i]+'</strong><p>'+descriptions[i]+'</p></div><span>'+category(i).length+' 記事</span>'+ic('arrow'))).join('')+'</nav>'
-}
 function updateMeta(x){
  return '<time datetime="'+esc(x.date)+'">'+esc(x.date.replaceAll('-','.'))+'</time><span class="notice-kind">'+esc(x.kind)+'</span>'
-}
-function noticeBar(){
- if(!updates.length)return ''
- const x=updates[0]
- return '<aside class="notice" aria-label="最新のお知らせ">'+link('updates/'+x.id,
-  '<span class="notice-star">'+star+'</span>'+updateMeta(x)+'<strong>'+esc(x.title)+'</strong>','headline')+
-  link('updates','更新履歴'+ic('arrow'),'more-news')+'</aside>'
 }
 function updateHistory(){
  const rows=updates.map(x=>'<li class="release" id="'+esc(x.id)+'">'+
@@ -102,7 +85,7 @@ function updateHistory(){
   (rows?'<ol class="timeline">'+rows+'</ol>':'<p>まだお知らせはありません。</p>')+'</div>'
 }
 function home(){
- return '<div class="sky"><div class="medallion" aria-hidden="true"><i></i><i></i><i></i></div><div class="titleblock"><small>✦　 ゲーム開発 Wiki　 ✦</small><h1>LUDORCHESTER</h1>'+searchbar()+'</div></div>'+noticeBar()+'<div class="sectiontitle"><h2>セクションから探す</h2>'+link('Learning-Roadmap',ic('book')+'学習ロードマップ '+ic('arrow'))+'</div><div class="cards">'+sectionCards()+'</div>'+resources()
+ return '<div class="sky"><div class="medallion" aria-hidden="true"><i></i><i></i><i></i></div><div class="titleblock"><small>✦　 ゲーム開発 Wiki　 ✦</small><h1>LUDORCHESTER</h1>'+searchbar()+'</div></div>'
 }
 function row(k,format=esc){
  const item=library[k],i=item.cat
@@ -257,12 +240,9 @@ function results(where){
  const noResults=filter>=0&&!category(filter).length?
   '<div class="no-entries">'+groups[filter]+'の専用記事はまだありません。<br>'+link('s'+filter,'参考記事と執筆候補を見る')+'</div>':
   '<p>一致するタイトルがありません。<br>短い言葉で試してみてください。</p>'
- const chips=$('.chips',where),list=$('.matches',where)
- if(!chips.childElementCount){
-  chips.innerHTML=[-1,...roles,...shared].map(i=>'<button type="button" data-filter="'+i+'">'+(i<0?'すべて':groups[i])+'</button>').join('')
- }
- for(const button of all('[data-filter]',chips))button.setAttribute('aria-pressed',String(+button.dataset.filter===filter))
+ const list=$('.matches',where)
  list.innerHTML='<div class="sectiontitle"><h2>'+(q?'検索結果':'記事一覧')+'</h2><span aria-live="polite">'+r.length+' 件</span></div>'+r.map(x=>row(x.k,matchedTitle)).join('')+(r.length?'':noResults+'<button data-clear>条件をクリア</button>')
+ indexView?.addSearchTools(where)
  if(where===modal)list.scrollTop=0
 }
 function hideTip(){
@@ -304,7 +284,9 @@ function resumeControl(origin){
 function rememberReading(el){
  pendingReturn=null
  const lookup=modal.contains(el)?{q,filter,y:$('.matches',modal).scrollTop,x:$('.chips',modal).scrollLeft}:null
- if(lookup)history.replaceState({stella:{lookup,y:scrollY}},'')
+ if(route==='Home'&&indexView){
+  history.replaceState({stella:{index:indexView.snapshot(),lookup,y:scrollY}},'')
+ }else if(lookup)history.replaceState({stella:{lookup,y:scrollY}},'')
  if(route==='all'){
   history.replaceState({stella:{lookup,search:{q,filter,y:scrollY}}},'')
  }
@@ -414,7 +396,6 @@ document.addEventListener('click',async e=>{
  if(el.closest('#zoom')&&el.matches('button'))zoom.close()
  if(d.resume!==undefined&&originInfo()){history.go(-originInfo().steps);return}
  if(d.find!==undefined)openSearch()
- if(d.filter!==undefined){filter=+d.filter;sync()}
  if(d.clear!==undefined){filter=-1;q='';sync();$('input[type=search]',modal.open?modal:$('main')).focus()}
  if(d.book){
  let k=d.book;saved=isSaved(k)?saved.filter(x=>x!==k):[k,...saved]
@@ -445,7 +426,13 @@ document.addEventListener('keydown',e=>{
   if(modal.open&&!e.isComposing){e.preventDefault();modal.close()}
  }
  if(e.isComposing||e.keyCode===229)return
- if(e.key==='Enter'&&e.target.matches('#lookup input')){e.preventDefault();$('.matches .row a',modal)?.click()}
+ if(e.key==='Enter'&&e.target.matches('.sky input')){e.preventDefault();openSearch()}
+ if(e.key==='Enter'&&e.target.matches('#lookup input')){
+  e.preventDefault()
+  const first=$('.topic-hits a',modal),article=$('.matches .row a',modal)
+  const target=first&&(!article||compact(first.textContent)===compact(q))?first:article
+  target?.click()
+ }
 })
 addEventListener('scroll',hideTip,{passive:true})
 
@@ -534,6 +521,7 @@ function followRoute(){
  if(window.stellaBook)window.stellaBook.change(routeChanged,immediate)
  else routeChanged()
 }
+const indexView=proof?null:window.stellaIndex?.()
 addEventListener('hashchange',followRoute)
 render()
 if(proof)bindProof()
