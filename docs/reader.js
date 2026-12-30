@@ -528,6 +528,12 @@ if(proof)scale=proof.size
 if(!proof&&'scrollRestoration' in history)history.scrollRestoration='manual'
 addEventListener('load',()=>{if(anchor&&!history.state?.stella?.details)requestAnimationFrame(scrollAnchor)},{once:true})
 bindReading()
-addEventListener('hashchange',routeChanged)
+function followRoute(){
+ const next=readRoute().page
+ const immediate=next===route||next==='editor'||history.state?.stella?.lookup
+ if(window.stellaBook)window.stellaBook.change(routeChanged,immediate)
+ else routeChanged()
+}
+addEventListener('hashchange',followRoute)
 render()
 if(proof)bindProof()

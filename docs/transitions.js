@@ -10,14 +10,6 @@ const outMs=250,inMs=520
 const svg=(view,body)=>'<svg aria-hidden="true" viewBox="'+view+'" fill="none" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>'
 const spark='<path fill="currentColor" d="M0-16C1-3 2-1 12 0C2 1 1 3 0 16C-1 3-2 1-12 0C-2-1-1-3 0-16"/>'
 const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-function dust(seed,n,w,h){
- const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- return series(n,i=>{
-   const x=Math.round(w*random()),y=Math.round(h*random()),r=.32+random()**5*1.36
-   return '<g transform="translate('+x+' '+y+')" opacity="'+(.32+.68*random()).toFixed(2)+'" color="'+(i%3?'#c3dafa':'#ffdc9c')+'">'+
-     (i%17?'<circle fill="currentColor" r="'+r.toFixed(2)+'"/>':'<g transform="scale('+(.25+random()*.34).toFixed(2)+')">'+spark+'</g>')+'</g>'
- })
-}
 const compass=svg('-140 -140 280 280',
  '<g stroke="#ffd797" stroke-width=".8"><circle r="85" opacity=".55"/><circle r="96" stroke-dasharray="1 5"/><ellipse rx="136" ry="43" transform="rotate(-26)" opacity=".68"/><ellipse rx="129" ry="32" transform="rotate(39)" opacity=".4"/>'+
  series(48,i=>'<path transform="rotate('+i*7.5+')" d="M0-85v'+(i%6?3:10)+'"/>')+'</g>'+
@@ -90,44 +82,18 @@ try{
  }
 }catch{/* Navigation also works without browser storage. */}
 
-// 星雲. Animate just the edges and leave the text and scroll position alone.
-let clouds
-function nebula(){
- clear()
- clouds??=[184,9].map(seed=>'<div>'+svg('0 0 320 800',dust(seed,100,320,800))+'</div>').join('')
- const sky=layer('mist',clouds)
- sky.style.top=document.querySelector('header').getBoundingClientRect().bottom+'px'
- for(const edge of sky.children){
-   const a=edge.animate([{opacity:0,transform:'translateX(-28%) scaleX(.58)'},{opacity:1,offset:.34},{opacity:0,transform:'translateX(0) scaleX(1.18)'}],{duration:680,easing:'ease-out'})
-   if(edge===sky.lastElementChild)removeAfter(sky,a)
- }
-}
-let nextHash='',previous
 addEventListener('click',event=>{
  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
  const link=event.target.closest('a[href]')
  if(!link||link.target||link.hasAttribute('download')||link.closest('dialog'))return
  const url=new URL(link.href)
  if(url.origin!==location.origin)return
- if(!editor&&link.getAttribute('href').startsWith('#')){
-   if(link.closest('.matches')&&document.querySelector('main input[type=search]')?.value)return
-   nextHash=url.hash
-   return
- }
+ if(link.getAttribute('href').startsWith('#'))return
  if(event.defaultPrevented||!enabled())return
  const crosses=editor?url.pathname==='/':url.pathname==='/editor/'
  if(!crosses)return
  event.preventDefault()
  if(!leaving)leave(url)
-})
-document.addEventListener('pageready',event=>{
- const changed=previous!==undefined&&previous!==event.detail
- previous=event.detail
- const requested=nextHash
- nextHash=''
- if(!changed||leaving)return
- clear()
- if(requested&&requested===location.hash&&enabled())nebula()
 })
 addEventListener('pagehide',()=>{leaving=false;clear()})
 })()
