@@ -29,13 +29,11 @@
 <p>みんなの変更をまとめる枝を <code>main</code>、機能ごとに作る枝を <code>feature/機能名</code> とします。<br>
 リポジトリによっては <code>master</code> という名前の枝が <code>main</code> と同じ役割を持ちます。</p>
 
-<p>星を拾う機能、タイトル画面、効果音を別々に作っています。<br>
-たとえば、最初に作業を始めた効果音の枝は、星とタイトル画面が先に合流しても独立して作業を続けられます。<br>
-それぞれの変更を PR でレビューし、準備ができた順に <code>main</code> にマージします。</p>
+<p>二人でゲームの見た目を変えてみます。自分は <code>feature/star</code> で白い星を金色に変えます。その間に、仲間が昼の空を夜に変えた PR が先に <code>main</code> に入りました。</p>
 
 <p>練習用のプロジェクトを初めて開くときは <a href="#GitHub-SourceTree/clone">Clone</a>、手元にあるときは main で <a href="#GitHub-SourceTree/pull">Pull</a> します。<a href="#GitHub-SourceTree/branch">Branch</a> で機能名の枝を作り、<a href="#GitHub-SourceTree/switch">Switch</a> で切り替えてから編集します。</p>
 
-<p>図の例では、合流するときにマージコミットを作ります。二重丸から左へ線をたどると、直前の <code>main</code> と、取り込んだ作業ブランチの二つの記録に戻れます。</p>
+<p>レビュー後に二つの変更をマージすると、夜空に金色の星が浮かびます。合流点の C3 は、二つのコミットを親に持つ新しい記録です。</p>
 
 <figure>
 <figcaption><a name="git-flow"></a>ブランチの合流</figcaption>
@@ -47,8 +45,7 @@
 <strong>Commit</strong>（<mark title="準備した内容を、手元の履歴に一つの記録として残すことです。">コミット</mark>）で手元に記録し、<strong>Push</strong> でその記録を GitHub に送ります。</p>
 
 <p>目標点を 3 点から 5 点に変えた <code>Goal.cs</code> を例にします。<br>
-一連の流れを再生すると、最後の Push で初めて GitHub の記録が C0 から C1 に進みます。<br>
-図の下の行を押すと、その時点で止まります。</p>
+手元の作業ブランチに記録した変更が、最後の Push で初めて GitHub に届きます。</p>
 
 <p>図では自分の作業ブランチ <code>feature/star</code> を Push しています。共有できたら <code>main</code> に向けて PR を作ります。</p>
 
@@ -60,7 +57,7 @@
 <a href="#Team-First-PR">一行の修正で提出まで練習する</a>。</p>
 
 <figure data-motion="commit">
-<figcaption>Add から Push まで</figcaption>
+<figcaption><a name="add-to-push"></a>Add から Push まで</figcaption>
 </figure>
 
 <h2><a name="topic1"></a>GitHub で見る場所</h2>
@@ -99,7 +96,7 @@
 <h2><a name="git"></a>Git 操作</h2>
 
 <p>操作名を開くと、説明の下にその操作のアニメーションが表示されます。<br>
-横線は履歴、丸はコミットです。C0、C1 は図の中での呼び名で、各例は独立しています。図の下にある三つの欄で、ファイルやブランチの変化を追ってください。<br>
+C0、C1 は、それぞれの例でコミットを区別するために付けた名前です。<br>
 たとえば <a href="#GitHub-SourceTree/fetch">Fetch</a> と <a href="#GitHub-SourceTree/pull">Pull</a> は両方を開いたまま、手元の main の違いを比べられます。</p>
 
 <h3><a name="topic2"></a>共有先から受け取る</h3>
@@ -107,7 +104,7 @@
 <details open="">
 <summary><a name="pull"></a><strong>Pull</strong><span>リモートの変更を手元に取り込む</span></summary>
 <p>プルとは、リモートの更新を取得して、作業中のブランチに取り込む操作です。</p>
-<p>仲間が星の機能をマージしたので、GitHub の main は C1 に進みました。手元の main はまだ C0 です。まず Fetch で origin/main を更新し、その後に main と作業中のファイルが C1 にそろう様子を見てください。</p>
+<p>仲間が目標を 3 点から 5 点に変えました。手元の <code>main</code> で Pull すると、まず GitHub の新しい記録を受け取ります。最後に確認した共有先の位置を示す <code>origin/main</code> が進み、次に手元の <code>main</code> が追いつくと、<code>Goal.cs</code> の目標も 5 点になります。</p>
 <p>この例では手元に独自のコミットがありません。<code>--ff-only</code> を指定すると、履歴が分かれていて先端を進めるだけでは取り込めない場合に停止します。</p>
 <figure>
 <figcaption><a name="git-pull"></a>Pull の動き</figcaption>
@@ -158,7 +155,8 @@
 <details>
 <summary><a name="add"></a><strong>Add</strong><span>次の記録に含める変更を選ぶ</span></summary>
 <p>ステージするとは、次のコミットに含める内容を準備することです。<code>git add</code> で、その時点のファイルの内容をステージに写します。</p>
-<p>Goal.cs の目標を 3 点から 5 点に変えてステージします。その後でファイルを 7 点に書き換えても、もう一度 Add するまでステージは 5 点のままです。ブランチの先端は動きません。</p>
+<p>Goal.cs の目標を 3 点から 5 点に変更し、ステージします。この時点ではブランチの先端は動きません。</p>
+<p>図のステージには、次の記録に入るファイルの中身を表示します。SourceTree の「ステージ済み」一覧には、現在のコミットと違いがあるファイルだけが出ます。</p>
 <figure>
 <figcaption><a name="git-add"></a>Add の動き</figcaption>
 </figure>
@@ -167,7 +165,8 @@
 <details>
 <summary><a name="commit"></a><strong>Commit</strong><span>ステージした内容を履歴に残す</span></summary>
 <p>コミットとは、ステージの内容を一つの記録として手元の履歴に加える操作です。</p>
-<p>ステージは 5 点、編集中のファイルは 7 点です。feature/star に増える C1 の内容は 5 点です。7 点への変更は未ステージで残ります。</p>
+<p>5 点にした Goal.cs をステージしてからコミットすると、手元の feature/star に 5 点の記録 C1 ができます。</p>
+<p>もしステージした後にファイルだけを 7 点に書き換えていたら、コミットされるのは 5 点です。7 点も記録するには、もう一度ステージします。</p>
 <figure>
 <figcaption><a name="git-commit"></a>Commit の動き</figcaption>
 </figure>
@@ -197,7 +196,7 @@
 <details>
 <summary><a name="cherry-pick"></a><strong>Cherry-pick</strong><span>一つの変更だけを取り込む</span></summary>
 <p>チェリーピックとは、選んだコミットで加わった変更を、作業中の枝に適用して新しいコミットを作る操作です。</p>
-<p>今度は feature/star で空を夜にした後、星を金色にしました。先端 C2 の変更だけを main に適用すると、昼の空に金の星が残ります。点線は変更の受け渡しを表します。合流はしていないため、C3 の親は C0 だけです。</p>
+<p>今度は feature/star で空を夜にした後、星を金色にしました。先端 C2 の変更だけを main に適用すると、昼の空に金の星が残ります。合流はしていないため、C3 の親は C0 だけです。</p>
 <figure>
 <figcaption><a name="git-cherry-pick"></a>Cherry-pick の動き</figcaption>
 </figure>
@@ -253,7 +252,7 @@
 
 <ol>
 <li>Issue で作業の目的を決めます。</li>
-<li>チームの既定ブランチを Pull し、<code>feature/player-jump</code> や <code>feature/title</code> など、目的ごとの作業ブランチを作ります。</li>
+<li>チームの既定ブランチを Pull し、<code>feature/star</code> など、目的ごとの作業ブランチを作ります。</li>
 <li>Unity で変更し、動作を確認します。</li>
 <li><mark title="変更前と変更後を比べたときの違いです。">差分</mark>を見て、関係するファイルだけを Commit します。<br>
 メッセージは「プレイヤーに二段ジャンプを追加」のように具体的にします。</li>

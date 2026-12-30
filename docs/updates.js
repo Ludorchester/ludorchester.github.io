@@ -1,5 +1,27 @@
 const updates=[
   {
+    "id": "git-branch-animation-refresh",
+    "date": "2026-12-31",
+    "kind": "記事更新",
+    "title": "星の色と空の変化で追う、Git の分岐と合流",
+    "summary": "白い星を金色に変えた自分と、昼の空を夜に変えた仲間。二人の変更を Merge したら、どんな空になるでしょう？　Git の3記事で、27点のアニメーションを作り直しました。Pull と Fetch の違いや、変更を一つだけ取り込む Cherry-pick の動きも見比べられます。",
+    "links": [
+      {
+        "label": "Git の分岐と合流を見る",
+        "target": "GitHub-SourceTree"
+      },
+      {
+        "label": "一行の修正で PR を練習する",
+        "target": "Team-First-PR"
+      },
+      {
+        "label": "変更を残して復旧する",
+        "target": "Git-Recovery"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "git-operations-and-engine-guides",
     "date": "2026-12-30",
     "kind": "機能追加",

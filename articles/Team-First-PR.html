@@ -31,7 +31,7 @@
 
 <details>
 <summary><a name="pull"></a><strong>Pull</strong><span>作業の起点を最新にする</span></summary>
-<p>Pull は共有先で進んだ履歴を手元の枝に取り込む操作です。まず更新を取得し、次に手元の main を進めます。ここでは仲間が目標点を変えた場合を例にします。</p>
+<p>Pull は共有先で進んだ履歴を手元の枝に取り込む操作です。仲間が <code>Goal.cs</code> の目標を 5 点に変更した記録を C1 とします。手元の <code>main</code> で Pull すると、まず GitHub の main を最後に確認した位置を示す <code>origin/main</code> が C1 に進み、次に手元の <code>main</code> が C1 に追いつきます。</p>
 <figure>
 <figcaption><a name="git-pull"></a>Pull の動き</figcaption>
 </figure>
@@ -39,7 +39,7 @@
 
 <details>
 <summary><a name="branch"></a><strong>Branch</strong><span>一行だけ試す場所を作る</span></summary>
-<p>Branch は同じコミットを指す新しい名前を作る操作です。この図の C0 は作業開始時点の main です。作成だけでは作業場所は変わりません。</p>
+<p>Branch は同じコミットを指す新しい名前を作る操作です。さきほど受け取った C1 に <code>feature/jump</code> という名前を付けます。作成だけでは作業場所は変わりません。</p>
 <figure>
 <figcaption><a name="git-pr-branch"></a>Branch の動き</figcaption>
 </figure>
@@ -47,7 +47,7 @@
 
 <details>
 <summary><a name="switch"></a><strong>Switch</strong><span>作業する枝に移る</span></summary>
-<p>Switch は現在の作業場所（HEAD）を切り替える操作です。今回は二つの枝が同じ C0 から始まるので、ファイルの内容は変わりません。SourceTree で作成時に切り替え済みなら、枝名だけ確認します。</p>
+<p>Switch は現在の作業場所（HEAD）を切り替える操作です。今回は二つの枝が同じ C1 から始まるので、ファイルの内容は変わりません。SourceTree で作成時に切り替え済みなら、枝名だけ確認します。</p>
 <figure>
 <figcaption><a name="git-pr-switch"></a>Switch の動き</figcaption>
 </figure>
@@ -57,7 +57,7 @@
 
 <details>
 <summary><a name="add"></a><strong>Add</strong><span>README.md だけをステージする</span></summary>
-<p>ステージとは、次の記録に入れる内容を選ぶことです。README.md だけを選びます。この時点では履歴も GitHub も変わりません。</p>
+<p>ステージとは、次の記録に入れる内容を選ぶことです。ここからは C1 の <code>README.md</code> に注目します。図の「—」はジャンプの説明がまだない状態です。<code>README.md</code> をステージしても履歴や GitHub は変わりません。</p>
 <figure>
 <figcaption><a name="git-pr-add"></a>Add の動き</figcaption>
 </figure>
@@ -69,7 +69,7 @@
 
 <details>
 <summary><a name="commit"></a><strong>Commit</strong><span>手元に一行の変更を残す</span></summary>
-<p>コミットとは、ステージした内容を手元の履歴に記録する操作です。新しい C1 を開くと README.md に追加した一行が見えます。</p>
+<p>コミットとは、ステージした内容を手元の履歴に記録する操作です。新しい C2 を開くと README.md に追加した一行が見えます。</p>
 <figure>
 <figcaption><a name="git-pr-commit"></a>Commit の動き</figcaption>
 </figure>
@@ -98,7 +98,7 @@ README のプレビューで表示を確認。<br>
 
 <details>
 <summary><a name="merge"></a><strong>Merge</strong><span>確認された変更が main に入る</span></summary>
-<p>マージは別の枝の変更を取り込む操作です。あなたの C1 でジャンプの説明が増え、レビュー中に main の C2 で別の人が移動の説明を直したとします。担当者がマージコミットを作る方式で取り込むと、C3 に両方の説明が残ります。</p>
+<p>マージは別の枝の変更を取り込む操作です。あなたの C2 でジャンプの説明が増え、レビュー中に別の人が移動の説明を直した C3 が main に入ったとします。担当者がマージコミットを作る方式で取り込むと、C4 に両方の説明が残ります。</p>
 <figure>
 <figcaption><a name="git-pr-merge"></a>Merge の動き</figcaption>
 </figure>

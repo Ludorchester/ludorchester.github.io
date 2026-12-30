@@ -42,7 +42,7 @@
 <details>
 <summary><a name="pop"></a><strong>Pop</strong><span>退避していた作業を再開したい</span></summary>
 <p>Pop は、退避した変更を作業場所に戻し、成功したらその退避を一覧から外す操作です。元の枝に戻って差分を確認し、目的の退避を選びます。</p>
-<p>図では目標が再び 5 点になります。競合した場合、退避は残ります。退避を残したまま適用したい場合は <code>git stash apply</code> を使います。</p>
+<p>図では最新の退避 <code>stash@{0}</code> を戻すので、目標が再び 5 点になります。競合した場合、退避は残ります。退避を残したまま適用したい場合は <code>git stash apply</code> を使います。</p>
 <figure>
 <figcaption><a name="git-pop"></a>Pop の動き</figcaption>
 </figure>
@@ -51,7 +51,7 @@
 <details>
 <summary><a name="revert"></a><strong>Revert</strong><span>共有済みの変更を打ち消したい</span></summary>
 <p>リバートは、対象の変更を逆向きにしたコミットを追加する操作です。担当者と対象を確認し、作業用の枝で履歴から該当コミットを右クリックして打ち消しを選びます。新しい差分を確かめて PR で共有します。</p>
-<p>図では練習用の main の直前のコミットが対象です。目標を 5 点にした C1 と、3 点に戻す C2 の両方が残ります。</p>
+<p>図では練習用の main の先端 C1（<code>HEAD</code>）が対象です。目標を 5 点にした C1 と、3 点に戻す C2 の両方が残ります。</p>
 <figure data-motion="revert">
 <figcaption><a name="restore"></a>Revert の動き</figcaption>
 </figure>

@@ -35,10 +35,11 @@ GitHub Pages は main ブランチの docs を公開します。</p>
 最初に見る場所と、確かめたい結果を本文にも書きます。<br>
 例は <code>articles/Unity-Time.html</code> の <code>figure data-motion="coroutine"</code> です。</p>
 <p>短い実演と比較図は <code>docs/scenes.js</code>、再生操作と練習は <code>docs/motion.js</code>、見た目は <code>docs/motion.css</code> にあります。<br>
-main と feature の全体図は <code>docs/git-flow.js</code>、各操作の比較図は <code>docs/git-motion.js</code>、共通の見た目は <code>docs/git-motion.css</code> で管理します。<br>
+Git の図と動きは <code>docs/git-flow.js</code>、操作名・再生時間・読み上げは <code>docs/git-motion.js</code>、共通の見た目は <code>docs/git-motion.css</code> で管理します。<br>
 Git の各操作は説明、使用例、図の順で一つの <code>details</code> にまとめます。説明のリンク先は <code>summary</code> の名前（例 <code>pull</code>）、図への直通リンクは <code>figcaption</code> の名前（例 <code>git-pull</code>）です。<br>
 Git の図は既存の Editor で扱える名前付き図版として登録し、閲覧時に対応する実演を取り付けます。新しい図は <code>build.py</code> の <code>demo_ids</code> を更新します。原稿で新しい <code>data-motion</code> 属性値を使う場合は掲載受付の許可リストにも追加します。<br>
-図の線と丸は main（プロジェクトによっては master）と feature の履歴です。作業ファイル、ステージ、退避先の状態は別の欄に表示します。<br>
+図の中には説明文や手順一覧を置きません。対象の操作で使う枝、ファイル、値だけを残します。履歴をつなぐ線、リモートとの受け渡し、枝名の移動を描き分けます。<br>
+本文を隠し、何がどこへ移り、どこは変わらなかったかが読み取れるかを確かめます。Pull と Fetch には同じ開始状態を使います。<br>
 自動再生せず、停止したままでも要点が分かることを確認します。<br>
 閉じた図は初めて開いたときに初期化します。複数の図を開いても再生するのは一つだけにします。<br>
 <a href="https://developer.apple.com/design/human-interface-guidelines/layout">Apple のレイアウト指針</a>を参考に、目的と操作の順、余白、文字拡大時の折り返しを確認します。狭い画面、横長の画面、PC で操作の欠落や重なりがないか、再生の終わりと記事から戻ったときの状態も点検します。</p>
