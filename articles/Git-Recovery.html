@@ -19,20 +19,45 @@
 <p>まだ<mark title="選んだ変更を履歴に記録する操作です。">コミット</mark>していない場合は、Unity の作業を保存して閉じ、変更したファイルと対応する .meta を作業フォルダーの外に複製します。<br>
 まだ Git に登録していない新規ファイルも含めます。</p>
 
-<p>間違えてステージしただけなら対象を選択し、ステージから外します。<br>
-変更が未ステージ側に残ることを確認します。<br>
-破棄を押すと内容が消えるため注意します。</p>
+<p>今の状況に近いものを開きましょう。以下の例は競合の解消中には実行しません。すでにファイルに競合がある場合は、<a href="#Git-Recovery/conflict">競合した行の見方</a>に進んでください。</p>
 
-<p>すでに共有したコミットを取り消す場合は、担当者と対象を確認してから、作業用の枝で履歴の該当コミットを右クリックし、打ち消し（Revert）を選びます。<br>
-新しい差分を確認して通常の PR で共有します。</p>
-
-<figure data-motion="revert">
-<figcaption>Revert で元の記録は消える？</figcaption>
-<p>目標点を 3 点から 5 点にした変更を打ち消します。<br>
-目標点は 3 点に戻りますが、変更した記録 C1 も、打ち消した記録 C2 も残ります。</p>
+<details open="">
+<summary><a name="unstage"></a><strong>Unstage</strong><span>ステージするファイルを間違えた</span></summary>
+<p>ステージの解除は、作業中の内容を残して、次の記録に含める変更を選び直す操作です。SourceTree で対象をステージから外します。「破棄」はファイルの変更を消すので使いません。</p>
+<p>目標を 3 点から 5 点に変えた Goal.cs を外します。ステージは 3 点に戻り、作業ファイルは 5 点のままです。</p>
+<figure>
+<figcaption><a name="git-unstage"></a>Unstage の動き</figcaption>
 </figure>
+</details>
 
-<h2>文章で競合した例</h2>
+<details>
+<summary><a name="stash"></a><strong>Stash</strong><span>作業途中で別の依頼が入った</span></summary>
+<p>スタッシュは、未コミットの変更を手元に一時保管する操作です。追跡中の Goal.cs の変更を退避すると、作業ファイルは直前の記録に戻ります。<code>stash@{0}</code> は最新の退避です。</p>
+<p>通常の <code>git stash push</code> は未追跡のファイルを含めません。新規ファイルも一緒に退避する場合は <code>-u</code> を付け、退避先を確認してから作業を切り替えます。</p>
+<figure>
+<figcaption><a name="git-stash"></a>Stash の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="pop"></a><strong>Pop</strong><span>退避していた作業を再開したい</span></summary>
+<p>Pop は、退避した変更を作業場所に戻し、成功したらその退避を一覧から外す操作です。元の枝に戻って差分を確認し、目的の退避を選びます。</p>
+<p>図では目標が再び 5 点になります。競合した場合、退避は残ります。退避を残したまま適用したい場合は <code>git stash apply</code> を使います。</p>
+<figure>
+<figcaption><a name="git-pop"></a>Pop の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="revert"></a><strong>Revert</strong><span>共有済みの変更を打ち消したい</span></summary>
+<p>リバートは、対象の変更を逆向きにしたコミットを追加する操作です。担当者と対象を確認し、作業用の枝で履歴から該当コミットを右クリックして打ち消しを選びます。新しい差分を確かめて PR で共有します。</p>
+<p>図では練習用の main の直前のコミットが対象です。目標を 5 点にした C1 と、3 点に戻す C2 の両方が残ります。</p>
+<figure data-motion="revert">
+<figcaption><a name="restore"></a>Revert の動き</figcaption>
+</figure>
+</details>
+
+<h2><a name="conflict"></a>文章で競合した例</h2>
 
 <p>同じ行を、一人が「W で前進」、もう一人が「Space でジャンプ」に変えたとします。<br>
 両方正しければ、文章を二行に分けます。</p>

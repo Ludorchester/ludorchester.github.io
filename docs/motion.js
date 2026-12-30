@@ -7,6 +7,10 @@ const canvas = '<svg class="motion-frame" viewBox="0 0 600 280" aria-hidden="tru
 const reset = button('reset','最初へ')
 let active = null
 let saved = {}
+const pending = new WeakMap()
+function activate(group){
+ pending.get(group)?.()
+}
 function pause(){
  if(active) active.stop()
 }
@@ -23,22 +27,30 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',pause)
 
 function video(root,kind,state){
  const [duration,paint,defaultRate=1] = stellaScenes[kind]
- root.insertAdjacentHTML('beforeend',canvas+
-  '<div class="motion-status"></div>'+
+ root.insertAdjacentHTML('beforeend',canvas+'<div class="motion-status"></div>')
+ const art=find(root,'svg'), label=find(root,'.motion-status')
+ return timeline(root,duration,state,t=>{
+  const [svg,caption]=paint(t)
+  art.innerHTML=svg
+  if(label.textContent!==caption) label.textContent=caption
+ },defaultRate).read
+}
+
+// A shared clock keeps Git and the other lessons mutually exclusive.
+function timeline(root,duration,state,paint,defaultRate=1){
+ root.insertAdjacentHTML('beforeend',
   '<div class="motion-buttons">'+button('play','再生')+reset+
   '<input type="range" aria-label="再生位置" min="0" max="'+duration+'" step="0.01">'+
   '<span class="motion-clock"></span>'+
   '<select aria-label="再生速度"><option value="0.5">0.5 倍</option><option value="1">1 倍</option><option value="1.5">1.5 倍</option></select></div>')
- const art=find(root,'svg'), label=find(root,'.motion-status'), play=find(root,'[data-action="play"]')
- const bar=find(root,'input'), speed=find(root,'select'), time=find(root,'.motion-clock')
+ const play=find(root,'[data-action="play"]')
+ const bar=find(root,'input'), speed=find(root,'.motion-buttons select'), time=find(root,'.motion-clock')
  const initial=Math.min(duration,state?.time||0)
  let t=initial, frame=0, last=0
  speed.value=String(state?.speed||defaultRate)
  const player={root,stop}
  function update(){
-  const [svg,caption]=paint(t)
-  art.innerHTML=svg
-  if(label.textContent!==caption) label.textContent=caption
+  paint(t)
   bar.value=String(t)
   const stamp=(Math.floor(t*10)/10).toFixed(1)+' / '+duration.toFixed(1)+' 秒'
   if(time.textContent!==stamp){
@@ -72,14 +84,14 @@ function video(root,kind,state){
   frame=requestAnimationFrame(tick)
  }
  function seek(value){
-  t=value
+  t=Math.max(0,Math.min(duration,value))
   stop()
   update()
  }
  bar.oninput=()=>seek(Number(bar.value))
  find(root,'[data-action="reset"]').onclick=()=>seek(0)
  seek(initial)
- return ()=>({time:t,speed:Number(speed.value)})
+ return {seek,stop,read:()=>({time:t,speed:Number(speed.value)})}
 }
 
 function anchorDemo(root,state){
@@ -179,12 +191,32 @@ function scoreDemo(root,state){
 
 function mount(previous={}){
  pause()
+ for(const read of Object.values(saved))read.dispose?.()
  saved={}
  const interactive={anchor:anchorDemo,score:scoreDemo,state:stateDemo}
  document.querySelectorAll('article figure[data-motion]').forEach(root=>{
   const key=root.dataset.motion
   root.setAttribute('role','group')
   root.setAttribute('aria-label',find(root,'figcaption').textContent)
+  if(key.startsWith('git-')||['gitflow','commit','branch','revert'].includes(key)){
+   root.dataset.type='git'
+   const group=root.closest('details')
+   const attach=()=>{
+    if(!root.isConnected||group&&!group.open)return
+    if(group){
+     pending.delete(group)
+     group.removeEventListener('toggle',attach)
+    }
+    saved[key]=stellaGit(root,key,previous[key],timeline)
+   }
+   if(group&&!group.open){
+    // Closed examples need no SVG, player, or ResizeObserver until the first visit.
+    pending.set(group,attach)
+    group.addEventListener('toggle',attach)
+    if(previous[key])saved[key]=()=>previous[key]
+   }else attach()
+   return
+  }
   const init=interactive[key]
   root.dataset.type=init?'practice':'movie'
   saved[key]=init?init(root,previous[key]):video(root,key,previous[key])
@@ -193,5 +225,5 @@ function mount(previous={}){
 function snapshot(){
  return Object.fromEntries(Object.entries(saved).map(([id,read])=>[id,read()]))
 }
-return {mount,snapshot}
+return {mount,activate,snapshot}
 })()

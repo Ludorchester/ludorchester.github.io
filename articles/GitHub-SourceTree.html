@@ -22,17 +22,35 @@
 </ul>
 </details>
 
-<h2>一つの変更だけを記録する例</h2>
+<p>ボタンの意味を調べるなら <a href="#GitHub-SourceTree/git">Git 操作</a>、作業を始めるなら <a href="#GitHub-SourceTree/topic3">ふだんの作業順</a> から読めます。</p>
+
+<h2><a name="workflow"></a>main と feature で作業を分ける</h2>
+
+<p>みんなの変更をまとめる枝を <code>main</code>、機能ごとに作る枝を <code>feature/機能名</code> とします。<br>
+リポジトリによっては <code>master</code> という名前の枝が <code>main</code> と同じ役割を持ちます。</p>
+
+<p>星を拾う機能、タイトル画面、効果音を別々に作っています。<br>
+たとえば、最初に作業を始めた効果音の枝は、星とタイトル画面が先に合流しても独立して作業を続けられます。<br>
+それぞれの変更を PR でレビューし、準備ができた順に <code>main</code> にマージします。</p>
+
+<p>練習用のプロジェクトを初めて開くときは <a href="#GitHub-SourceTree/clone">Clone</a>、手元にあるときは main で <a href="#GitHub-SourceTree/pull">Pull</a> します。<a href="#GitHub-SourceTree/branch">Branch</a> で機能名の枝を作り、<a href="#GitHub-SourceTree/switch">Switch</a> で切り替えてから編集します。</p>
+
+<p>図の例では、合流するときにマージコミットを作ります。二重丸から左へ線をたどると、直前の <code>main</code> と、取り込んだ作業ブランチの二つの記録に戻れます。</p>
+
+<figure>
+<figcaption><a name="git-flow"></a>ブランチの合流</figcaption>
+</figure>
+
+<h2><a name="topic0"></a>変更はいつ仲間に届く？</h2>
 
 <p>ファイルを保存したら、記録したい変更を選び、<strong>Add</strong> で<mark title="次のコミットに入れる内容を準備しておく場所です。">ステージ</mark>に置きます。<br>
 <strong>Commit</strong>（<mark title="準備した内容を、手元の履歴に一つの記録として残すことです。">コミット</mark>）で手元に記録し、<strong>Push</strong> でその記録を GitHub に送ります。</p>
 
-<figure data-motion="commit">
-<figcaption>保存した変更は、いつ仲間に届く？</figcaption>
-<p>目標点を 3 点から 5 点に変えます。<br>
-紙はファイルの内容、丸は履歴の記録です。<br>
-右端の GitHub が最初の記録 C0 から新しい記録 C1 に変わる瞬間を見てください。</p>
-</figure>
+<p>目標点を 3 点から 5 点に変えた <code>Goal.cs</code> を例にします。<br>
+一連の流れを再生すると、最後の Push で初めて GitHub の記録が C0 から C1 に進みます。<br>
+図の下の行を押すと、その時点で止まります。</p>
+
+<p>図では自分の作業ブランチ <code>feature/star</code> を Push しています。共有できたら <code>main</code> に向けて PR を作ります。</p>
 
 <p>では、目標点を変更した <code>Goal.cs</code> のほかに、<code>Main.unity</code> も一覧に出たらどうしますか？<br>
 ファイルステータスで両方の差分を読み、目標点を変えた <code>Goal.cs</code> だけをステージします。</p>
@@ -41,7 +59,11 @@
 見覚えのない変更は破棄せず担当者に確認します。<br>
 <a href="#Team-First-PR">一行の修正で提出まで練習する</a>。</p>
 
-<h2>GitHub で見る場所</h2>
+<figure data-motion="commit">
+<figcaption>Add から Push まで</figcaption>
+</figure>
+
+<h2><a name="topic1"></a>GitHub で見る場所</h2>
 
 <table>
 <thead>
@@ -74,79 +96,164 @@
 </tbody>
 </table>
 
-<h2>SourceTree で覚える言葉</h2>
+<h2><a name="git"></a>Git 操作</h2>
 
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Clone</td>
-<td>共有リポジトリを手元に複製します。</td>
-</tr>
-<tr>
-<td>Pull</td>
-<td><mark title="手元の Git がデータをやり取りする相手で、ここでは GitHub 上の共有先です。">リモート</mark>の変更を取得し、現在の<mark title="他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。">ブランチ</mark>へ取り込みます。</td>
-</tr>
-<tr>
-<td>Branch</td>
-<td>目的ごとに作業を分けます。</td>
-</tr>
-<tr>
-<td>Add</td>
-<td>記録したい変更をステージに置きます。</td>
-</tr>
-<tr>
-<td>Commit</td>
-<td>変更を手元の履歴に記録します。</td>
-</tr>
-<tr>
-<td>Push</td>
-<td>手元のコミットを GitHub に送ります。</td>
-</tr>
-<tr>
-<td>Merge</td>
-<td>別のブランチの変更を取り込みます。</td>
-</tr>
-<tr>
-<td>Conflict</td>
-<td>同じ箇所への変更が競合し、判断が必要な状態です。</td>
-</tr>
-</tbody>
-</table>
+<p>操作名を開くと、説明の下にその操作のアニメーションが表示されます。<br>
+横線は履歴、丸はコミットです。C0、C1 は図の中での呼び名で、各例は独立しています。図の下にある三つの欄で、ファイルやブランチの変化を追ってください。<br>
+たとえば <a href="#GitHub-SourceTree/fetch">Fetch</a> と <a href="#GitHub-SourceTree/pull">Pull</a> は両方を開いたまま、手元の main の違いを比べられます。</p>
 
-<p>初回は <a href="https://www.sourcetreeapp.com/">SourceTree</a> と <a href="https://github.com/signup">GitHub アカウント</a> を用意し、<a href="#Team-Setup">実装を始めるまで</a>に沿って起動まで確認します。</p>
+<h3><a name="topic2"></a>共有先から受け取る</h3>
 
-<h2><a name="branches"></a>作業ブランチを作って合流する</h2>
-
-<p>新機能を作るときは、作業内容が伝わる名前を付けます。<br>
-たとえば <code>feature/star</code> の <code>feature/</code> は機能追加、<code>star</code> は今回の作業対象の星を表します。<br>
-これは名前の付け方の一例です。<br>
-チームに決まりがあれば、それに合わせましょう。</p>
-
-<figure data-motion="branch">
-<figcaption>星の色と空の色を、別々に変えたら？</figcaption>
-<p>出発点の C0 から、作業用の <code>feature/star</code> では星を金色に、合流先の <code>main</code> では空を夜に変えます。<br>
-合流した絵に二つの変更がどう残るかを見てみましょう。</p>
+<details open="">
+<summary><a name="pull"></a><strong>Pull</strong><span>リモートの変更を手元に取り込む</span></summary>
+<p>プルとは、リモートの更新を取得して、作業中のブランチに取り込む操作です。</p>
+<p>仲間が星の機能をマージしたので、GitHub の main は C1 に進みました。手元の main はまだ C0 です。まず Fetch で origin/main を更新し、その後に main と作業中のファイルが C1 にそろう様子を見てください。</p>
+<p>この例では手元に独自のコミットがありません。<code>--ff-only</code> を指定すると、履歴が分かれていて先端を進めるだけでは取り込めない場合に停止します。</p>
+<figure>
+<figcaption><a name="git-pull"></a>Pull の動き</figcaption>
 </figure>
+</details>
 
-<p>変更した場所が別々なので、今回は両方の変更を取り込めます。<br>
-これを<strong>マージ</strong>と呼びます。<br>
-両方の枝が進んだこの例では、合流した記録 C3 ができて <code>main</code> がそこを指します。<br>
-<code>feature/star</code> は自動では消えず、星を変えた記録 C1 を指したままです。</p>
+<details>
+<summary><a name="fetch"></a><strong>Fetch</strong><span>共有先の更新を確認する</span></summary>
+<p>フェッチとは、リモートから新しいコミットを取得して、手元にある共有先の記録を更新する操作です。</p>
+<p><code>origin/main</code> は、自分の PC が最後に確認した GitHub 側の main の位置です。Pull と同じ C0 から始めます。取得後に origin/main は C1 へ進みますが、作業中の main とファイルは C0 のままです。</p>
+<figure>
+<figcaption><a name="git-fetch"></a>Fetch の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="clone"></a><strong>Clone</strong><span>リポジトリを手元に複製する</span></summary>
+<p>クローンとは、共有リポジトリの履歴を自分の PC に複製し、作業を始められるようにする操作です。</p>
+<p>ここでは既定の枝が main のリポジトリを使います。履歴と共有先の情報を取得し、手元の main にあるファイルを作業フォルダーに展開します。</p>
+<figure>
+<figcaption><a name="git-clone"></a>Clone の動き</figcaption>
+</figure>
+</details>
+
+<h3><a name="branches"></a>作業を分けて記録する</h3>
+
+<p>新機能を作る場合は、作業内容が伝わる名前を付けます。<br>
+たとえば <code>feature/star</code> の <code>feature/</code> は機能追加、<code>star</code> は今回の作業対象の星を表します。</p>
+
+<details>
+<summary><a name="branch"></a><strong>Branch</strong><span>新しい作業ブランチを作る</span></summary>
+<p>ブランチを作るとは、あるコミットに、別の作業を進めるための名前を付けることです。</p>
+<p>main の先端 C0 に <code>feature/star</code> を作ります。二つの名前が同じ C0 を指し、新しいコミットは増えません。作業中の枝はまだ main です。</p>
+<figure>
+<figcaption><a name="git-branch"></a>Branch の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="switch"></a><strong>Switch</strong><span>作業する枝を切り替える</span></summary>
+<p>スイッチとは、作業するブランチを切り替える操作です。<code>HEAD</code> は今いる場所を示します。</p>
+<p>未コミットの変更がない状態で、夜空を描いた main から、星を金色にした feature/star へ移ります。HEAD の位置と、作業フォルダーの内容を見比べましょう。</p>
+<figure>
+<figcaption><a name="git-switch"></a>Switch の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="add"></a><strong>Add</strong><span>次の記録に含める変更を選ぶ</span></summary>
+<p>ステージするとは、次のコミットに含める内容を準備することです。<code>git add</code> で、その時点のファイルの内容をステージに写します。</p>
+<p>Goal.cs の目標を 3 点から 5 点に変えてステージします。その後でファイルを 7 点に書き換えても、もう一度 Add するまでステージは 5 点のままです。ブランチの先端は動きません。</p>
+<figure>
+<figcaption><a name="git-add"></a>Add の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="commit"></a><strong>Commit</strong><span>ステージした内容を履歴に残す</span></summary>
+<p>コミットとは、ステージの内容を一つの記録として手元の履歴に加える操作です。</p>
+<p>ステージは 5 点、編集中のファイルは 7 点です。feature/star に増える C1 の内容は 5 点です。7 点への変更は未ステージで残ります。</p>
+<figure>
+<figcaption><a name="git-commit"></a>Commit の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="push"></a><strong>Push</strong><span>手元のコミットを共有する</span></summary>
+<p>プッシュとは、手元のコミットをリモートに送り、共有先のブランチを更新する操作です。</p>
+<p>手元の feature/star の先端は C1、GitHub 側は C0 です。送信が成功すると両方が C1 を指します。main に取り込むには、別途マージが必要です。</p>
+<figure>
+<figcaption><a name="git-push"></a>Push の動き</figcaption>
+</figure>
+</details>
+
+<h3><a name="join"></a>別の枝の変更を取り込む</h3>
+
+<details>
+<summary><a name="merge"></a><strong>Merge</strong><span>別の枝の変更を合流させる</span></summary>
+<p>マージとは、別のブランチの変更を、今いるブランチに取り込む操作です。</p>
+<p>共通の C0 から、feature/star の C1 では星を金色に、main の C2 では空を夜に変えました。main でマージすると、両方の変更を受け継いだ C3 ができます。</p>
+<p>C3 の親は C2 と C1 の二つです。feature/star は C1 を指したまま残ります。</p>
+<figure>
+<figcaption><a name="git-merge"></a>Merge の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="cherry-pick"></a><strong>Cherry-pick</strong><span>一つの変更だけを取り込む</span></summary>
+<p>チェリーピックとは、選んだコミットで加わった変更を、作業中の枝に適用して新しいコミットを作る操作です。</p>
+<p>今度は feature/star で空を夜にした後、星を金色にしました。先端 C2 の変更だけを main に適用すると、昼の空に金の星が残ります。点線は変更の受け渡しを表します。合流はしていないため、C3 の親は C0 だけです。</p>
+<figure>
+<figcaption><a name="git-cherry-pick"></a>Cherry-pick の動き</figcaption>
+</figure>
+</details>
+
+<h3><a name="recovery"></a>作業を退避する・変更を戻す</h3>
+
+<details>
+<summary><a name="stash"></a><strong>Stash</strong><span>作業中の変更を一時退避する</span></summary>
+<p>スタッシュとは、コミット前の作業内容を手元に一時保管して、作業場所を空ける操作です。</p>
+<p>追跡中の Goal.cs を 3 点から 5 点に変えたところで別の作業が入りました。5 点への変更を <code>stash@{0}</code> に退避すると、作業中のファイルは 3 点に戻ります。main の先端は変わりません。</p>
+<p>未追跡のファイルも含める場合は <code>git stash push -u</code> を使います。</p>
+<figure>
+<figcaption><a name="git-stash"></a>Stash の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="pop"></a><strong>Pop</strong><span>一時退避した変更を戻す</span></summary>
+<p><code>git stash pop</code> は、退避した変更を現在の作業場所に適用し、成功したらその退避を一覧から外す操作です。</p>
+<p>最新の退避にある 5 点への変更を Goal.cs に戻します。競合した場合は退避が残ります。退避を残したまま適用したいときは <code>git stash apply</code> を使います。</p>
+<figure>
+<figcaption><a name="git-pop"></a>Pop の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="unstage"></a><strong>Unstage</strong><span>ファイルを残してステージから外す</span></summary>
+<p>アンステージとは、選んだ変更を次のコミットの対象から外す操作です。</p>
+<p>目標を 5 点にした Goal.cs をステージから外します。ステージの内容は直前の C0 と同じ 3 点に戻り、作業中のファイルには 5 点の変更が残ります。</p>
+<figure>
+<figcaption><a name="git-unstage"></a>Unstage の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="revert"></a><strong>Revert</strong><span>打ち消すコミットを追加する</span></summary>
+<p>リバートとは、過去のコミットによる変更を打ち消す新しいコミットを作る操作です。</p>
+<p>C1 で 3 点から 5 点にした目標を、C2 で 3 点に戻します。記録が一つ増え、元の C1 も履歴に残ります。</p>
+<figure>
+<figcaption><a name="git-revert"></a>Revert の動き</figcaption>
+</figure>
+</details>
+
+<p><a href="#Git-Recovery">競合したときや、共有した変更を取り消すときの手順を見る</a></p>
 
 <h2><a name="topic3"></a>ふだんの作業順</h2>
 
+<p>初回は <a href="https://www.sourcetreeapp.com/">SourceTree</a> と <a href="https://github.com/signup">GitHub アカウント</a> を用意し、<a href="#Team-Setup">実装を始めるまで</a>に沿って起動まで確認します。</p>
+
 <p>Commit した変更は、まだ自分の PC にあります。<br>
-<img src="diagrams/git-transfer.png" width="1280" height="600" alt="自分の PC で Commit し、Push で GitHub に送り、相手が Pull で取り込む。" /></p>
+<img src="diagrams/git-transfer.png" width="1280" height="600" alt="自分の PC で Commit し、Push で GitHub に送り、相手が Pull で取り込む。"></p>
 
 <ol>
 <li>Issue で作業の目的を決めます。</li>
-<li>チームの既定ブランチを Pull し、<code>feature/player-jump</code> や <code>fix/title-freeze</code> など、目的ごとの作業ブランチを作ります。</li>
+<li>チームの既定ブランチを Pull し、<code>feature/player-jump</code> や <code>feature/title</code> など、目的ごとの作業ブランチを作ります。</li>
 <li>Unity で変更し、動作を確認します。</li>
 <li><mark title="変更前と変更後を比べたときの違いです。">差分</mark>を見て、関係するファイルだけを Commit します。<br>
 メッセージは「プレイヤーに二段ジャンプを追加」のように具体的にします。</li>

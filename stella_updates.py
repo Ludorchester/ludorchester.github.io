@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 from urllib import error, request
+from catalog import ROUTES
 
 ROOT = Path(__file__).resolve().parent
 SITE = 'https://ludorchester.github.io/'
@@ -17,7 +18,7 @@ FEED = ROOT / 'docs/updates.js'
 def load_updates():
     items = json.loads((ROOT / 'updates.json').read_text(encoding='utf8'))
     targets = {row[0] for row in json.loads((ROOT / 'articles.json').read_text(encoding='utf8'))}
-    targets.update(['Home', 'all', 'updates', 'editor', *(f's{i}' for i in range(9))])
+    targets.update(['Home', 'all', 'updates', 'editor', *ROUTES])
     seen = set()
     previous = datetime.date.max
     for item in items:

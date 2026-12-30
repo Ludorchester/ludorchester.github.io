@@ -349,3 +349,72 @@ body.A {
 }
 .A.still .index-light { display:none }
 @media(prefers-reduced-motion:reduce) { .index-light { display:none } }
+
+/* Reusable child guides, topic lists and direct links to lessons. */
+.subguides,.operation-index,.lookup-hits { container-type:inline-size }
+.subguides {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr));
+ gap:12px;margin-block:18px 10px
+}
+.subguide {
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+ border:1px solid color-mix(in srgb,var(--tone) 24%,transparent);border-radius:17px;
+ padding:18px 16px;min-height:102px;overflow-wrap:anywhere;
+ background:radial-gradient(ellipse at left top,color-mix(in srgb,var(--tone) 8%,transparent),transparent 75%),#101623;
+ transition:background-color .2s,border-color .2s
+}
+.subguide>svg:first-child {display:block;width:40px;fill:none;stroke:var(--tone);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.subguide strong,.subguide small{display:block}
+.subguide strong {color:#f4f6ff;font:600 18px/1.45 var(--ui)}
+.subguide small {margin-top:3px;font:400 14px/1.65 var(--ui);color:#c1cce1}
+.subguide .ic,.parent-guide .ic {color:var(--tone);width:18px}
+.parent-guide {display:inline-flex;min-height:44px;align-items:center;gap:10px;font-size:15px}
+#subject-pages .subject {border-bottom:1px solid var(--edge-soft)}
+#subject-pages .subject summary {min-height:58px;padding-block:13px;border-radius:10px}
+#subject-pages .subject .page-row {margin-inline-start:30px}
+#subject-pages .subject .page-row:last-child {border-bottom:0}
+#subject-pages .subject[open] summary {background:#9dc1ff0b}
+#subject-pages .subject summary b {font-weight:550}
+.operation-menu,.operation-index{
+ --tone:#76ddc7;border-radius:16px;overflow:hidden;border:1px solid #adccf32a;background:#111928bd
+}
+.operation-menu {margin-top:16px}
+.operation-menu summary {list-style:none;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 18px;color:#eff7ff;font-weight:550}
+.operation-menu summary::-webkit-details-marker{display:none}
+.operation-menu summary .ic {color:var(--tone);width:18px}
+.operation-menu summary .ic:last-child {margin-left:auto}
+.operation-menu[open] summary .ic:last-child {transform:rotate(90deg)}
+.operation-menu .operation-index {border:0;border-radius:0;border-top:1px solid var(--rim)}
+.operation-index>div {display:grid;grid-template-columns:8.3em minmax(0,1fr);align-items:center;gap:10px;padding:13px 18px}
+.operation-index>div+div {border-top:1px solid #adccf31a}
+.operation-index strong {font-size:15px;font-weight:500;color:#ced7e4}
+.operation-index>div>div,.lookup-hits>div {display:flex;flex-wrap:wrap;gap:8px}
+.lookup-hits h2 {font:600 16px/1.6 var(--ui);margin-block:16px 10px}
+.lookup-hits {--tone:#76ddc7;margin-bottom:20px}
+.operation {
+ display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 9px;overflow-wrap:anywhere;
+ padding:8px 13px;min-height:44px;border:1px solid #adccf32a;border-radius:11px;
+ background:#a1bde30a;font:500 14px/1.4 var(--ui);color:#d5deea;
+ transition:background-color .2s,border-color .2s
+}
+.operation b {font-weight:600;color:var(--tone);font-size:15px}
+.subguide:is(:hover,:focus-visible),.operation:is(:hover,:focus-visible),.operation-menu summary:hover {
+ border-color:var(--tone);background-color:#243247
+}
+@container (max-width:680px) {
+ .operation-index>div {grid-template-columns:minmax(0,1fr);gap:7px;padding:12px}
+ .operation-index>div>div,.lookup-hits>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr))}
+ .operation {display:grid;align-content:center;padding:9px 11px;font-size:13px}
+}
+@media (max-width:600px){
+ .subguides {gap:8px;margin-top:12px}
+ .subguide {padding:13px 14px;min-height:85px;gap:10px}
+ .subguide>svg:first-child {width:32px}
+ .subguide strong {font-size:17px}
+ .subguide small {font-size:13px}
+ #subject-pages .subject .page-row {margin-inline-start:12px}
+ #subject-pages .subject summary{padding:12px 4px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .operation,.subguide {transition:none}
+}

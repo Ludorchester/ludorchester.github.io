@@ -3,6 +3,9 @@
 !README.md
 !build.py
 !articles.json
+!catalog.json
+!catalog.py
+!test_catalog.py
 !articles/
 !articles/*.html
 !docs/

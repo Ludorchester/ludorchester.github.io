@@ -27,16 +27,63 @@
 
 <h2>2　自分の作業場所で一行だけ変える</h2>
 
-<p>SourceTree で未<mark title="選んだ変更を履歴に記録する操作です。">コミット</mark>の変更がないことを確認し、チーム指定の統合先をチェックアウトして Pull します。<br>
-<mark title="ほかの人の作業と分けて変更を進めるための履歴の枝です。">ブランチ</mark>作成で、例として docs/jump-key を入力します。</p>
+<p>SourceTree で未コミットの変更がないことを確認し、指定の統合先（この例では <code>main</code>）に切り替えて Pull します。「ブランチ」で <code>feature/jump</code> を作り、作成した枝に切り替えます。</p>
 
-<p>現在の枝名を確認して README.md の操作欄に「Space でジャンプ」を一行追加し、保存します。<br>
-ファイルステータスで <mark title="変更前と変更後で異なる部分です。">差分</mark> を開き、追加一行だけなら README.md だけを<mark title="次のコミットに含める変更を選ぶ操作です。">ステージ</mark>します。</p>
+<details>
+<summary><a name="pull"></a><strong>Pull</strong><span>作業の起点を最新にする</span></summary>
+<p>Pull は共有先で進んだ履歴を手元の枝に取り込む操作です。まず更新を取得し、次に手元の main を進めます。ここでは仲間が目標点を変えた場合を例にします。</p>
+<figure>
+<figcaption><a name="git-pull"></a>Pull の動き</figcaption>
+</figure>
+</details>
 
-<h2>3　確認方法まで届ける</h2>
+<details>
+<summary><a name="branch"></a><strong>Branch</strong><span>一行だけ試す場所を作る</span></summary>
+<p>Branch は同じコミットを指す新しい名前を作る操作です。この図の C0 は作業開始時点の main です。作成だけでは作業場所は変わりません。</p>
+<figure>
+<figcaption><a name="git-pr-branch"></a>Branch の動き</figcaption>
+</figure>
+</details>
 
-<p>「操作説明にジャンプキーを追記」でコミットし、<mark title="手元のコミットを共有先に送る操作です。">Push</mark> で作業用の枝だけを選びます。<br>
-GitHub の Pull requests → New pull request で base を指定の統合先、compare を docs/jump-key にします。</p>
+<details>
+<summary><a name="switch"></a><strong>Switch</strong><span>作業する枝に移る</span></summary>
+<p>Switch は現在の作業場所（HEAD）を切り替える操作です。今回は二つの枝が同じ C0 から始まるので、ファイルの内容は変わりません。SourceTree で作成時に切り替え済みなら、枝名だけ確認します。</p>
+<figure>
+<figcaption><a name="git-pr-switch"></a>Switch の動き</figcaption>
+</figure>
+</details>
+
+<p>現在の枝が <code>feature/jump</code> になったら、README.md の操作欄に「Space でジャンプ」を一行追加し、保存します。ファイルステータスで差分を開き、追加した一行だけが見えるか確認します。</p>
+
+<details>
+<summary><a name="add"></a><strong>Add</strong><span>README.md だけをステージする</span></summary>
+<p>ステージとは、次の記録に入れる内容を選ぶことです。README.md だけを選びます。この時点では履歴も GitHub も変わりません。</p>
+<figure>
+<figcaption><a name="git-pr-add"></a>Add の動き</figcaption>
+</figure>
+</details>
+
+<h2><a name="share"></a>3　確認方法まで届ける</h2>
+
+<p>「操作説明にジャンプキーを追記」でコミットし、Push で <code>feature/jump</code> だけを選びます。</p>
+
+<details>
+<summary><a name="commit"></a><strong>Commit</strong><span>手元に一行の変更を残す</span></summary>
+<p>コミットとは、ステージした内容を手元の履歴に記録する操作です。新しい C1 を開くと README.md に追加した一行が見えます。</p>
+<figure>
+<figcaption><a name="git-pr-commit"></a>Commit の動き</figcaption>
+</figure>
+</details>
+
+<details>
+<summary><a name="push"></a><strong>Push</strong><span>自分の枝を GitHub に送る</span></summary>
+<p>プッシュとは手元の履歴を共有先に送る操作です。最初の Push で GitHub にも feature/jump ができます。ここでは main の内容は変わりません。</p>
+<figure>
+<figcaption><a name="git-pr-push"></a>Push の動き</figcaption>
+</figure>
+</details>
+
+<p>GitHub の Pull requests → New pull request で base を指定の統合先、compare を <code>feature/jump</code> にします。PR は変更を取り込んでもらうための依頼です。</p>
 
 <p>Files changed 相当の比較表示で対象が一つか確認します。<br>
 本文例は「操作欄に Space を追記。<br>
@@ -48,5 +95,13 @@ README のプレビューで表示を確認。<br>
 修正依頼には同じ枝へ追加コミットして Push します。<br>
 別のファイルが混じったら提出を止め、比較先と差分を見直します。<br>
 取り込みはチームの担当者に任せます。</p>
+
+<details>
+<summary><a name="merge"></a><strong>Merge</strong><span>確認された変更が main に入る</span></summary>
+<p>マージは別の枝の変更を取り込む操作です。あなたの C1 でジャンプの説明が増え、レビュー中に main の C2 で別の人が移動の説明を直したとします。担当者がマージコミットを作る方式で取り込むと、C3 に両方の説明が残ります。</p>
+<figure>
+<figcaption><a name="git-pr-merge"></a>Merge の動き</figcaption>
+</figure>
+</details>
 
 <p>次に試す　<a href="#Team-Playtest-Checklist">ゲームの変更を報告する</a>　／　<a href="#Home">ホームに戻る</a></p>

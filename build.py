@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote
 from html import unescape
 from stella_updates import build_updates
+from catalog import SECTIONS, ROUTES, build_catalog
 
 root = Path(__file__).resolve().parent
 site = root / "docs"
@@ -15,9 +16,11 @@ entries = {}
 anchors = {}
 targets = []
 images = set()
-demo_ids = {"commit", "branch", "revert", "coroutine", "vector", "diagonal",
-            "physics", "door", "camera", "anchor", "state", "score"}
-sections = ["common", "design", "engineering", "art", "sound", "projects", "planning", "tools", "scenario"]
+demo_ids = {"git-flow", "commit", "branch", "revert", "coroutine", "vector", "diagonal",
+            "physics", "door", "camera", "anchor", "state", "score",
+            "git-pr-branch", "git-pr-switch", "git-pr-add", "git-pr-commit", "git-pr-push", "git-pr-merge",
+            "git-pull", "git-fetch", "git-clone", "git-branch", "git-switch", "git-add", "git-commit",
+            "git-push", "git-merge", "git-cherry-pick", "git-stash", "git-pop", "git-unstage", "git-revert"}
 
 # Each searchable name should lead to one destination.
 title_owners = {}
@@ -35,7 +38,7 @@ for slug, label, section in pages:
             raise ValueError(f'Empty or duplicate title: {name} ({owner}, {slug})')
     body = source[title.end():].strip()
     anchors[slug] = set(re.findall(r'<a name="([^"]+)"', body))
-    entries[slug] = dict(title=unescape(title[1]), label=label, cat=sections.index(section), body=body)
+    entries[slug] = dict(title=unescape(title[1]), label=label, cat=SECTIONS.index(section), body=body)
     for href in re.findall(r'href="([^"]+)"', body):
         if href.startswith("#"):
             targets.append((slug, href[1:]))
@@ -45,6 +48,7 @@ for slug, label, section in pages:
         elif not href.startswith("https://"):
             raise ValueError((slug, href))
     demos = re.findall(r'<figure data-motion="([^"]+)">', body)
+    demos.extend(re.findall(r'<figure>\s*<figcaption><a name="(git-[^"]+)"', body))
     if len(demos) != len(set(demos)) or not set(demos) <= demo_ids:
         raise ValueError(f"Duplicate or unknown demonstration in {slug}: {demos}")
     for image in re.findall(r'<img src="([^"]+)"', body):
@@ -58,11 +62,12 @@ if unlisted:
 
 for slug, target in targets:
     key, _, part = target.partition("/")
-    if key not in entries and key != "Home" and not re.fullmatch(r"s[0-8]", key):
+    if key not in entries and key != "Home" and key not in ROUTES:
         raise ValueError(f"articles/{slug}.html のリンク先が見つかりません: #{target}")
-    if part and unquote(part) not in anchors[key]:
+    if part and unquote(part) not in anchors.get(key, set()):
         raise ValueError(f"articles/{slug}.html のリンク先が見つかりません: #{target}")
 
+(site / "sections.js").write_bytes(build_catalog(entries, anchors))
 build_updates()
 data = json.dumps(entries, ensure_ascii=False, indent=1)
 (site / "library.js").write_bytes(("const library=" + data + ";\n").encode())
@@ -80,7 +85,7 @@ html = re.sub(r'((?:href|src)=")([\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"', versi
 index.write_bytes(html.encode())
 # Keep the editor shell and controls in sync after a cached visit.
 editor = site / "editor" / "index.html"
-html = re.sub(r'((?:href|src)=")((?:editor|nebula|\.\./(?:sky|transitions|stella))\.(?:css|js)|star-(?:core|orbit)\.svg)(?:\?v=[0-9a-f]+)?"',
+html = re.sub(r'((?:href|src)=")((?:editor|nebula|\.\./(?:sky|transitions|stella|sections))\.(?:css|js)|star-(?:core|orbit)\.svg)(?:\?v=[0-9a-f]+)?"',
               lambda match: version_asset(match, editor.parent), editor.read_text(encoding="utf8"))
 editor.write_bytes(html.encode())
 print(len(entries), "articles,", len(targets), "internal links,", len(images), "images")

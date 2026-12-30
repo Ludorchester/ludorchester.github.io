@@ -14,11 +14,11 @@ jobs:
           persist-credentials: false
       - name: 記事・分類・リンク・画像を確認
         run: python3 -B build.py
-      - name: 更新通知のテスト
-        run: python3 -B -m unittest test_stella_updates
+      - name: 分類・操作索引と更新通知のテスト
+        run: python3 -B -m unittest test_catalog test_stella_updates
       - name: 公開用データの更新漏れを確認
         run: |
-          if ! git diff --quiet -- docs/library.js docs/updates.js docs/index.html; then
+          if ! git diff --quiet -- docs/library.js docs/sections.js docs/updates.js docs/index.html docs/editor/index.html; then
             echo '::error::公開用データの更新が必要です。編集者はこのまま担当者に確認を依頼してください。'
             echo '公開担当者は変更ブランチで `python -B build.py` を実行し、生成された docs の差分を同じ PR に追加してください。' >> "$GITHUB_STEP_SUMMARY"
             exit 1

@@ -1,7 +1,8 @@
 // 星の索引 — initialise once the reader has loaded the Wiki and its section data.
 window.stellaIndex = function () {
   const feedback = document.getElementById('fb-open')
-  const order = [...new Set([...roles, ...shared, ...sections.keys()])].filter(i=>sections[i])
+  const order = homeOrder
+  const searchOrder = order.flatMap(i=>[i,...childSections(i)])
 
   function randomSource(seed) {
     return () => {
@@ -201,26 +202,18 @@ window.stellaIndex = function () {
   const catalog = buildCatalog()
   let selected, termFilter = '', detailOpen = false
   function buildCatalog() {
-    const entries = sections.map((section,i) => {
-      // New subjects may arrive before they have their own emblem or guided route.
-      symbols[i] ??= symbols[0]
-      paths[i] ??= []
-      colors[i] ||= '#e5c992'
-      descriptions[i] ||= ''
-      en[i] ||= ''
-      goals[i] ||= descriptions[i] || groups[i]
-      return {articles:[], terms:[section.name, en[i], section.id, descriptions[i]].map(compact)}
-    })
-    for (const record of records) {
-      const item = entries[record.cat]
-      if (item) item.articles.push(record.k)
-    }
-    return entries
+    return sections.map((section,i)=>({
+      articles:category(i),
+      terms:[section.name,en[i],section.id,descriptions[i],...(section.aliases||[])].map(compact)
+    }))
   }
-  function matching(query) {
+  function matching(query,allGuides=false) {
     const words = queryTerms(query)
     if (!words.length) return order
-    return order.filter(i => words.every(w=>catalog[i].terms.some(key=>key.includes(w))))
+    return (allGuides?searchOrder:order).filter(i => {
+      const terms=allGuides?catalog[i].terms:[...catalog[i].terms,...childSections(i).flatMap(j=>catalog[j].terms),...shortcuts.filter(x=>x.i===i).flatMap(x=>x.terms)]
+      return words.every(w=>terms.some(key=>key.includes(w)))
+    })
   }
   function pinLabel(i) {
     const text = isPinned(i) ? 'の固定を解除' : 'を先頭に固定'
@@ -244,7 +237,7 @@ window.stellaIndex = function () {
       picker = document.createElement('select')
       picker.setAttribute('aria-label','記事を分野で絞り込む')
       picker.add(new Option('すべての分野','-1'))
-      for (const i of order) picker.add(new Option(groups[i],i))
+      for (const i of searchOrder) picker.add(new Option(groups[i],i))
       picker.onchange = () => {
         filter = Number(picker.value)
         sync()
@@ -253,18 +246,19 @@ window.stellaIndex = function () {
     }
     picker.value = String(filter)
     const input = $('input[type=search]',root)
-    input.placeholder = '分野名・記事タイトルを検索'
+    input.placeholder = '分野・記事・操作名を検索'
     input.setAttribute('aria-label',input.placeholder)
     if (!q.trim() || filter !== -1) return
-    const hits = matching(q)
+    const hits = matching(q,true)
     if (!hits.length) return
     const matches = $('.matches',root)
     const rows = hits.map(i=>link('s'+i, icon(i)+'<span>'+matchedTitle(groups[i])+'</span>'+ic('right'))).join('')
-    if (!$('.row',matches)) {
-      const related = hits.flatMap(i => catalog[i].articles)
+    if (!$('.row,.lookup-hits',matches)) {
+      const related = [...new Set(hits.flatMap(i => catalog[i].articles))]
       matches.innerHTML = related.length ? list('分野の記事',related) : ''
     }
-    matches.insertAdjacentHTML('afterbegin','<section class="topic-hits"><h2>分野</h2><div>'+rows+'</div></section>')
+    const direct = $('.lookup-hits',matches)
+    ;(direct||matches).insertAdjacentHTML(direct?'afterend':'afterbegin','<section class="topic-hits"><h2>分野</h2><div>'+rows+'</div></section>')
   }
   function indexSubject(i) {
     return '<div class="index-item" data-subject="'+i+'" style="--tone:'+colors[i]+'">'+
@@ -277,16 +271,20 @@ window.stellaIndex = function () {
     const pages = $('#subject-pages')
     pages.style.setProperty('--tone',colors[i])
     const list = catalog[i].articles
-    const rows = list.length ? list.map((key,n)=> {
+    const rowFor = (key,n)=> {
       const item = library[key]
       const desc = item.label===item.title ? '' : '<p>'+esc(item.title)+'</p>'
       return '<div class="page-row">'+link(key,'<small>'+num(n+1)+'</small><div><h3>'+esc(item.label)+'</h3>'+desc+'</div>')+saveBtn(key)+'</div>'
-    }) : steps(i).map(([slug,title,note],n)=>
+    }
+    const sets = list.length>8 ? topicSets(i) : []
+    const rows = sets.length ? sets.map(([label,items])=>
+      '<details class="subject"><summary>'+ic('right')+'<b>'+esc(label)+'</b><span>'+items.length+' 記事</span></summary>'+
+      items.map(rowFor).join('')+'</details>') : list.length ? list.map(rowFor) : steps(i).map(([slug,title,note],n)=>
       '<div class="page-row">'+link(guideUrl(i,slug),'<small>'+num(n+1)+'</small><div><h3>'+esc(title)+'</h3><p>'+esc(note)+'</p></div>'+ic('right'))+'</div>')
     pages.innerHTML = '<button class="back-index">'+ic('back')+'分野一覧</button><div class="subject-card"><div><small>'+esc(en[i])+'</small>'+
       '<h2 aria-live="polite">'+esc(groups[i])+'</h2><p>'+esc(descriptions[i])+'</p>'+
-      link('s'+i,'分野ガイドを開く'+ic('arrow'))+'</div>'+seal(i)+'</div>'+
-      '<div class="pages-head"><strong>'+(list.length ? '記事一覧' : '参考記事')+'</strong><span>'+rows.length+' 件</span></div>'+rows.join('')
+      link('s'+i,'分野ガイドを開く'+ic('arrow'))+'</div>'+seal(i)+'</div>'+childCards(i)+operationIndex(i,true)+
+      '<div class="pages-head"><strong>'+(sets.length ? '目的別に探す' : list.length ? '記事一覧' : '参考記事')+'</strong><span>'+(list.length||rows.length)+' 件</span></div>'+rows.join('')
     $('.back-index',pages).onclick = e => indexPassage.afterBeat(e.currentTarget,()=>{
       clearSnapshot()
       detailOpen = false
@@ -301,7 +299,7 @@ window.stellaIndex = function () {
   function homeCatalog(main) {
     const field = $('.sky input',main)
     field.setAttribute('aria-haspopup','dialog')
-    field.setAttribute('aria-label','分野名・記事タイトルを検索')
+    field.setAttribute('aria-label','分野・記事・操作名を検索')
     const items = order.map(indexSubject).join('')
     const content = '<div class="index-layout"><div class="index-list">'+items+'</div><section id="subject-pages" tabindex="-1"></section></div>'
     main.insertAdjacentHTML('beforeend',
@@ -456,7 +454,7 @@ window.stellaIndex = function () {
     if (state?.stella?.index) history.replaceState({...state,stella:{...state.stella,index:null}},'')
   }
   function snapshot() {
-    return {selected,termFilter,detailOpen,list:$('.index-list').scrollTop,y:scrollY}
+    return {selected,termFilter,detailOpen,open:all('#subject-pages details').map(d=>d.open),list:$('.index-list').scrollTop,y:scrollY}
   }
   function setup() {
     trackSize?.disconnect()
@@ -469,6 +467,7 @@ window.stellaIndex = function () {
       detailOpen = !!prior?.detailOpen
       homeCatalog($('.front'))
       if (prior) {
+        all('#subject-pages details').forEach((d,j)=>d.open=!!prior.open?.[j])
         $('.index-list').scrollTop = prior.list
         scrollTo(0,prior.y)
       }

@@ -10,7 +10,7 @@ const clamp=(a,x,b)=>Math.max(a,Math.min(x,b))
 let userMotion=!document.body.classList.contains('still')
 try{userMotion=localStorage.getItem('StellaMotion')!=='off'}catch{}
 let w=0,h=0,px=1,starList=[],arcs=[],running=false,t=0,prev=0,raf=0,resizeFrame=0
-let lastPaint=-Infinity
+let lastPaint=-Infinity,resizeTimer
 let mouseX=0,mouseY=0,offsetX=0,offsetY=0
 function flare(c,x,y,r,intensity,cold=false){
  const color=cold?'164,199,255':'255,214,144'
@@ -34,7 +34,7 @@ function orbit(x,y,rx,ry,rotation,start,end,speed,phase,gold){
  if(gold){sky.setLineDash([1,6]);sky.beginPath();sky.ellipse(x,y,rx+10,ry+10,rotation,start,end);sky.strokeStyle='rgba(238,210,158,.36)';sky.stroke();sky.setLineDash([])}
 }
 function setup(){
- const W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,1.8)
+ const W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,1.8,Math.sqrt(4000000/Math.max(1,W*H)))
  if(w===W&&h===H&&px===D)return
  w=W;h=H;px=D
  for(const c of [sky,ctx]){c.canvas.width=Math.round(w*px);c.canvas.height=Math.round(h*px);c.setTransform(px,0,0,px,0,0)}
@@ -107,7 +107,7 @@ function draw(){
 function tick(now){
  if(!running)return
  // Limit background repainting independently of the editor's CSS effects.
- if(orrery && now-lastPaint<33){raf=requestAnimationFrame(tick);return}
+ if(now-lastPaint<1000/30-1){raf=requestAnimationFrame(tick);return}
  lastPaint=now
  const dt=prev?Math.min(now-prev,50):0
  prev=now
@@ -167,7 +167,13 @@ document.addEventListener('visibilitychange',updateMotion)
 if(orrery)document.addEventListener('previewchange',updateMotion)
 media.addEventListener('change',updateMotion)
 addEventListener('scroll',progress,{passive:true})
-addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{setup();progress()})})
+addEventListener('resize',()=>{
+ clearTimeout(resizeTimer)
+ resizeTimer=setTimeout(()=>{
+  cancelAnimationFrame(resizeFrame)
+  resizeFrame=requestAnimationFrame(()=>{setup();progress()})
+ },100)
+})
 if(readerParallax){
  document.documentElement.addEventListener('pointerleave',()=>{mouseX=mouseY=0})
  addEventListener('pointermove',e=>{

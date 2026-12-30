@@ -51,7 +51,7 @@
   ],
   [
     "Git-Recovery",
-    "Git の競合を解消する",
+    "Git の退避・取り消しと競合の解消",
     "common"
   ],
   [
@@ -182,6 +182,11 @@
   [
     "Team-Scene-Prefab-Workflow",
     "Unity の共同編集で競合を防ぐ",
+    "engineering"
+  ],
+  [
+    "Unreal-First",
+    "Unreal Engine の最初のプロジェクト",
     "engineering"
   ],
   [

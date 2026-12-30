@@ -6,6 +6,11 @@ function orbitBadge(i){
 }
 function dressArticle(art,k){
  const item=library[k],i=item.cat,via=guideNav(k),back=via?.i??i
+ // A named figure doubles as a link directly to the illustrated example.
+ for(const a of all('figure > figcaption > a[name^="git-"]',art)){
+  const kind=a.name==='git-flow'?'gitflow':a.name
+  if(kind==='gitflow'||stellaGit.supports(kind))a.closest('figure').dataset.motion=kind
+ }
  const gloss=$('details',art)
  if(gloss&&$('summary',gloss)?.textContent.includes('用語の意味を確認')){
   gloss.classList.add('lexicon')
@@ -52,7 +57,7 @@ function dressArticle(art,k){
   if(heading)(heading.querySelector(':scope > .chapter + span')||heading).insertAdjacentHTML('afterbegin','<small class="step-label">'+esc(label)+'</small>')
  }
  const next=via?via.next:nextLink?link(nextLink.getAttribute('href').slice(1),'次に試す　'+esc(nextLink.textContent)+ic('arrow')):''
- const footer=origin?resumeControl(origin):link('s'+back,ic('back')+(via?'学ぶ順番に戻る':'記事一覧'))+next
+ const footer=origin?resumeControl(origin):link('s'+back,ic('back')+(via?'分野ガイドに戻る':'記事一覧'))+next
  const sectionNav='<div class="readbar">'+link('s'+back,ic('back')+groups[back])+'<div class="reader-tools"><button data-size="-1" title="文字を小さく">A−</button><button data-size="1" title="文字を大きく">A＋</button>'+saveBtn(k)+'</div></div>'
  const articleTitle=esc(item.title).split(/　|(?<=[ぁ-龠]) (?=[ぁ-龠])/u).map(t=>'<span>'+t+'</span>').join('<wbr><span class="subtitle-gap"> </span>')
  const entryLabel=via?.label||item.label
@@ -73,7 +78,7 @@ function dressArticle(art,k){
      <a href="${editUrl}" target="_blank" rel="noopener noreferrer">GitHub でこの記事を編集 ↗</a>
    </details>
  </div>`
- return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article>'+art.innerHTML+'</article>'+contribution+'<div class="next">'+footer+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'
+ return sectionNav+banner+mobile+'<div class="reading"><div class="column"><article></article>'+contribution+'<div class="next">'+footer+'</div></div>'+(toc?'<aside class="toc"><small>'+heading+'</small><nav>'+toc+'</nav><button data-up="1">先頭に戻る <span>↑</span></button></aside>':'')+'</div>'
 }
 function paintLine(line){
  const re=/(\/\/.*|\$?@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\])*"|'.'|\b\d+(?:\.\d+)?[fF]?\b|[A-Za-z_]\w*)/g
@@ -103,15 +108,16 @@ function decorateCode(el){
  if(innerWidth<=650){wrap.classList.add('wrapped');$('[data-fold]',wrap).setAttribute('aria-pressed','true')}
 }
 function bindReading(){
- let last=-1,scheduled=false
+ let last=-1,scheduled=false,heads=[]
  function update(){
   scheduled=false
-  const heads=all('article h2,article h3')
   if(!heads.length)return
   const threshold=$('header').offsetHeight+($('.excerpt')?.offsetHeight?84:56)
   let index=0
   for(let i=0;i<heads.length;i++){
-   if(heads[i].getClientRects().length&&heads[i].getBoundingClientRect().top<=threshold)index=i
+   const box=heads[i].getBoundingClientRect()
+   if(box.top>threshold)break
+   if(box.height)index=i
   }
   if(scrollY>50&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)index=heads.length-1
   if(index===last)return
@@ -127,7 +133,7 @@ function bindReading(){
   }
  }
  const schedule=()=>{if(!scheduled&&$('article')){scheduled=true;requestAnimationFrame(update)}}
- document.addEventListener('pageready',()=>{last=-1;schedule()})
+ document.addEventListener('pageready',()=>{last=-1;heads=all('article h2,article h3');schedule()})
  addEventListener('scroll',schedule,{passive:true})
  addEventListener('resize',schedule)
  document.addEventListener('toggle',schedule,true)

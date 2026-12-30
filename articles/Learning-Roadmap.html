@@ -8,6 +8,7 @@
 
 <ul class="task-index">
 <li><a href="#Learning-Roadmap/common"><strong>共通</strong></a>素材の渡し方を決める</li>
+<li><a href="#Learning-Roadmap/git"><strong>Git</strong></a>一行の変更を記録して共有する</li>
 <li><a href="#Learning-Roadmap/planning"><strong>企画・進行管理</strong></a>次の試遊会の目標を決める</li>
 <li><a href="#Learning-Roadmap/design"><strong>ゲームデザイン</strong></a>遊び方が伝わるか試す</li>
 <li><a href="#Learning-Roadmap/scenario"><strong>シナリオ</strong></a>選択が伝わる一場面を書く</li>
@@ -38,6 +39,12 @@
 <p class="checkpoint"><strong>次へ進む目安</strong>　受け取る人が「どのファイルを、どこで使うか」を迷わず答えられます。</p>
 
 <p><mark title="ゲームを作り、動かして試せる開発ツールです。">Unity</mark> を使う作業では、<a href="#Unity-Editor">画面の基本操作</a>を先に試せます。</p>
+
+<h2><a name="git"></a>Git　一行の変更を共有する</h2>
+
+<p>初めてなら、<a href="#GitHub-SourceTree/workflow">ブランチの図</a>で、みんなの履歴から自分の作業を分ける場所を見つけます。次に、練習用のリポジトリで<a href="#Team-First-PR">操作説明を一行だけ変更して提出</a>します。</p>
+<p>ボタンの意味に迷ったら、<a href="#s9">Git の操作別ガイド</a>で図を一手ずつ進めましょう。別の変更が混ざったときは、<a href="#Git-Recovery/unstage">ステージから外す手順</a>で保存した内容を残せます。</p>
+<p class="checkpoint"><strong>確認</strong>　手元で記録した時点と、相手が GitHub で読める時点の違いを説明できます。</p>
 
 <h2><a name="planning"></a>企画・進行管理　次の試遊会の目標を決める</h2>
 
@@ -79,6 +86,8 @@
 <p>玉を動かしてコインを三枚拾うゲームを作ります。<br>
 すでにできる段階は飛ばして、最初に試したいところへ進みましょう。</p>
 
+<p>この課題では <a href="#s10">Unity</a> を使います。別のエンジンを試す場合は、<a href="#s11">Unreal Engine の練習</a>から始められます。</p>
+
 <p>左から順に、作るものと確認することを並べました。<br>
 <img src="diagrams/learning-roadmap.png" width="1280" height="600" alt="1 箱を置いて保存する。2 計算の結果を予想する。3 コインを一枚ずつ数える。4 三枚集めてクリアするゲームに仕上げる。" /></p>
 
@@ -89,10 +98,15 @@
 <p>お使いのパソコンに合わせて <a href="#Unity-Windows">Windows 版</a> または <a href="#Unity-macOS">macOS 版</a> を準備します。</p>
 </details>
 
+<p><strong>Git の準備</strong>　練習用の Unity プロジェクトを <a href="#GitHub-SourceTree/clone">Clone</a> します。すでに手元にある場合は未保存の変更がないか確かめ、<code>main</code> で <a href="#GitHub-SourceTree/pull">Pull</a> します。<br>
+<a href="#GitHub-SourceTree/branch">Branch</a> で <code>feature/coins</code> を作り、<a href="#GitHub-SourceTree/switch">Switch</a> でその枝に切り替えます。練習用の共有先がない場合は、まず図で手順を試せます。</p>
+
 <h3>1　箱を置く</h3>
 
 <p><a href="#Unity-Editor">画面の基本操作</a>を見ながら、Cube という箱を一つ置きます。<br>
 再生を止めた状態で箱を右に動かし、File → Save で今の場面（<mark title="ステージやタイトル画面など、ゲームの一場面を保存する単位です。">Scene</mark>）を保存します。</p>
+
+<p><strong>最初の記録</strong>　SourceTree で変更した Scene と、新しく作ったファイルに対応する <code>.meta</code> を確認します。<a href="#GitHub-SourceTree/add">ステージ</a>で今回の変更だけを選び、「箱を置く」と書いて<a href="#GitHub-SourceTree/commit">コミット</a>します。</p>
 
 <p class="checkpoint"><strong>次へ進む目安</strong>　保存した Scene を開き直して、箱が動かした場所に残っていれば成功です。</p>
 
@@ -113,6 +127,8 @@
 <summary>赤いエラーが出たとき</summary>
 <p><a href="#Unity-Errors">エラーの最初の一行</a>を読みます。</p>
 </details>
+
+<p><strong>差分を読む</strong>　数字を変えた行を SourceTree で探します。動きを確かめたら、箱の配置とは別のコミットにしておくと、後から計算の変更だけを追えます。</p>
 
 <h3>3　仕組みを作る（★3・★4）</h3>
 
@@ -140,6 +156,8 @@
 <li>コインを三枚集めると CLEAR が出て、玉の操作が止まります。</li>
 <li>再生を停止してもう一度始めると、コインが三枚に戻り、得点が 0 になります。</li>
 </ol>
+
+<p><strong>動くところを共有する</strong>　得点とクリア判定の変更を記録し、<a href="#GitHub-SourceTree/push">Push</a> で <code>feature/coins</code> を送ります。<a href="#Team-First-PR/share">PR の書き方</a>を参考に、上の三つの確認手順を本文に書きます。</p>
 
 <h3>完成後に速さを変える</h3>
 

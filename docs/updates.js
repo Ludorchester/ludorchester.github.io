@@ -1,5 +1,27 @@
 const updates=[
   {
+    "id": "git-operations-and-engine-guides",
+    "date": "2026-12-30",
+    "kind": "機能追加",
+    "title": "Git の14操作を動く図で。ゲームエンジニアの学習ガイドも更新しました",
+    "summary": "Fetch と Pull で、手元のファイルが変わるのはどちらでしょう？　新しい「Git」では、操作ごとの図を一手ずつ進めて比べられます。「プル」「ステージ」などの言葉で検索すると、説明を直接開けます。ゲームエンジニアの学習ロードマップには、変更を記録して共有する練習を加えました。Unity と Unreal Engine の記事もエンジン別に探せます。",
+    "links": [
+      {
+        "label": "Git の操作を図で見る",
+        "target": "s9"
+      },
+      {
+        "label": "ゲームエンジニアのガイド",
+        "target": "s2"
+      },
+      {
+        "label": "担当別の学習ロードマップ",
+        "target": "Learning-Roadmap"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "stella-star-passage",
     "date": "2026-12-27",
     "kind": "機能追加",
