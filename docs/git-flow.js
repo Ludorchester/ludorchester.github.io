@@ -9,9 +9,9 @@ function stellaGitFlow(svg,kind,short){
  // The PR exercise starts on the C1 received by its preceding Pull.
  const keyOf=i=>'C'+(pr?i+1:i)
  const beforeEdit=pr?null:3, edit=pr?'Space':5
- const ink='#edf3ff', muted='#aebed7', edge='#394b68', base='#101928'
+ const ink='#edf3ff', muted='#aebed7', edge='#526889', base='#0c1626'
  const sky='#86c7ff', sea='#74e1ca', gold='#ffda90', violet='#c1a6ff'
- const panel='#151f31', ns='http://www.w3.org/2000/svg'
+ const panel='#142239', ns='http://www.w3.org/2000/svg'
  const updates=[]
  const clamp=n=>Math.min(1,Math.max(0,n))
  const smooth=n=>n*n*(3-2*n)
@@ -76,7 +76,7 @@ function stellaGitFlow(svg,kind,short){
  function zone(y,remote=false,center=false){
   const color=remote?sea:sky
   if(y){
-   box(fields,0,0,W,y,0,'#122e344d')
+   box(fields,0,0,W,y,0,'#11313380')
    line(fields,'M0 '+y+'H'+W,'#43526a',1,{'stroke-dasharray':'4 5'})
   }
   const tiny=center&&R-L<194
@@ -99,22 +99,21 @@ function stellaGitFlow(svg,kind,short){
   box(g,-w/2,-13,w,26,8,base,c,{'stroke-opacity':.55})
   box(g,-w/2,-13,w,26,8,c,'none',{opacity:.095})
   icon(g,-w/2+13,0,'branch',c,15)
-  text(g,9,0,name,c,small?12:13,'middle',true)
+  text(g,9,0,name,c,small?13:14,'middle',true)
   line(g,'M-4 '+mid*13+'l4 '+mid*5+' 4 '+(-5*mid),c,1,{fill:c})
   return g
  }
  function token(root,x,y,name,value,color,options={}){
   const g=group(root,x,y,options)
   const w=value===undefined?52:pr?96:87
-  box(g,-w/2,-17,w,34,17,base,color,{'stroke-width':1.5})
-  box(g,-w/2+1,-16,w-2,32,16,color,'none',{opacity:.08})
+  box(g,-w/2,-17,w,34,7,base,color,{'stroke-width':1.5})
+  box(g,-w/2+1,-16,w-2,32,6,color,'none',{opacity:.11})
   text(g,value===undefined?0:-22,0,name,ink,14,'middle',true)
   if(value!==undefined){
    line(g,'M-5 -8V8',color,1,{'stroke-opacity':.38})
    if(pr)text(g,20,0,value??'—',value?sea:muted,12,'middle',true)
    else{
-    icon(g,9,0,'star',gold,14,true)
-    text(g,26,0,value,gold,15,'middle',true)
+    text(g,18,0,value+' 点',gold,15)
    }
   }
   return g
@@ -131,8 +130,7 @@ function stellaGitFlow(svg,kind,short){
   box(g,-31,-14,62,28,9,'#152238',tone,{'stroke-opacity':.45})
   if(pr)text(g,0,0,value??'—',value?sea:muted,14,'middle',true)
   else{
-   icon(g,-10,0,'star',gold,15,true)
-   text(g,10,0,value,gold,15,'middle',true)
+   text(g,0,0,value+' 点',gold,16)
   }
   return g
  }
@@ -155,10 +153,11 @@ function stellaGitFlow(svg,kind,short){
    return row
   }
   if(!pr){
-   const step=small?15:20
+   const step=small?Math.min(15,(W-198)/(max-1)):20
    for(let i=0;i<max;i++){
     const x=W-78-(max-1-i)*step
     const first=i<before,last=when==null?first:i<after
+    if(step<10)continue
     if(before!=null)icon(g,x,0,'star',first&&last?gold:'#61718a',step-2,first&&last)
     if(first===last&&before!=null)continue
     const star=group(g,x,0)
@@ -182,7 +181,8 @@ function stellaGitFlow(svg,kind,short){
  function tray(x,y,label,name,color,before,after,when){
   const w=Math.min(226,W*.5-18,R-L-12)
   const g=group(things,x,y,{'data-tray':name})
-  box(g,-w/2,-46,w,92,12,panel,'#3c4b62')
+  box(g,-w/2,-46,w,92,8,panel,color,{'stroke-opacity':.55})
+  line(g,'M'+(-w/2+8)+' 6h'+(w-16),color,1,{'stroke-opacity':.26})
   const gap=Math.min(w/2-11,Math.round(label.length*3.8)+8)
   const compact=w<119&&pr
   if(!compact)icon(g,-gap,23,name,color,16)
@@ -337,8 +337,7 @@ function stellaGitFlow(svg,kind,short){
    const value=i===1?5:3
    const node=token(things,u,y,'C'+i,compact?undefined:value,i===2?sea:i?gold:muted,{'data-key':'C'+i})
    if(compact){
-    icon(node,-9,33,'star',gold,13,true)
-    text(node,8,33,value,gold,13)
+    text(node,0,33,value+' 点',gold,14)
     height=236
    }
    if(i===2)on(node,3.11,3.47)
@@ -380,9 +379,9 @@ function stellaGitFlow(svg,kind,short){
   function scene(root,x,y,night,star){
    const g=group(root,x,y)
    if(!small)g.setAttribute('transform','translate('+x+' '+y+') scale(1.22)')
-   const color=pr?'#203252':night?'#223153':'#81c9ee'
+   const color=pr?'#203252':night?'#1d2d54':'#72b9e6'
    const half=pr&&star?(night?34:26):24
-   box(g,-half,-14,half*2,28,7,color,night?'#465582':'#acdeff')
+   box(g,-half,-14,half*2,28,5,color,night?'#465582':'#acdeff')
    if(pr){
     if(!night&&!star)icon(g,0,0,'file',muted,17)
     if(night)line(g,'M-7 0h14m-10-4-4 4 4 4m6-8 4 4-4 4',ink,1.5,{transform:'translate('+(star?-21:0)+' 0)'})
@@ -395,8 +394,9 @@ function stellaGitFlow(svg,kind,short){
      add(g,'circle',{cx:-14,cy:-4,r:4.5,fill:'#fff8d2'})
      line(g,'M-18 6h14m-11-3h7','#d8f6ff',2)
     }
-    icon(g,9,0,'star',star?gold:'#f3f5fc',17,true)
-    if(star)line(g,'M9 -8 11 -3 17 -2 13 2 14 8 9 5 4 8 5 2 1-2 7-3Z','#bd7729',1,{fill:'#ffce58'})
+    add(g,'path',{d:'M-23 9L-15 3L-9 9L-1 5L6 10L15 6L23 10Q23 14 19 14H-19Q-23 14 -23 9',fill:night?'#09182e':'#36749e'})
+    icon(g,9,-1,'star',star?gold:'#ffffff',17,true)
+    if(star)line(g,'M9 -9 11 -4 17 -3 13 1 14 7 9 4 4 7 5 1 1-3 7-4Z','#bd7729',1,{fill:'#ffce58'})
    }
    return g
   }

@@ -23,21 +23,53 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})
 document.addEventListener('click',e=>{
  if(e.target.closest('#motion,[data-find],article img')) pause()
 })
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',pause)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+reduced.addEventListener('change',pause)
 
+// Scene times refer to the same clock as the drawing and the slider.
+const scenes={
+ coroutine:[[0,'3'],[1,'2'],[2,'1'],[3,'GO']],
+ vector:[[0,'出発'],[1.6,'左へ'],[3,'奥へ'],[6,'合成']],
+ diagonal:[[0,'出発'],[2,'中間'],[4.6,'到着']],
+ door:[[0,'閉じた扉'],[.5,'0.5 秒'],[1,'1 秒']],
+ camera:[[0,'移動前'],[2.48,'途中'],[5.4,'移動後']]
+}
 function video(root,kind,state){
- const [duration,paint,defaultRate=1] = stellaScenes[kind]
- root.insertAdjacentHTML('beforeend',canvas+'<div class="motion-status"></div>')
- const art=find(root,'svg'), label=find(root,'.motion-status')
- return timeline(root,duration,state,t=>{
-  const [svg,caption]=paint(t)
-  art.innerHTML=svg
-  if(label.textContent!==caption) label.textContent=caption
- },defaultRate).read
+ const physics=kind==='physics'
+ const {duration,contact,exit,mount}=stellaScenes.physics
+ const [end,paint,rate=1]=physics?[duration,mount(root)]:stellaScenes[kind]
+ const stops=physics?[[0,'落下前'],[contact,'接触'],[duration,'通過後']]:scenes[kind]
+ let draw=paint
+ if(!physics){
+  root.insertAdjacentHTML('beforeend',canvas+'<div class="motion-status" role="status"></div>')
+  const art=find(root,'svg'), label=find(root,'.motion-status')
+  draw=t=>{
+   const [svg,caption]=paint(t)
+   art.innerHTML=svg
+   if(label.textContent!==caption)label.textContent=caption
+  }
+ }
+ const poses=stops.map(([t])=>t)
+ if(physics)poses.splice(2,0,exit)
+ if(poses.at(-1)!==end)poses.push(end)
+ const clock=timeline(root,end,state||{time:end},draw,rate,poses)
+ const controls=find(root,'.motion-buttons')
+ find(controls,'[data-action="reset"]').remove()
+ const steps=document.createElement('div')
+ steps.className='motion-steps'
+ steps.setAttribute('role','group')
+ steps.setAttribute('aria-label','場面を選ぶ')
+ for(const [i,[time,label]] of stops.entries()){
+  const key=i===0?'reset':i===stops.length-1?'end':physics?'contact':'step-'+i
+  steps.insertAdjacentHTML('beforeend',button(key,label))
+  steps.lastChild.onclick=()=>clock.seek(time)
+ }
+ controls.after(steps)
+ return clock.read
 }
 
 // A shared clock keeps Git and the other lessons mutually exclusive.
-function timeline(root,duration,state,paint,defaultRate=1){
+function timeline(root,duration,state,paint,defaultRate,poses){
  root.insertAdjacentHTML('beforeend',
   '<div class="motion-buttons">'+button('play','再生')+reset+
   '<input type="range" aria-label="再生位置" min="0" max="'+duration+'" step="0.01">'+
@@ -46,13 +78,13 @@ function timeline(root,duration,state,paint,defaultRate=1){
  const play=find(root,'[data-action="play"]')
  const bar=find(root,'input'), speed=find(root,'.motion-buttons select'), time=find(root,'.motion-clock')
  const initial=Math.min(duration,state?.time||0)
- let t=initial, frame=0, last=0
+ let t=initial, elapsed=initial, frame=0, last=0
  speed.value=String(state?.speed||defaultRate)
- const player={root,stop}
+ const player={root:root.closest('figure'),stop}
  function update(){
   paint(t)
   bar.value=String(t)
-  const stamp=(Math.floor(t*10)/10).toFixed(1)+' / '+duration.toFixed(1)+' 秒'
+  const stamp=t.toFixed(2)+' / '+duration.toFixed(2)+' 秒'
   if(time.textContent!==stamp){
    time.textContent=stamp
    bar.setAttribute('aria-valuetext',stamp)
@@ -60,7 +92,7 @@ function timeline(root,duration,state,paint,defaultRate=1){
  }
  function stop(){
   cancelAnimationFrame(frame)
-  observer.unobserve(root)
+  observer.unobserve(player.root)
   if(active===player) active=null
   play.textContent=t>=duration?'もう一度':t>0?'▶ 続き':'▶ 再生'
  }
@@ -68,18 +100,22 @@ function timeline(root,duration,state,paint,defaultRate=1){
   if(!root.isConnected || document.querySelector('dialog[open]')) return stop()
   const delta=Math.max(0,now-last)/1000
   last=now
-  t=Math.min(duration,t+delta*Number(speed.value))
-  update()
-  if(t>=duration) stop()
+  elapsed=Math.min(duration,elapsed+delta*Number(speed.value))
+  // With reduced motion, advance the picture, caption and clock together.
+  const stepped=reduced.matches||document.body.classList.contains('still')
+  const next=stepped?Math.max(t,poses.findLast(p=>p<=elapsed)):elapsed
+  if(next!==t){t=next;update()}
+  if(elapsed>=duration) stop()
   else frame=requestAnimationFrame(tick)
  }
  play.onclick=()=>{
   if(active===player) return stop()
   pause()
-  if(t>=duration) t=0
+  if(t>=duration){t=0;update()}
+  elapsed=t
   active=player
   play.textContent='一時停止'
-  observer.observe(root)
+  observer.observe(player.root)
   last=performance.now()
   frame=requestAnimationFrame(tick)
  }
@@ -91,6 +127,7 @@ function timeline(root,duration,state,paint,defaultRate=1){
  bar.oninput=()=>seek(Number(bar.value))
  find(root,'[data-action="reset"]').onclick=()=>seek(0)
  seek(initial)
+ if(initial===duration)play.textContent='▶ 再生'
  return {seek,stop,read:()=>({time:t,speed:Number(speed.value)})}
 }
 
@@ -115,11 +152,13 @@ function stateDemo(root,savedState){
  let phase=savedState?.phase||'Ready', score=savedState?.score||0
  root.insertAdjacentHTML('beforeend',
   '<div class="motion-flow"><span>Ready<br>開始前</span>→<span>Playing<br>プレイ中</span>→<span>Clear<br>クリア</span></div>'+
+  '<div class="motion-points" aria-hidden="true"><i></i><i></i><i></i></div>'+
   '<div class="motion-status" role="status"></div>'+
   '<div class="motion-buttons">'+button('enter','Enter')+button('space','Space')+reset+'</div>')
  const log=find(root,'.motion-status')
  function update(message){
   root.querySelectorAll('.motion-flow span').forEach(el=>el.classList.toggle('current',el.textContent.startsWith(phase)))
+  root.querySelectorAll('.motion-points i').forEach((point,i)=>point.classList.toggle('earned',i<score))
   log.textContent=phase+'　'+score+' 点　／　'+message
  }
  find(root,'[data-action="reset"]').onclick=()=>{
@@ -139,7 +178,7 @@ function stateDemo(root,savedState){
   if(score===3) phase='Clear'
   update(score===3?'もう一度 Space を押してみましょう。':'1 点追加。もう一度 Space を押しましょう。')
  }
- update(phase==='Ready'?'まず Space を押してください。':'Space を押してみましょう。')
+ update(phase==='Ready'?'まず Space を押してください。':phase==='Clear'?'終了後は得点が増えません。':'Space を押してみましょう。')
  return ()=>({phase,score})
 }
 
@@ -167,14 +206,20 @@ function scoreDemo(root,state){
  const lines=['if (amount &lt;= 0)','　continue;','score = Mathf.Min(\u200bscore + amount, target);','if (score == target)','　break;']
  root.insertAdjacentHTML('beforeend',
   '<div class="motion-trace"><div class="motion-values">'+values.map(n=>'<span>'+n+'</span>').join('')+
-  '<b></b></div><div class="motion-code">'+lines.map(s=>'<div>'+s+'</div>').join('')+'</div></div>'+
+  '<b></b></div><div class="motion-progress"><i></i></div><div class="motion-code">'+lines.map(s=>'<div>'+s+'</div>').join('')+'</div></div>'+
   '<div class="motion-status" role="status"></div><div class="motion-buttons">'+
   button('next','次の一手')+button('prev','前へ')+reset+'<span class="motion-clock"></span></div>')
  const next=find(root,'[data-action="next"]'), prev=find(root,'[data-action="prev"]')
  function show(n){
   index=Math.max(0,Math.min(n,steps.length-1))
   const s=steps[index]
-  root.querySelectorAll('.motion-values span').forEach((x,j)=>x.classList.toggle('current',s.i===j))
+  root.querySelectorAll('.motion-values span').forEach((x,j)=>{
+   x.classList.toggle('current',s.i===j)
+   x.classList.toggle('past',j<s.i&&values[j]>0)
+   x.classList.toggle('skipped',values[j]<=0&&(j<s.i||j===s.i&&s.line===1))
+   x.classList.toggle('unread',s.line===4&&j>s.i)
+  })
+  find(root,'.motion-progress i').style.width=(100*s.sum/target)+'%'
   root.querySelectorAll('.motion-code div').forEach((x,j)=>x.classList.toggle('current',s.line===j))
   find(root,'b').textContent='合計 '+s.sum+' / '+target
   find(root,'.motion-status').textContent='合計 '+s.sum+'　／　'+s.note
@@ -189,16 +234,32 @@ function scoreDemo(root,state){
  return ()=>({index})
 }
 
-function mount(previous={}){
+function mount(previous={},editor=null){
  pause()
  for(const read of Object.values(saved))read.dispose?.()
  saved={}
  const interactive={anchor:anchorDemo,score:scoreDemo,state:stateDemo}
- document.querySelectorAll('article figure[data-motion]').forEach(root=>{
+ const scope=editor||document
+ // A named Git figure doubles as a chapter link. Store only the anchor in the draft.
+ for(const a of scope.querySelectorAll('figure > figcaption > a[name^="git-"]')){
+  const kind=a.name==='git-flow'?'gitflow':a.name
+  if(kind==='gitflow'||stellaGit.supports(kind))a.closest('figure').dataset.motion=kind
+ }
+ scope.querySelectorAll('figure[data-motion]').forEach(root=>{
+  if(!find(root,'figcaption'))return
+  function player(){
+   const node=document.createElement('div')
+   node.className='motion-player'
+   node.contentEditable='false'
+   root.append(node)
+   return node
+  }
   const key=root.dataset.motion
+  const git=key.startsWith('git-')?stellaGit.supports(key):['gitflow','commit','branch','revert'].includes(key)
+  if(!git&&!Object.hasOwn(interactive,key)&&!Object.hasOwn(stellaScenes,key))return
   root.setAttribute('role','group')
   root.setAttribute('aria-label',find(root,'figcaption').textContent)
-  if(key.startsWith('git-')||['gitflow','commit','branch','revert'].includes(key)){
+  if(git){
    root.dataset.type='git'
    const group=root.closest('details')
    const attach=()=>{
@@ -207,7 +268,7 @@ function mount(previous={}){
      pending.delete(group)
      group.removeEventListener('toggle',attach)
     }
-    saved[key]=stellaGit(root,key,previous[key],timeline)
+    saved[key]=stellaGit(player(),key,previous[key],timeline)
    }
    if(group&&!group.open){
     // Closed examples need no SVG, player, or ResizeObserver until the first visit.
@@ -219,11 +280,11 @@ function mount(previous={}){
   }
   const init=interactive[key]
   root.dataset.type=init?'practice':'movie'
-  saved[key]=init?init(root,previous[key]):video(root,key,previous[key])
+  saved[key]=init?init(player(),previous[key]):video(player(),key,previous[key])
  })
 }
 function snapshot(){
  return Object.fromEntries(Object.entries(saved).map(([id,read])=>[id,read()]))
 }
-return {mount,activate,snapshot}
+return {mount,activate,snapshot,pause}
 })()

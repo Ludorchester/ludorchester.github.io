@@ -210,11 +210,30 @@ function btn(text,fn,gold=false){
  let b=document.createElement('button');b.textContent=text;b.onclick=fn;if(gold)b.className='gold';panel.append(b);return b
 }
 sections.forEach(s=>$('cat').add(new Option(s.name,s.id)))
+const sampleStory={
+ title:'明日の日付の新聞で、最初の行き先を伝える',
+ body:'<p>朝、玄関に明日の日付の新聞が届く。ここでプレイヤーに駅へ向かってほしい。紙面に何と書きますか？</p>'+
+   '<h2>見出しを二つ書き比べる</h2>'+
+   '<p>案 A　「町で怪現象、目撃者相次ぐ」</p>'+
+   '<p>案 B　「午前八時、駅前の時計から針が消えた」</p>'+
+   '<p>案 A なら、隣の家に聞きに行っても、町を一周しても話は通ります。案 B なら、駅前に行って時計の針がまだあるか確かめられます。</p>'+
+   '<h2>行き先を教えずに遊んでもらう</h2>'+
+   '<p>新聞を閉じた直後、最初にどこへ向かったかを記録します。駅前まで来たのに時計を素通りしたら、次は駅の入口から時計が見えるかを調べます。</p>'
+}
 function openDoc(slug='Draft-'+crypto.randomUUID(),sample=false){
  dismissSlash()
  const launch=enterPaper();dlg.close();rng=null;showTools(false);syncCell()
  let a=library[slug]
- d=db.docs[slug]??={slug,title:a?.title||(sample?'物語の冒頭で、読者を引き込むには':''),cat:sections[a?.cat??8].id,body:a?.body||(sample?'<p>最初の一場面で、プレイヤーに小さな疑問を渡してみましょう。</p><h2>日常にひとつだけ違和感を置く</h2><p>毎朝届く新聞。今日だけ、日付が明日になっていた。</p><p>いつもの風景に小さな変化を加えると、次の展開が気になります。</p><h2>次の行動につなげる</h2><p>新聞に書かれた場所へ向かう。ここからプレイヤーの物語が始まります。</p>':''),state:'下書き',versions:[]}
+ // An article opened only for reading may have changed since the last visit.
+ const prior=db.docs[slug]
+ if(a&&prior?.original&&!prior.modified&&!prior.versions.length&&prior.state==='下書き'){
+   let original
+   try{original=JSON.parse(prior.original)}catch{}
+   if(original&&prior.title===original.title&&prior.body===original.body&&prior.cat===sections[original.cat]?.id){
+     Object.assign(prior,{title:a.title,body:a.body,cat:sections[a.cat].id,original:JSON.stringify(a)})
+   }
+ }
+ d=db.docs[slug]??={slug,title:a?.title||(sample?sampleStory.title:''),cat:sections[a?.cat??8].id,body:a?.body||(sample?sampleStory.body:''),state:'下書き',versions:[]}
  if(a&&!Object.hasOwn(d,'original'))d.original=JSON.stringify(a)
  db.active=slug;$('title').value=d.title;fitTitle();$('cat').value=d.cat
  loadBody(art,d.body).catch(()=>msg('画像を読み込めませんでした。ブラウザの保存設定を確認してください。'))
@@ -228,8 +247,9 @@ function openDoc(slug='Draft-'+crypto.randomUUID(),sample=false){
  if(d.note&&d.state==='差し戻し')msg('修正依頼　'+d.note)
 }
 const marks=()=>[...art.querySelectorAll('mark[title]')]
-function stats(){
- const length=art.innerText.trim().length
+const emptyField=el=>!el.textContent.trim()&&!el.querySelector(':not(br)')
+function stats(copy){
+ const length=(art.querySelector('figure[data-type]')?(copy||copyArticle()).textContent:art.innerText).replaceAll('\u200b','').trim().length
  const nav=document.querySelector('#side nav')
  const heads=Array.from(art.querySelectorAll('h2,h3'))
  const empty='本文で /h と入力して Enter を押すと、見出しがここに並びます。'
@@ -252,7 +272,7 @@ function stats(){
        }
        nav.append(b)
      }
-     const title=h.textContent||'見出しを入力'
+     const title=h.textContent||h.dataset.hint||'見出しを入力'
      if(b.textContent!==title)b.textContent=title
      b.classList.toggle('sub',h.tagName==='H3')
    })
@@ -273,14 +293,33 @@ function stats(){
 function snapshot(label){
  d.versions.unshift({title:d.title,cat:d.cat,body:d.body,label:now()+'　'+label});d.versions.length=Math.min(30,d.versions.length)
 }
+function copyArticle(){
+ const copy=art.cloneNode(true)
+ copy.querySelectorAll('.motion-player,.git-command').forEach(el=>el.remove())
+ for(const fig of copy.querySelectorAll('figure[data-type]')){
+   if(fig.dataset.motion.startsWith('git'))fig.removeAttribute('data-motion')
+   for(const name of ['data-type','role','aria-label'])fig.removeAttribute(name)
+ }
+ return copy
+}
 function save(){
  if(!art.isContentEditable)return
+ for(const field of art.querySelectorAll('[data-hint]')){
+   field.toggleAttribute('data-filled',!emptyField(field))
+ }
  if(Date.now()-(d.last||0)>60000){snapshot('自動保存前');d.last=Date.now()}
  if(d.state==='承認済み')d.state='下書き'
  $('status').textContent=d.state
  d.modified=Date.now()
  d.title=$('title').value.replace(/[\r\n]+/g,' ');d.cat=$('cat').value
- const copy=art.cloneNode(true)
+ const copy=copyArticle()
+ // Keep the caret outside the term in the live editor. Save any text typed
+ // after it, without the temporary boundary or its wrapper.
+ for(const end of copy.querySelectorAll('span[data-term-end]')){
+   const first=end.firstChild
+   if(first?.nodeType===3&&first.data.startsWith('\u200b'))first.deleteData(0,1)
+   end.replaceWith(...end.childNodes)
+ }
  copy.querySelectorAll('p > ul:only-child,p > ol:only-child').forEach(list=>{
    if(list.parentElement.childNodes.length===1)list.parentElement.replaceWith(list)
  })
@@ -290,9 +329,10 @@ function save(){
    img.setAttribute('src',img.dataset.path);img.removeAttribute('data-path')
  }
  d.body=copy.innerHTML
- persist();stats()
+ persist();stats(copy)
 }
-art.oninput=$('title').oninput=save
+art.oninput=e=>{if(!e.target.closest('.motion-player'))save()}
+$('title').oninput=save
 $('cat').onchange=()=>{categoryArt();save()}
 $('newDoc').onclick=()=>{openDoc();$('title').focus()}
 function listing(title,items,choose){
@@ -354,16 +394,27 @@ $('historyBtn').onclick=()=>{
  if(d.state!=='確認待ち')btn('この版を復元',()=>{snapshot('復元前');Object.assign(d,{title:v.title,cat:v.cat,body:v.body,state:'下書き'});openDoc(d.slug)},true)
  }))
 }
-const types={'自由記述':[],'ノウハウ・解説':['はじめに','大切なポイント','まとめ'],'操作手順':['準備するもの','操作の流れ','成功したときの画面'],'Tips':['こんなときに便利','やり方'],'トラブルシューティング':['どんな問題が起きた？','利用環境','原因','解決方法','確認方法'],'制作事例':['完成イメージ','制作の過程','工夫したところ'],'コード解説':['できること','コード例','動作確認'],'制作ルール':['目的','守ること','困ったときの相談先']}
+// Retain hints in the draft for undo. Strip them from previews, ZIPs and reviews.
+const types={
+ '自由記述':[],
+ 'ノウハウ・解説':['どんなときに役立つ？','具体的な使い方','条件を変えると？'],
+ '操作手順':['何を作る？','最初に開く画面','操作の順番','結果の確かめ方'],
+ 'Tips':['すぐに試せる小技','使える条件'],
+ 'トラブルシューティング':['症状やエラーの原文','再現する条件','原因の切り分け','直し方と再確認'],
+ '制作事例':['何を作った？','迷ったところ','採用した理由','変更前と変更後'],
+ 'コード解説':['何が動く？','コードの置き場所','実行例','入力を変えると？'],
+ '制作ルール':['誰がいつ使う？','判断に迷う例','例外の相談先']
+}
 $('templates').onclick=()=>showTemplates(false)
-const templates=Object.entries(types).map(([name,headings])=>({
- name,summary:headings.join('　／　')||'見出しのない白紙から書く',
- body:headings.map(text=>'<h2>'+text+'</h2><p><br></p>').join('')
+const templates=Object.entries(types).map(([name,hints])=>({
+ name,summary:hints.join('　／　')||'見出しのない白紙から書く',
+ body:hints.map((hint,i)=>i===0?'<p data-hint="'+hint+'"><br></p>':
+   '<h2 data-hint="'+hint+'"><br></h2><p data-hint="本文"><br></p>').join('')
 }))
 function showTemplates(create){
  const current=create?null:templates.find(t=>t.body===d.body)
  const protect=!create&&!current&&!['<br>','<p><br></p>'].includes(d.body)
- modal('テンプレート',create?'書きたい記事の種類を選ぶと、見出しを用意します。':'本文を選んだテンプレートに切り替えます。タイトルとカテゴリーは変わりません。')
+ modal('テンプレート',(create?'':'本文を切り替えます。タイトルとカテゴリーは変わりません。\n')+'薄い文字は書く内容のヒントです。空欄のままの見出しや段落は記事に載りません。')
  function apply(template){
    if(create)openDoc()
    const before={...d,versions:d.versions.slice()}
@@ -380,6 +431,7 @@ function showTemplates(create){
    rng=null
    setCell(null)
    art.innerHTML=template.body
+   stellaMotion.mount({},art)
    $('status').textContent=d.state
    stats()
    if(create)$('title').focus()
@@ -391,7 +443,7 @@ function showTemplates(create){
    const b=btn(template.name+(selected?'　✓ 選択中':''),()=>{
      if(selected){dlg.close();return}
      if(!protect){apply(template);return}
-     const next=template.body?'「'+template.name+'」の見出しに':'白紙に'
+     const next=template.body?'「'+template.name+'」に':'白紙に'
      modal('本文を置き換えますか？','今の本文と画像を編集履歴に保存して、'+next+'切り替えます。')
      btn('本文を置き換える',()=>apply(template),true)
      btn('キャンセル',()=>dlg.close())
@@ -529,6 +581,7 @@ function tableOptions(){
 }
 $('moreCells').onclick=tableOptions
 art.addEventListener('keydown',e=>{
+ if(e.target.closest('.motion-player'))return
  if(e.key!=='Tab'||!cell||e.isComposing||!art.isContentEditable)return
  const cells=[...cell.closest('table').querySelectorAll('th,td')]
  const next=cells[cells.indexOf(cell)+(e.shiftKey?-1:1)]
@@ -541,7 +594,7 @@ function explain(mark=null){
  if(!mark&&rng&&!rng.collapsed&&(!art.contains(rng.commonAncestorContainer)||rng.cloneContents().querySelector('p,h2,h3,table,li,mark,br'))){
    msg('説明を付ける言葉だけを選んでください。');return
  }
- modal('言葉に説明を付ける','読者が本文の言葉に触れたときに、意味を表示します。記事の冒頭にも説明の一覧が付きます。')
+ modal('言葉に説明を付ける','読者が本文の言葉に触れたときに、意味を表示します。説明は用語の一覧にも載ります。')
  panel.insertAdjacentHTML('beforeend','<label>本文の言葉<input id="word" placeholder="例　プロット" required></label><label>読者に見せる説明<textarea id="meaning" placeholder="例　物語で起こる出来事を、順番に並べたものです。" required></textarea></label><div class="example"><small>読者からの見え方</small><mark id="exampleWord"></mark><p id="exampleText"></p></div>')
  const word=$('word'),meaning=$('meaning')
  word.value=mark?.textContent||selected
@@ -559,7 +612,9 @@ function explain(mark=null){
    if(mark){mark.title=meaning.value.trim();save();return}
    const m=document.createElement('mark')
    m.title=meaning.value.trim();m.textContent=word.value.trim()
-   insert(m.outerHTML)
+   // Chromium can flatten a lone mark at a paragraph edge into a styled span,
+   // losing its definition. Keep the mark inside the native undo operation.
+   insert(m.outerHTML+'<span data-term-end>&#8203;</span>')
  },true)
  if(mark)btn('説明だけを外す',()=>{dlg.close();mark.replaceWith(...mark.childNodes);save()})
  ;(word.value?meaning:word).focus()
@@ -843,7 +898,7 @@ function lineShortcut(){
  return true
 }
 art.addEventListener('keydown',e=>{
- if(composing||e.isComposing||e.keyCode===229||!art.isContentEditable)return
+ if(e.target.closest('.motion-player')||composing||e.isComposing||e.keyCode===229||!art.isContentEditable)return
  if(slash){
    if(['ArrowDown','ArrowUp','Enter','Escape'].includes(e.key)){
      e.preventDefault();e.stopPropagation()
@@ -877,12 +932,22 @@ art.addEventListener('keydown',e=>{
 })
 function output(){
  let tmp=document.createElement('template');tmp.innerHTML=d.body
+ for(const field of tmp.content.querySelectorAll('[data-hint]')){
+   if(emptyField(field))field.remove()
+   else {
+     field.removeAttribute('data-hint')
+     field.removeAttribute('data-filled')
+   }
+ }
  let gl=[...tmp.content.querySelectorAll('details')].find(t=>t.querySelector('summary')?.textContent.startsWith('用語の意味を確認する'))
  let words=new Map(marks().map(m=>[m.textContent,m.title]))
  if(!words.size)gl?.remove()
  if(words.size){
  let list='<details><summary>用語の意味を確認する（'+words.size+'語）</summary><ul>'+[...words].map(([w,m])=>'<li><strong>'+esc(w)+'</strong>　'+esc(m)+'</li>').join('')+'</ul></details>'
- if(gl)gl.outerHTML=list;else return {...d,body:list+tmp.innerHTML,versions:undefined}
+ const lead=tmp.content.firstElementChild
+ if(gl)gl.outerHTML=list
+ else if(lead?.matches('p')&&lead.textContent.trim())lead.insertAdjacentHTML('afterend',list)
+ else return {...d,body:list+tmp.innerHTML,versions:undefined}
  }
  return {...d,body:tmp.innerHTML,versions:undefined}
 }
@@ -935,6 +1000,7 @@ function loadBody(node,body){
    return imageSource(path).then(src=>{if(img.dataset.path===path)img.src=src})
  })
  node.replaceChildren(tmp.content)
+ if(node===art)stellaMotion.mount({},art)
  return Promise.all(todo)
 }
 function validate(data,preview=false){
@@ -1252,6 +1318,7 @@ let resizeSky
 addEventListener('resize',()=>{clearTimeout(resizeSky);resizeSky=setTimeout(paintNebula,150)})
 let landingScroll=0,returnTarget
 function startPage(){
+ stellaMotion.pause()
  const returning=!document.body.classList.contains('landing')
  const from=returning?system.getBoundingClientRect():null
  dismissSlash()
@@ -1271,7 +1338,7 @@ function startPage(){
  const recent=Object.values(db.docs).filter(a=>a.state!=='承認済み'&&(a.title||a.body)).sort((a,b)=>(b.modified||0)-(a.modified||0)).slice(0,3)
  if(!recent.length&&!db.hideSample){
    const slug=db.docs['Sample-Story']?'Sample-Story-'+crypto.randomUUID():'Sample-Story'
-   recent.push({slug,cat:'scenario',title:'物語の冒頭で、読者を引き込むには'})
+   recent.push({slug,cat:'scenario',title:sampleStory.title})
  }
  if(!recent.length)list.textContent='まだ下書きはありません。'
  for(const a of recent){

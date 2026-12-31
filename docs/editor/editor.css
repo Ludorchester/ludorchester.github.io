@@ -56,6 +56,8 @@ option { color:var(--text); background:var(--panel); }
 #format { font-weight:600; font-size:16px; }
 .A article { padding:27px 0 0; min-height:40vh; outline:none; caret-color:#ffdc92; color:#edf0f7; }
 .A article:empty:before { content:attr(data-empty); color:#b2bacb; pointer-events:none; }
+.A article p[data-hint] { position:relative; }
+.A article [data-hint]:not([data-filled])::after { content:attr(data-hint); position:absolute; inset:0; padding-left:inherit; color:#a2abbf; font-weight:400; pointer-events:none; }
 .A article :is(h2,h3) { scroll-margin-top:12px; }
 .A article h2 { display:block; position:relative; padding-left:2.55em; min-height:2.2em; margin-top:1.65em; }
 .A article h2:before { content:"✦"; position:absolute; left:.18em; top:.04em; display:grid; place-items:center; width:2em; height:2em; font:normal .72em Georgia; border:1px solid #d7b36b8c; border-radius:50%; outline:1px dotted #deb4738a; outline-offset:4px; background:radial-gradient(circle,#e5b36721,transparent); color:#ffe2a4; text-shadow:0 0 12px #e7a342; }
@@ -68,13 +70,13 @@ option { color:var(--text); background:var(--panel); }
 #side h2 { display:flex; align-items:center; gap:10px; font:700 19px/1.6 "Yu Gothic UI",Meiryo,sans-serif; color:#fff0d1; margin-bottom:12px; }
 #side h2 svg,.extras svg { color:#e6c586; }
 #side nav { margin:0 0 21px; padding-bottom:21px; border-bottom:1px solid var(--edge); max-height:29vh; overflow:auto; scrollbar-width:thin; }
-#side nav button,.extras button { width:100%; text-align:left; justify-content:start; padding:9px 0; gap:12px; font-size:16px; overflow-wrap:anywhere; }
+#side nav button,.extras :is(button,a) { width:100%; text-align:left; justify-content:start; padding:9px 0; gap:12px; font-size:16px; overflow-wrap:anywhere; }
 #side nav button { position:relative; display:block; padding-left:26px; font-weight:600; }
 #side nav button:before { content:"◇"; color:#adb2c4; width:16px; text-align:center; position:absolute; left:0; font:16px/1.65 Georgia; }
 #side nav button.sub { font-size:15px; padding-left:38px; font-weight:400; }
 #side nav button[aria-current] { color:#ffdfa0; }
 #side nav button[aria-current]:before { content:"✦"; color:#ffe1a0; text-shadow:0 0 10px #ffc66a; }
-.extras button { text-align:center; justify-content:center; }
+.extras :is(button,a) { display:flex; align-items:center; text-align:center; justify-content:center; }
 body.focused .workspace { grid-template-columns:100%; }
 body.focused #side,body.focused #files,body.focused #menuToggle,body.focused #sideToggle { display:none; }
 body.focused #layout { max-width:840px; }

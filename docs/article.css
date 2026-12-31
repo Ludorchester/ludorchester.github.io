@@ -43,6 +43,28 @@ body[data-view=article]{--page-gold:#eccd92;--hair:#d9b77d4d;--book-ink:#e3e6ef}
  overflow-wrap:anywhere;background:none;border:none;padding:0;border-radius:0
 }
 .A article strong{color:#f5ebd7}.A article p{margin-bottom:1.2em}
+/* Named figures use the same portable HTML in the article and the editor. */
+.A article figure:has(> figcaption > a[name="cs1002"]){
+ position:relative;margin:1.3em 0;padding:clamp(13px,2vw,22px);border:1px solid #3c4c63;
+ border-radius:10px;background:#101b2c;line-height:1.7;letter-spacing:0;
+ & figcaption a[name]{position:absolute;inset:0 auto auto 0}
+ & figcaption,& p:first-of-type{
+   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+   gap:4px;font-size:max(14px,.85em);color:#b2c5db;margin:0
+ }
+ & p:first-of-type span:first-child{font-family:Consolas,monospace}
+ & > code{display:block;margin:12px 0 16px;line-height:1.6;color:#d5e1f0}
+ & b{color:#ffe1a3}
+ & p:nth-of-type(2){
+   display:flex;align-items:center;margin:0 -4px;padding:12px 0;background:#081220;
+   font:1.06em/1.55 Consolas,monospace;gap:clamp(8px,3vw,16px)
+ }
+ & p:nth-of-type(2) span{border-right:1px solid #41526b;padding:0 .75em;color:#ffd58e;user-select:none}
+ & p:nth-of-type(2) code{white-space:pre-wrap;font:inherit;color:#edf3fa}
+ & em{font-style:normal;color:#93c2ff}
+ & p:nth-of-type(2) b{background:#ffd69c26;border:1px dashed #ffd69c;color:#ffe4b2}
+ & p:last-child{margin:13px 0 0;font-size:max(15px,.94em)}
+}
 .A article a:is([href],[aria-disabled]){color:#f5d498;text-decoration-line:underline;text-underline-offset:.26em;text-decoration-color:#ceb47f7d}
 .A article a[href]:hover{color:#fff1d4;text-decoration-color:currentColor}
 .A article mark{color:#ffe2a5;background:#e9b14b1a;cursor:help;border-bottom:1px dashed #eec878bd;border-radius:4px 4px 0 0;padding:.08em .23em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -137,6 +159,10 @@ a[aria-current]>.node svg{position:absolute;top:1px;left:0;display:block;color:#
 }
 
 .A article img{height:auto;object-fit:contain;background:#fff}
+.A article img:is([src*="diagrams/"],[data-path^="diagrams/"]){
+ display:block;width:100%;max-width:520px;margin:14px auto 24px;
+ border:1px solid #3b4c65;outline:none;background:#101b2c;border-radius:12px
+}
 .A article p,.A article li,.A article h2,.A article h3{text-wrap:pretty;line-break:strict}
 .A article h2{scroll-margin-top:92px}
 @media(max-width:700px){
@@ -205,13 +231,13 @@ header .resume{width:100%;justify-content:center;padding:7px 5%;background:#151c
 @media(max-height:490px){.A .excerpt{position:static}}
 
 .heading-plate .entry-label{font-size:clamp(16px,1.4vw,20px);font-weight:600;line-height:1.6;color:#f4ce8d;margin:0 0 6px;overflow-wrap:anywhere}
-.A article .setup-flow{margin:1.6em 0;padding:clamp(12px,2vw,24px);background:#10192a;border:1px solid #36445d;border-radius:14px;overflow-wrap:anywhere}
-.setup-flow figcaption{font-weight:600;color:#ffe5b5;line-height:1.6}
-.A article .setup-flow ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(15em,40%)),1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none;counter-reset:stage}
-.A article .setup-flow ol[start="5"]{counter-reset:stage 4;grid-template-columns:1fr;padding:0 12px}
+.A article figure:has(>figcaption>a[name="setup-flow"]){margin:1.6em 0;padding:clamp(12px,2vw,24px);background:#10192a;border:1px solid #36445d;border-radius:14px;overflow-wrap:anywhere}
+figure:has(>figcaption>a[name="setup-flow"]) figcaption{font-weight:600;color:#ffe5b5;line-height:1.6}
+.A article figure:has(>figcaption>a[name="setup-flow"]) ol{display:grid;gap:0;margin:14px 0 0;padding:0;list-style:none;counter-reset:stage}
+.A article figure:has(>figcaption>a[name="setup-flow"]) ol[start="5"]{counter-reset:stage 4;grid-template-columns:1fr;padding:0 12px}
 .A article .step-label{display:block;color:#f4ce8d;font:600 16px/1.6 var(--sans,sans-serif);margin-bottom:4px}
-.A article .setup-flow li{counter-increment:stage;background:#18253a;border:1px solid #394a67;border-radius:9px;padding:14px;margin:0;color:#dae5f4;font-size:.94em;line-height:1.7}
-.A article .setup-flow li strong{display:flex;align-items:baseline;gap:10px;color:#fff2d9;margin-bottom:6px}
-.A article .setup-flow li strong:before{content:counter(stage,decimal-leading-zero);color:#efc986;font:600 1.1em/1.4 Georgia,serif}
-.A article .setup-flow li:nth-child(4){border-color:#598c86;background:#142e35}
-.A article .setup-flow details{margin:14px 0 0}
+.A article figure:has(>figcaption>a[name="setup-flow"]) li{position:relative;counter-increment:stage;padding:12px 0 16px 40px;margin:0;color:#dae5f4;font-size:.94em;line-height:1.7}
+.A article figure:has(>figcaption>a[name="setup-flow"]) li strong{display:flex;align-items:baseline;gap:10px;color:#fff2d9;margin-bottom:6px}
+.A article figure:has(>figcaption>a[name="setup-flow"]) li strong:before{content:counter(stage);position:absolute;left:0;top:10px;width:28px;line-height:28px;text-align:center;color:#efc986;background:#1d2b40;border:1px solid #516884;border-radius:50%}
+.A article figure:has(>figcaption>a[name="setup-flow"]) li:not(:last-child)::after{content:"";position:absolute;top:42px;bottom:-8px;left:14px;width:2px;background:#435676}
+.A article figure:has(>figcaption>a[name="setup-flow"]) details{margin:14px 0 0}

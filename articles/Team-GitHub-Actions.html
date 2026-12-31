@@ -85,7 +85,7 @@ Roll-a-Ball の実際のアセットは <code>Roll-a-Ball/Assets</code> にあ�
 Python の <code>os.walk</code> は対象ディレクトリが存在しない場合に、このコードでは検査ループに入らないため、ファイルを1件も検査せずに成功できます。</p>
 
 <p>検査の開始位置と、実際にファイルが入っている場所を比べます。<br>
-<img src="diagrams/ci-path.png" width="1280" height="600" alt="検査は直下の Assets を探したが、実際の素材は Roll-a-Ball の下の Assets にあった。" /></p>
+<img src="diagrams/ci-path.png" width="1440" height="836" alt="検査は直下の Assets を探したが、実際の素材は Roll-a-Ball の下の Assets にあった。" /></p>
 
 <p>別プロジェクトで同じ検査を使うときは、実際のアセットパスと実行ディレクトリを合わせ、対象ディレクトリが存在することを最初に確認します。<br>
 また、検査対象のサンプルに <code>.meta</code> の不足を用意し、検査が失敗することまで確かめると設定を確認できます。</p>

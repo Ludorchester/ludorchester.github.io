@@ -2,6 +2,11 @@
 
 <p><a href="https://ludorchester.github.io/">ゲーム開発ガイドを開く</a></p>
 
+<h2>記事を書く前に</h2>
+<p>記事の生成・改稿には <a href="AGENTS.md">Stella の記事生成ルール</a> を使います。別のツールで下書きを作る場合も、ルールと公開可能な資料を一緒に渡してください。<br>
+執筆例は <a href="articles/Start-Here.html">「このサイトの使い方」の執筆者向けガイド</a> にあります。Editor では「執筆サポート」から開けます。</p>
+
+<h2>原稿と公開データ</h2>
 <p>記事の原稿は <code>articles/</code> の HTML です。<br>
 記事名と分類は <code>articles.json</code> で管理します。<br>
 登録順に識別子、目次のタイトル、分類を指定します。<br>
@@ -29,6 +34,19 @@ GitHub Pages は main ブランチの docs を公開します。</p>
 </ul>
 
 <p><code>python -B build.py</code> は <code>docs/sections.js</code> も生成します。<code>python -B -m unittest test_catalog test_stella_updates</code> で分類、章へのリンク、図の順番、通知を検査します。公開用の画像やリンクを消す前に、原稿以外に通知や執筆画面から参照されていないかも確認します。</p>
+
+<h2>Wiki の画像とアニメーションの仕上げ</h2>
+<p>記事の解説画像を作るときの Codex スキルは <code>$stella-wiki-images</code> です。配布するゲーム仕様書のページ自体に入れる絵は <code>$stella-spec-images</code> で別に制作します。選び方は <a href="AGENTS.md">記事生成ルール</a> にあります。</p>
+<p>作例は <a href="https://ludorchester.github.io/#Unity-Errors/cs1002">Console の行と列</a> と <a href="https://ludorchester.github.io/#Unity-Physics">床の当たり判定</a> です。前者はコードをコピーできる HTML、後者は同じ時点で左右を見比べられる実演です。</p>
+<p>既存の解説図の描画元は <code>diagrams.cjs</code> です。再出力する場合は日本語フォントのある環境で Node.js と <code>playwright-core</code> を用意し、リポジトリの直下から <code>node diagrams.cjs</code> を実行します。既定のブラウザーは Edge です。画像の高さを変えたら原稿の寸法も合わせます。通常の記事ビルドでは再出力は不要です。</p>
+
+<h3>実寸で見直す</h3>
+<ul>
+<li>PC と幅 390px・320px の記事で、拡大せずに主役と必要な値を指せるか確かめます。図内の主要ラベルは表示時 14px 程度から試し、狭い画面では説明を図の下に移すか配置を変えます。端末での読みやすさを優先してください。</li>
+<li>実画面は必要な領域を切り出し、操作対象が周囲の何を目印に見つかるかを残します。ラベルでボタンを隠さず、個人名や非公開のパスが写っていないか原寸でも確認します。</li>
+<li>動きは同じ開始状態から比べます。床の例なら、接触前は両方の玉が同じ高さで、接触後は片方だけが止まります。再生中の一瞬を見逃しても、停止して何が起きたか分かるようにします。</li>
+<li>一時停止、途中への移動、最初からの再生、動きを減らす設定、文字拡大、横向きも確認します。本文の説明、数値、図の状態、読み上げが食い違ったら、同じ状態を参照するように直します。</li>
+</ul>
 
 <h2>記事に実演や練習を入れる</h2>
 <p>手順を読むだけでは変化を追いにくいときに、説明のすぐそばに置きます。<br>

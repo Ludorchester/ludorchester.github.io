@@ -6,11 +6,6 @@ function orbitBadge(i){
 }
 function dressArticle(art,k){
  const item=library[k],i=item.cat,via=guideNav(k),back=via?.i??i
- // A named figure doubles as a link directly to the illustrated example.
- for(const a of all('figure > figcaption > a[name^="git-"]',art)){
-  const kind=a.name==='git-flow'?'gitflow':a.name
-  if(kind==='gitflow'||stellaGit.supports(kind))a.closest('figure').dataset.motion=kind
- }
  const gloss=$('details',art)
  if(gloss&&$('summary',gloss)?.textContent.includes('用語の意味を確認')){
   gloss.classList.add('lexicon')

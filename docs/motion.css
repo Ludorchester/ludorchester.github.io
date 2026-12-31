@@ -3,7 +3,7 @@
  --frame:#374861; --muted:#b2c4da; --gold:#ffdc9f;
  margin:1.5em 0; padding:0; width:100%; min-width:0; overflow:hidden;
  container-type:inline-size; border:1px solid var(--frame); border-radius:14px;
- background:#0f192a; color:#e8f0fb; line-height:1.65;
+ background:#101929; color:#e8f0fb; line-height:1.65;
 }
 [data-motion] figcaption{display:flex;align-items:center;gap:12px;padding:16px 18px 6px;font-weight:650;color:#fff1d3}
 [data-motion] figcaption:before{
@@ -12,12 +12,27 @@
 }
 [data-motion][data-type=practice] figcaption:before{content:"練習";color:#a3e9e2;background:#152d36;border-color:#3c706e}
 .A article [data-motion] p{margin:0;padding:0 18px 14px;font-size:max(15px,.9em);color:#c7d5e8}
-.motion-frame{
- display:block; width:100%;height:auto;aspect-ratio:600/280;
- background:linear-gradient(#7281b014 1px,transparent 1px),linear-gradient(90deg,#7281b014 1px,transparent 1px),radial-gradient(ellipse,#192e48,#0b1322);
- background-size:5% 10.714%,5% 10.714%,cover;
- font-family:"Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0;
+.motion-player{background:#101c2e;letter-spacing:0}
+.motion-frame,.physics-labels,[data-motion=physics] svg{
+ display:block;width:min(100%,570px);height:auto;margin:auto;
+ font-family:"Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0
 }
+.physics-labels{display:flex;padding:10px 0 0;text-align:center}
+.physics-labels span{width:50%;font-size:max(.93em,14px);color:#ffda99}
+.physics-labels span+span{color:#82e5ce}
+.physics-labels b{display:block;color:inherit;font-size:1.13em}
+@media(max-height:590px) and (orientation:landscape){
+ .physics-labels,[data-motion=physics] svg{width:min(100%,69svh)}
+}
+.motion-steps,.git-steps{display:flex;align-items:center;gap:6px;padding:0 12px 12px}
+.motion-steps button,.git-steps button{
+ min-width:0;min-height:42px;flex:1;padding:4px;cursor:pointer;
+ color:#d1e4f6;background:#1a2b43;border:1px solid #425874;border-radius:8px;
+ font:600 14px/1.45 "Yu Gothic UI",Meiryo,sans-serif;touch-action:manipulation
+}
+.motion-steps button:hover,.git-steps button:hover:enabled{background:#253d59;border-color:#ffda99}
+.motion-player :focus-visible{outline:2px solid #9dd8ff;outline-offset:2px}
+.motion-player select option{background:#142238;color:white}
 .motion-status{
  display:grid;place-items:center; text-align:center;padding:9px 13px; color:var(--gold);
  background:#0c1423;font-size:max(15px,.9em);overflow-wrap:anywhere;
@@ -31,7 +46,7 @@
 .motion-buttons [data-action=play],.motion-buttons [data-action=next]{background:#f1d099;color:#161924;border-color:var(--gold);min-width:88px}
 .motion-buttons button:hover:not(:disabled),.motion-buttons select:hover{background:#233850;color:white;border-color:var(--gold)}
 .motion-buttons button:disabled{cursor:default;opacity:.5}
-.motion-buttons input{accent-color:#f3d499;flex:1;min-width:82px;width:auto;height:32px;cursor:pointer}
+.motion-buttons input{accent-color:#f3d499;flex:1;min-width:82px;width:0;height:32px;cursor:pointer}
 .motion-buttons :focus-visible{outline:2px solid #9dd8ff;outline-offset:3px}
 .motion-clock{font:15px/1.5 Consolas,monospace;color:var(--muted);margin-left:auto;white-space:nowrap}
 .motion-flow,.motion-values{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);text-align:center}
@@ -57,7 +72,7 @@
  .motion-values b{flex-basis:100%}
  .motion-code{font-size:14px}
  .motion-buttons .motion-clock{font-size:13px}
- .motion-frame text[font-size="17"],.motion-frame text[font-size="18"],.motion-frame text[font-size="19"]{font-size:21px}
+ .motion-steps{padding:0 9px 10px;gap:4px}
 }
 @container (max-width:370px){
  .motion-buttons .motion-clock{order:5;flex-basis:100%;text-align:center}
@@ -65,4 +80,21 @@
  .motion-values span{width:30px;height:30px}
  .motion-flow{gap:3px;font-size:13px}
  .motion-flow span{font-size:13px}
+}
+
+.A [data-motion=state] .motion-flow{align-items:stretch;background:#101c2e}
+.motion-flow span{position:relative;display:grid;place-items:center;background:#0d1626}
+.motion-flow .current::after{content:"";position:absolute;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+.motion-points{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 0 18px}
+.motion-points i{width:23px;height:23px;border:2px solid #798ba5;border-radius:50%}
+.motion-points .earned{border-color:#ffe6ac;background:#ffcb67;box-shadow:inset 0 0 0 4px #af681e}
+.motion-values .past{color:#9be8db;border-color:#68b2ad}
+.motion-values .skipped{text-decoration:line-through;color:#aab8cb;border-style:dashed}
+.motion-values .unread{border-color:transparent;color:#9caac0}
+.motion-progress{height:5px;border-radius:4px;background:#273751;margin:15px 0;overflow:hidden}
+.motion-progress i{display:block;height:100%;background:#7fe1ca}
+@container(max-width:410px){
+ .motion-player .motion-clock{flex-basis:100%;text-align:center;order:5}
+ .A .motion-player .motion-buttons{justify-content:space-between;padding:9px;gap:5px}
+ .A .motion-player .motion-buttons :is(button,select){padding-inline:7px}
 }

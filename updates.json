@@ -1,5 +1,27 @@
 [
   {
+    "id": "wiki-diagrams-and-playback",
+    "date": "2026-12-31",
+    "kind": "記事更新",
+    "title": "解説図を一新し、Unity と Git の実演を場面ごとに見られるようにしました",
+    "summary": "床に触れた玉は止まる？　Is Trigger のオンとオフを、落下前・接触・通過後の同じ時点で比べられます。Git は矢印で変更の前後を行き来できます。解説図26種類を描き直し、Stella Editor の編集中にも実演を操作できるようにしました。",
+    "links": [
+      {
+        "label": "床を通り抜ける条件を見る",
+        "target": "Unity-Physics"
+      },
+      {
+        "label": "Console の行と列を読む",
+        "target": "Unity-Errors"
+      },
+      {
+        "label": "Git の操作を比べる",
+        "target": "GitHub-SourceTree"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "git-branch-animation-refresh",
     "date": "2026-12-31",
     "kind": "記事更新",

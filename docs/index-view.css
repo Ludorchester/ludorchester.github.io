@@ -128,7 +128,8 @@ body.A {
   .A .bar .nav a:first-child { display:flex }
 }
 @media(max-width:900px) {
-  .A .bar .nav,.A .bar .tools .editor-link { display:none }
+  /* The preview uses a button here to return to the draft. */
+  .A .bar .nav,.A .bar .tools a.editor-link { display:none }
   .A .bar .tools .open-menu { display:inline-flex }
   .A .bar { height:58px; gap:0 }
   .A .bar .tools { gap:0 }

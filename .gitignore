@@ -1,7 +1,9 @@
 *
 !.gitignore
+!AGENTS.md
 !README.md
 !build.py
+!diagrams.cjs
 !articles.json
 !catalog.json
 !catalog.py
