@@ -12,7 +12,7 @@
 </ul>
 </details>
 
-<h2>準備</h2>
+<h2><a name="topic0"></a>準備</h2>
 
 <p>Window → Package Manager で Unity Registry を選び、Input System を検索してインストールします。<br>
 入力の切り替えを求められたら保存して再起動します。<br>
@@ -52,10 +52,9 @@ Space を長押ししても <mark title="プログラムのメッセージやエ
 W を押す間は Position Z、D なら X が増えます。<br>
 キーを離すとゲームパッドの左スティックでも動かせます。</p>
 
-<p>この例は入力値の確認用なので、斜めの速さを制限していません。<br>
+<p>W と D を同時に押すと、X と Z が同時に増えます。同じ時間に片方だけ押したときの<a href="#Unity-Vectors/topic1">約 1.41 倍の距離</a>を進むのは、この例では入力の長さを制限していないためです。<br>
 実際の移動では <code>Vector2.ClampMagnitude(move, 1f)</code> で小さな傾きを残しつつ上限を決められます。</p>
 
-<p>無反応なら Window → Analysis → Input Debugger の Devices で機器が認識されているか確認します。<br>
-キー割り当てを後で変えるなら操作名を使う方法もあります。</p>
+<p>無反応なら Window → Analysis → Input Debugger の Devices で機器が認識されているか確認します。</p>
 
-<p>次に試す　<a href="#Script-Reference-Unity">Move に複数の操作を割り当てる</a>　／　<a href="#Home">ホームに戻る</a></p>
+<p>キーボードとゲームパッドの割り当てを一か所で管理したいときは、<a href="#Script-Reference-Unity/input-system-で移動を試す">両方を Move に割り当てる例</a>を使えます。</p>

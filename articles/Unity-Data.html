@@ -53,7 +53,6 @@ public sealed class ReadCoin : MonoBehaviour
 <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> の Collapse をオフにし、再生して 5 が二行出ることを確かめます。</p>
 
 <p>停止して Gold の Points を 8 に変えると次は両方が 8 です。<br>
-出ない場合はそれぞれの Settings を確認します。<br>
-プレイヤーごとの進行記録は共通設定と分けましょう。</p>
+片方だけ 5 のままなら、その物の Settings が別の設定ファイルを指していないか確かめます。</p>
 
-<p>次に試す　<a href="#Unity-Save">進行記録を残す</a>　／　<a href="#Home">ホームに戻る</a></p>
+<p>Gold に書くのは「一枚で何点か」です。「前回までの最高得点」を残したい場合は、<a href="#Unity-Save">ベストスコアを保存する例</a>で、二回目の再生時に前の値を読み出します。</p>

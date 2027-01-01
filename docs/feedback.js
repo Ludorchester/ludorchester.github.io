@@ -11,6 +11,7 @@
   addPage('*', site, site)
   addPage('Home', 'ホーム', site)
   addPage('updates', '更新履歴', site)
+  addPage('astrarium', 'Astrarium', site)
   addPage('all', '記事一覧', site)
   addPage('saved', '保存した記事', site)
   sections.forEach(({name}, index) => addPage('s' + index, name + 'の入口', name))

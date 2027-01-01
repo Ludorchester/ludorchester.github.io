@@ -51,7 +51,10 @@
 
 <h2>1. リポジトリの URL をコピーする</h2>
 
-<p>GitHub で対象リポジトリを開き、<strong>Code → HTTPS</strong> から URL をコピーします。<br>
+<p>招待を承認したアカウントで対象ページを開けるか調べます。<br>
+404 が出たら URL、ログイン中のアカウント、閲覧権限の順に確認します。</p>
+
+<p>リポジトリのページで <strong>Code → HTTPS</strong> から URL をコピーします。<br>
 チームが <mark title="GitHub などとやり取りするデータを暗号化して送る接続方法です。">SSH</mark> を使う場合は、GitHub に<mark title="自分の PC にある秘密鍵と対にして、接続先が本人を確認するために使う情報です。">公開鍵</mark>を登録してから SSH の URL を選びます。</p>
 
 <h2>2. SourceTree で<mark title="プロジェクトを変更履歴ごと自分の PC にコピーする操作です。">クローン</mark>する</h2>
@@ -68,26 +71,17 @@ Windows なら <code>C:\UnityProjects\ProjectName</code> などです。</li>
 <p>Unity Hub の <strong>Projects → Add</strong> から、<code>Assets</code>、<code>Packages</code>、<code>ProjectSettings</code> が直接入っているフォルダーを選びます。<br>
 初回は<mark title="外部の画像や音声などを Unity で使える形に取り込む処理です。">インポート</mark>が終わるまで待ちます。</p>
 
+<p>追加できないときや Editor が見つからないときは、<a href="#Unity-Git-Troubleshooting/unity-hub-で開けない">フォルダーの階層と Unity のバージョン</a>を確認します。</p>
+
 <h2>4. 起動を確認する</h2>
 
 <ul>
 <li><mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> に赤いエラーが出ていないかを確認します。</li>
-<li>チーム指定の <mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark> または動作確認用の Scene を開きます。</li>
-<li><strong>Play</strong> を押して操作できることを確かめます。</li>
+<li>Project で Assets を選び、検索欄に <code>t:Scene</code> と入力します。チーム指定の <mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">Scene</mark> をダブルクリックします。</li>
+<li><strong>Play</strong> を押し、開始画面で操作できることを確かめたら停止します。</li>
 </ul>
-
-<p>確認できたら、最新版を取得し、作業用<mark title="他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。">ブランチ</mark>を作ってから編集を始めます。<br>
-変更の共有方法は <a href="#GitHub-SourceTree">GitHub と SourceTree の基本</a> を参照してください。</p>
-
-<p>クローンや起動で止まった場合は、<a href="#Unity-Git-Troubleshooting">Unity・Git で困ったときの早見表</a>から症状を選べます。</p>
 
 <h2>5. 編集前の確認</h2>
 
-<p>招待を承認したアカウントで対象ページを開けるか調べます。<br>
-404 が出たら URL、ログイン中のアカウント、閲覧権限の順に確認します。</p>
-
-<p>Unity の Project で Assets を選び、検索欄に <code>t:Scene</code> を入れます。<br>
-指定された場面をダブルクリックし、再生して開始画面を確かめたら停止します。</p>
-
 <p>SourceTree で未コミットの変更がないことを確認し、指定の統合先で Pull します。<br>
-ブランチ作成から作業名を入れ、現在の枝名が切り替われば編集を始められます。</p>
+<mark title="他の作業と分けて変更を進めるために、履歴を枝分かれさせたものです。">ブランチ</mark>作成から作業名を入れ、現在の枝名が切り替われば編集を始められます。</p>

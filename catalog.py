@@ -5,7 +5,7 @@ from pathlib import Path
 DATA = json.loads(Path(__file__).with_name('catalog.json').read_text(encoding='utf8'))
 SECTIONS = [s['id'] for s in DATA['sections']]
 ALL = DATA['sections'] + DATA['shelves']
-ROUTES = {f's{i}' for i in range(len(ALL))}
+ROUTES = {f's{i}' for i in range(len(ALL))} | {'astrarium'}
 
 
 def shelf_members(group, entries):

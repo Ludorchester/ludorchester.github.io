@@ -162,6 +162,7 @@ window.stellaIndex = function () {
     const tools = $('.tools')
     $('.brand').setAttribute('aria-label','Ludorchester ホーム')
     $('.searchBtn').setAttribute('aria-label','記事を検索')
+    $('.nav').insertAdjacentHTML('beforeend',link('astrarium','Astrarium',route === 'astrarium' ? 'here' : ''))
     $('.nav').insertAdjacentHTML('beforeend',link('updates','更新履歴',route === 'updates' ? 'here' : ''))
     $('.nav .here')?.setAttribute('aria-current','page')
     if (route === 'saved') $('.saved').setAttribute('aria-current','page')
@@ -304,7 +305,7 @@ window.stellaIndex = function () {
     const content = '<div class="index-layout"><div class="index-list">'+items+'</div><section id="subject-pages" tabindex="-1"></section></div>'
     main.insertAdjacentHTML('beforeend',
       '<section class="catalog"><div class="catalog-head"><div class="catalog-title">'+star+
-      '<h2>分野から探す</h2><span class="total" role="status"></span></div>'+
+      '<h2>分野から探す</h2><span class="total" role="status"></span>'+link('astrarium',ic('spark')+'Astrarium','tree-shortcut')+'</div>'+
       '<div class="catalog-tools"><label class="refine">'+lens+
       '<input type="text" aria-label="分野を絞り込む" placeholder="分野を絞り込む" autocomplete="off"></label>'+
       '<button class="clear-refine" aria-label="絞り込みを解除" hidden>'+ic('close')+'</button>'+
@@ -456,7 +457,10 @@ window.stellaIndex = function () {
   function snapshot() {
     return {selected,termFilter,detailOpen,open:all('#subject-pages details').map(d=>d.open),list:$('.index-list').scrollTop,y:scrollY}
   }
+  let closeTree
   function setup() {
+    closeTree?.()
+    closeTree = route==='astrarium' ? astrarium($('.tree-stage'),anchor,seal) : null
     trackSize?.disconnect()
     catalogScroll?.abort()
     setupHeader()

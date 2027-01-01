@@ -64,7 +64,7 @@ Use Gravity はオン、Is Kinematic はオフにします。</p>
 <p>Main Camera を Hierarchy で選びます。<br>
 Main Camera の Position を (0, 6.5, −8)、Rotation を (50, 0, 0) にします。<br>
 再生して玉が床に残るのを確認し、停止します。<br>
-落ちる場合は Floor の Box <mark title="物が触れたかどうかを調べるための形です。">Collider</mark> が有効か調べます。</p>
+落ちる場合は Floor の Box <mark title="物が触れたかどうかを調べるための形です。">Collider</mark> が有効で、Is Trigger がオフかを確認します。<a href="#Unity-Physics">床の設定を一つずつ変える実験</a>で、玉が止まる場合と通り抜ける場合を比べられます。</p>
 
 <p>図解　コインの小径を真上から見る。<br>
 <img src="diagrams/garden-map.png" width="1440" height="1064" alt="コインの小径を真上から見る。W で奥へ、D で右へ進む。数字は配置例で、取る順番は自由。" /></p>
@@ -169,4 +169,4 @@ Windows がなければ Add Build Profile で追加し、切り替えます。<b
 Windows を選んだ状態で Build And Run を押し、プロジェクト外の空フォルダーを指定します。<br>
 別のウィンドウでも三枚集められたら完成です。</p>
 
-<p>次に試す　<a href="#Unity-Build">Windows と Web で配る準備</a>　／　<a href="#Home">ホームに戻る</a></p>
+<p>別の Windows PC に渡すときは、<code>.exe</code> と一緒に出力されたフォルダーやファイルもまとめて圧縮します。ブラウザーで遊べるようにする場合は、Unity Hub で使用中の Editor に Web Build Support が入っているか確かめます。今の Scene を先頭にしたまま、<a href="#Unity-Build/topic2">Web 向けに書き出します</a>。</p>

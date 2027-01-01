@@ -14,7 +14,7 @@
 
 <h2>玉から離して置く</h2>
 
-<p>練習用の場面に Sphere を一つ作ります。<br>
+<p>練習用の場面に Sphere を一つ作り、Position を (0, 0, 0) にします。<br>
 Main Camera は Sphere と同じ階層に置き、Rotation を (50, 0, 0) にします。<br>
 <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で FollowBall を作り、保存後に Main Camera へドラッグします。</p>
 
@@ -45,9 +45,7 @@ public sealed class FollowBall : MonoBehaviour
 <h2>回転を試す</h2>
 
 <p>再生中に Sphere の Position X を 2、Rotation Z を 90 にします。<br>
-カメラも右へ 2 動き、画面が傾かなければ成功です。</p>
+カメラの Position は (0, 6, −5) から (2, 6, −5) に変わります。玉と同じだけ右へ動いても、カメラの Rotation は (50, 0, 0) のままです。</p>
 
 <p>映らない場合は Target とカメラの角度を確認します。<br>
 「コインの小径」には追従処理が入っているので、同時に二つの処理で位置を変えないようにします。</p>
-
-<p>次に試す　<a href="#Unity-Vectors">位置の差を計算する</a>　／　<a href="#Home">ホームに戻る</a></p>

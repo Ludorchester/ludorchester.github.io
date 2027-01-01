@@ -1,7 +1,5 @@
 <h1>GitHub Actions と CI — Roll-a-Ball の実例</h1>
 
-<p><a href="#s0">チーム開発の目次</a> · <a href="#Project-Roll-a-Ball">Roll-a-Ball の開発事例</a></p>
-
 <p><mark title="変更を重ねるたびに、テストなどを自動で行って問題を早く見つける仕組みです。">CI</mark>（継続的インテグレーション）は、変更を取り込む前後に、決めた検査を自動で実行する仕組みです。<br>
 Roll-a-Ball では <mark title="コードを送ったときなどに、検査や通知を自動で実行する GitHub の機能です。">GitHub Actions</mark> でコードの書式チェックを実行し、Unity の <mark title="Unity が素材を見分けるための番号や、取り込み設定を保存するファイルです。"><code>.meta</code></mark> を検査する設定も用意しました。<br>
 同じ GitHub Actions で、<mark title="やることや不具合、担当者などを記録して相談する場所です。">Issue</mark> と <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark> の動きを Discord に知らせ、担当者やレビュワーが GitHub の該当ページへ進めるようにしました。</p>
@@ -78,7 +76,7 @@ Unity Editor でのコンパイル、Play モードでの挙動、Windows／WebG
 </ul>
 </details>
 
-<h2>実例　成功ログを検査パスと照合する</h2>
+<h2><a name="topic2"></a>実例　成功ログを検査パスと照合する</h2>
 
 <p>現在の Meta Check は、リポジトリ直下から <code>Assets</code> を走査します。<br>
 Roll-a-Ball の実際のアセットは <code>Roll-a-Ball/Assets</code> にあります。<br>
@@ -108,7 +106,7 @@ Python の <code>os.walk</code> は対象ディレクトリが存在しない場
 Discord で気づいた人が、GitHub に残したタスク・確認手順へそのまま進めます。</li>
 <li><strong>ブラウザーで遊べるビルドの配布は別の工程として記録する。</strong><br>
 Roll-a-Ball では、Unity のメニューから WebGL を生成し、Pages の到達確認後に Discord へ URL を通知しました。<br>
-<a href="#Project-Roll-a-Ball-Testing">制作支援・検証・ビルド</a></li>
+<a href="#Project-Roll-a-Ball-Testing/topic2">Windows 版とブラウザー版を共有した記録</a></li>
 </ul>
 
 <h2>赤い印が出たときの読み方</h2>

@@ -93,7 +93,10 @@ let guide=-1
 const expanded=new Map()
 function readRoute(){
  if(proof)return {page:proof.slug,part:'',via:-1}
- const [slug,part]=location.hash.slice(1).split('/')
+ const [slug,...parts]=location.hash.slice(1).split('/')
+ // Preserve bookmarks from the design preview.
+ if(slug==='tree')return {page:'astrarium',part:parts[1]||'',via:-1}
+ const part=parts[0]
  const [page,via]=slug.split('?guide=')
  return {page:page||'Home',part,via:sectionIndex('s'+via)}
 }
@@ -109,7 +112,7 @@ const link=(slug,text,cls='')=>'<a class="'+cls+'" href="'+(slug==='editor'?'edi
 const buttonSearch='<button class="searchBtn" data-find title="分野・記事・操作名を検索">'+ic('search')+'<span>記事を検索</span><kbd>/</kbd></button>'
 const searchbar=()=>'<label class="bigsearch">'+ic('search')+'<input type="search" placeholder="記事や操作名を検索（例：プル）" aria-label="分野・記事・操作名を検索" value="'+esc(q)+'"><kbd>/</kbd></label>'
 function buildHeader(){
- document.body.dataset.view=route==="Home"?"home":library[route]?"article":"index"
+ document.body.dataset.view=route==="Home"?"home":route==="astrarium"?"tree":library[route]?"article":"index"
  $('header').innerHTML='<div class="bar">'+link('Home','<span class="logo"></span><span>Ludorchester</span>','brand')+'<div class="nav">'+link('Home','ホーム',route==='Home'?'here':'')+link('Learning-Roadmap','学習ロードマップ',route==='Learning-Roadmap'?'here':'')+link('all','記事一覧',route==='all'?'here':'')+'</div><div class="tools"><a class="editor-link" href="editor/" aria-label="Stella Editor で記事を書く" title="記事を書く"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22 17 8M6 19C5 3 18 3 22 2l-2 9-6 2h4c-3 5-7 6-12 6Z"/></svg><span>記事を書く</span></a>'+buttonSearch+'<a href="#saved" class="saved" aria-label="保存した記事" title="保存した記事">'+ic('save')+'<span>保存した記事</span></a><button id="motion" aria-label="背景と画面遷移の動き" title="アニメーションの切り替え"></button></div></div><div id="progress" aria-hidden="true"></div>'
 }
 function updateMeta(x){
@@ -283,6 +286,11 @@ function rememberReading(el){
  const lookup=modal.contains(el)?{q,filter,y:$('.matches',modal).scrollTop,x:$('.chips',modal).scrollLeft}:null
  if(route==='Home'&&indexView){
   history.replaceState({stella:{index:indexView.snapshot(),lookup,y:scrollY}},'')
+ }else if(route==='astrarium'){
+  history.replaceState({stella:{...history.state?.stella,lookup,y:scrollY}},'')
+  if(el.closest('.tree-stage')&&Object.hasOwn(library,el.hash.slice(1))){
+   pendingReturn={steps:1,title:'Astrarium　／　'+$('.tree-heading').textContent}
+  }
  }else if(lookup)history.replaceState({stella:{lookup,y:scrollY}},'')
  if(route==='all'){
   history.replaceState({stella:{lookup,search:{q,filter,y:scrollY}}},'')
@@ -355,7 +363,7 @@ function render(preserve=false){
  let old=preserve&&all('article h2,article h3,article p,article pre').findIndex(x=>x.getBoundingClientRect().bottom>86)
  const open=preserve?all('article details').map(x=>x.open):[]
  hideTip();buildHeader()
- let content=route==='updates'?updateHistory():route==='Home'?home():route==='all'?'<h1>記事を探す</h1>'+searchbar()+'<div class="chips"></div><div class="matches"></div>':route==='saved'?list('保存した記事',saved)+(saved.length?'':'<p>記事のしおりマークを押すと、ここに保存できます。</p>'+link('all','記事一覧を開く '+ic('arrow'))):sectionIndex(route)>=0?section(sectionIndex(route)):library[route]?reader(route):link('Home','ホームに戻る')
+ let content=route==='astrarium'?'<div class="tree-stage"></div>':route==='updates'?updateHistory():route==='Home'?home():route==='all'?'<h1>記事を探す</h1>'+searchbar()+'<div class="chips"></div><div class="matches"></div>':route==='saved'?list('保存した記事',saved)+(saved.length?'':'<p>記事のしおりマークを押すと、ここに保存できます。</p>'+link('all','記事一覧を開く '+ic('arrow'))):sectionIndex(route)>=0?section(sectionIndex(route)):library[route]?reader(route):link('Home','ホームに戻る')
  $('#layout').innerHTML='<main class="'+(route==='Home'?'front':'inside')+'">'+(content.html??content)+'</main>'
  if(content.article)$('main article').replaceWith(content.article)
  $('#credits').innerHTML='<span>✦　LUDORCHESTER　 /　 開発 Wiki</span>'+link('Start-Here','このサイトの使い方')+link('Home','ホームに戻る　↑')
@@ -367,7 +375,7 @@ function render(preserve=false){
  all('article details').forEach((x,j)=>{if(open[j])x.open=true})
  if(preserve&&old>=0)all('article h2,article h3,article p,article pre')[old]?.scrollIntoView()
  else if(!restoreReading())scrollAnchor()
- document.title=(library[route]?.title||(sectionIndex(route)>=0?groups[sectionIndex(route)]:({updates:'更新履歴',saved:'保存した記事',all:'記事一覧',Home:'開発 Wiki'})[route])||'Stella')+' ｜ Ludorchester'
+ document.title=(library[route]?.title||(sectionIndex(route)>=0?groups[sectionIndex(route)]:({astrarium:'Astrarium',updates:'更新履歴',saved:'保存した記事',all:'記事一覧',Home:'開発 Wiki'})[route])||'Stella')+' ｜ Ludorchester'
  document.dispatchEvent(new CustomEvent('pageready',{detail:route}))
 }
 function openSearch(){
@@ -444,7 +452,7 @@ function routeChanged(){
  const {page:next,part,via}=readRoute()
  const previous=route,returnToEntry=guide===-1
  if($('.guide'))expanded.set(route,all('.subject').map(x=>x.open))
- if(next===route&&via===guide){
+ if(next===route&&via===guide&&next!=='astrarium'){
    if(modal.open)modal.close()
    try{anchor=decodeURIComponent(part||'')}catch{anchor=''}
    hideTip();if(!restoreReading())scrollAnchor();return

@@ -58,6 +58,5 @@ public sealed class ScoreButton : MonoBehaviour
 Button の On Click () の ＋ を押し、空欄に Canvas を入れ、No Function → ScoreButton → AddPoint() を選びます。</p>
 
 <p>再生して一回押すごとに数字が増え、四回目も 3 / 3 で止まれば成功です。<br>
+一度で 2 点増えたら、On Click () に <code>AddPoint()</code> を二つ登録していないか見直します。<br>
 反応しないときは Hierarchy の EventSystem が一つだけあり、<mark title="キーボードなどの操作を読み取る Unity の仕組みです。">Input System</mark> 利用時は Input System UI Input Module が付いているか確認します。</p>
-
-<p>次に試す　<a href="#Unity-Scenes">ボタンで場面を切り替える</a>　／　<a href="#Home">ホームに戻る</a></p>

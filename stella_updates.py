@@ -64,6 +64,12 @@ PALETTE = {
     '修正': 0xF2A18C,
 }
 
+RELEASE_IMAGES = {
+    'stella-editor-launch': 'stella-editor.png',
+    'stella-editor-submit': 'stella-editor.png',
+    'astrarium-launch': 'astrarium.png',
+}
+
 
 def discord_summary(text):
     """Prefer a balanced phrase break over a one-word wrap on narrow screens."""
@@ -92,8 +98,8 @@ def payload(items):
         heading = f'✦　更新まとめ（{len(items)}件）'
     if first['target'] == 'editor':
         lines = [line.replace(SITE + '#editor', SITE + 'editor/') for line in lines]
-    editor_release = item['id'] in {'stella-editor-launch', 'stella-editor-submit'}
-    if editor_release:
+    release_image = RELEASE_IMAGES.get(item['id'])
+    if release_image:
         heading = '✦　大型アップデート'
     embed = {
         'author': {'name': heading + '　·　' + item['date'].replace('-', '.')},
@@ -101,8 +107,8 @@ def payload(items):
         'color': PALETTE[item['kind']] if len(items) == 1 else PALETTE['お知らせ'],
         'description': '\n'.join(lines),
     }
-    if editor_release:
-        embed['image'] = {'url': SITE + 'images/stella-editor.png'}
+    if release_image:
+        embed['image'] = {'url': SITE + 'images/' + release_image}
         embed['color'] = 0xF4CB81
     if len(items) > 1:
         rest = [f"{x['kind']}　[{markdown(x['title'])}]({SITE}#updates/{x['id']})"

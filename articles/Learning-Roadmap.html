@@ -112,7 +112,7 @@
 
 <details class="support">
 <summary>箱が見えないとき</summary>
-<p><a href="#Unity-Objects">見た目を担当する部品</a>のチェックを確認します。</p>
+<p>Hierarchy で Cube を選び、Scene ビューにマウスを置いて F キーを押します。箱が見えなければ、Inspector で Mesh Renderer にチェックが入っているか確かめます。</p>
 </details>
 
 <h3>2　数を変える（★1・★2）</h3>
@@ -125,7 +125,7 @@
 
 <details class="support">
 <summary>赤いエラーが出たとき</summary>
-<p><a href="#Unity-Errors">エラーの最初の一行</a>を読みます。</p>
+<p>Console の最初の赤い行をダブルクリックします。ファイル名の後ろの数字は<a href="#Unity-Errors/cs1002">行と列</a>です。</p>
 </details>
 
 <p><strong>差分を読む</strong>　数字を変えた行を SourceTree で探します。動きを確かめたら、箱の配置とは別のコミットにしておくと、後から計算の変更だけを追えます。</p>
@@ -141,7 +141,7 @@
 
 <details class="support">
 <summary>コインの数が増えないとき</summary>
-<p><a href="#Unity-CSharp-Exercises">解答と場面の設定</a>の問3で、玉とコインのどちらに何を付けたかを見比べます。</p>
+<p>玉の Collider は Is Trigger をオフ、コインはオンにします。変化がなければ、<a href="#Unity-CSharp-Exercises/問3玉が触れたコインを一度だけ加算する">問3の解答と場面の設定</a>で、二つのスクリプトの付け先を見比べます。</p>
 </details>
 
 <h3>4　ゲームを作る（★5）</h3>

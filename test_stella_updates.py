@@ -52,6 +52,18 @@ class UpdatesTest(unittest.TestCase):
         self.assertIn(news.SITE + 'editor/', embed['description'])
         self.assertEqual(embed['image']['url'], news.SITE + 'images/stella-editor.png')
 
+    def test_astrarium_launch(self):
+        item = dict(self.item, id='astrarium-launch', kind='機能追加',
+                    links=[dict(label='星図を開く', target='astrarium')])
+        payload = news.payload([item])
+        embed, = payload['embeds']
+        self.assertIn('大型アップデート', embed['author']['name'])
+        self.assertIn(news.SITE + '#astrarium', embed['description'])
+        self.assertEqual(embed['image']['url'], news.SITE + 'images/astrarium.png')
+        self.assertTrue((news.ROOT / 'docs/images/astrarium.png').is_file())
+        self.assertEqual(payload['allowed_mentions']['parse'], [])
+        self.assertNotIn('image', news.payload([dict(item, id='other')])['embeds'][0])
+
     def test_related_and_category(self):
         links = self.item['links'] + [dict(label='使い方', target='Home')]
         item = dict(self.item, links=links, summary='一文目です。二文目です。')
