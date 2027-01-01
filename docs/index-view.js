@@ -331,10 +331,16 @@ window.stellaIndex = function () {
       const threshold = $('header').offsetHeight
       bar.classList.toggle('docked',panel.getBoundingClientRect().top <= threshold)
     }
-    for (const event of ['scroll','resize']) {
-      window.addEventListener(event,dock,{signal:catalogScroll.signal,passive:true})
+    // Keep a docked filter reachable with no results. Count the news and footer
+    // towards the viewport height so we only reserve the missing space.
+    const fit = () => {
+      const tail = $('#credits').getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom
+      panel.style.setProperty('--catalog-tail',tail+'px')
+      dock()
     }
-    dock()
+    window.addEventListener('scroll',dock,{signal:catalogScroll.signal,passive:true})
+    window.addEventListener('resize',fit,{signal:catalogScroll.signal})
+    fit()
     const group = $('.index-list')
     const input = $('.refine input')
     const nodes = new Map(all('[data-subject]',group).map(el=>[Number(el.dataset.subject),el]))
@@ -357,20 +363,27 @@ window.stellaIndex = function () {
         showSubject(visible.has(selected) ? selected : first)
       }
     }
-    function reset() {
-      input.value=''
-      input.oninput()
-      input.focus()
-    }
-    input.oninput = () => {
+    function applyFilter(event) {
+      if (event && (event.isComposing || input.value===termFilter)) return
       indexPassage.cancelSelection()
       clearSnapshot()
+      // Reveal the first result under the sticky bar without undocking it.
+      const offset = Math.ceil(panel.getBoundingClientRect().top - bar.getBoundingClientRect().top)
+      if (offset<0) window.scrollBy({top:offset,behavior:'instant'})
       detailOpen = false
       $('.index-layout').classList.remove('showing-pages')
+      group.scrollTop = 0
       update()
     }
+    function reset() {
+      input.value=''
+      applyFilter()
+      input.focus({preventScroll:true})
+    }
+    input.oninput = applyFilter
+    input.addEventListener('compositionend',applyFilter)
     input.onkeydown = e=>{
-      if (e.isComposing) return
+      if (e.isComposing || e.keyCode===229) return
       if (e.key==='Escape') reset()
       if (e.key==='Enter') $('[data-subject]:not([hidden]) .pick',group)?.click()
     }
