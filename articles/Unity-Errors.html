@@ -1,4 +1,4 @@
-<h1>Console の赤い行からエラーの原因を探す</h1>
+<h1>Console の赤い行から原因を探す</h1>
 
 <p><mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> は Window → General → Console で開きます。<br>
 最初の赤い行を選び、全文を下の欄で読みます。</p>
@@ -12,7 +12,7 @@
 </ul>
 </details>
 
-<h2><a name="topic0"></a>再生できないとき</h2>
+<h2><a name="topic0"></a>再生できないとき　CS1002</h2>
 
 <p>Console の赤い行をダブルクリックすると、エラーのあるファイルが開きます。ファイル名の後ろの <code>(25,10)</code> は、上から 25 行目、左から 10 列目を指します。</p>
 
@@ -26,13 +26,13 @@
 
 <p>ファイルを保存して Unity に戻り、コンパイルが終わったら Console を確認します。一か所直すと後のエラーも消えることがあるので、残った赤い行の先頭から調べます。</p>
 
-<h2><a name="topic1"></a>再生中に止まるとき</h2>
+<h2><a name="topic1"></a>再生中に参照エラーが出たとき</h2>
 
-<p>NullReferenceException は、使おうとした相手がないときに出ます。<br>
-下の欄から自分の <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> 内の .cs が載った行を探します。</p>
+<p><code>NullReferenceException</code> は、値が <code>null</code> のまま、そのオブジェクトの情報を読もうとしたときなどに出ます。Console の詳細から、自分の <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> 内の <code>.cs</code> と行番号が書かれた行を探します。</p>
 
-<p>たとえば <code>target.position</code> で失敗したら、停止してその部品の Target 欄を確認します。<br>
-<mark title="どの物や部品を使うかを示すつながりです。">参照</mark> が None なら対象を入れ、Clear で古い表示を消して同じ操作を繰り返します。同じ行のエラーが消え、相手の座標が読めるか確かめます。</p>
+<p>たとえば <code>target.position</code> でエラーが出たら、調べるのは <code>target</code> です。Inspector で指定する変数なら、再生を止めてスクリプトを付けた GameObject を選びます。</p>
+
+<p>Target 欄が None なら<mark title="どの物や部品を使うかを示すつながりです。">参照</mark>が未設定です。座標を読みたい GameObject を Hierarchy から Target にドラッグします。Console の Clear で古い表示を消し、同じ操作でエラーが再発するか確かめます。</p>
 
 <p>相談するときは「再生直後、Player.cs の 25 行目、Target は Cube」のように、操作、エラー全文、設定を添えます。<br>
 個人名を含むパスは伏せましょう。</p>

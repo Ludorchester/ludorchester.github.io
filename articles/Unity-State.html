@@ -21,7 +21,7 @@
 <h2>操作できる時間を決める</h2>
 
 <p><mark title="キーボードなどの操作を読み取る Unity の仕組みです。">Input System</mark> を使います。初めて使う場合は、<a href="#Unity-Input/topic0">パッケージの導入と入力設定</a>を先に確認します。<br>
-空の物を GameManager と名付けます。<br>
+Hierarchy で Create Empty を選び、空の GameObject を GameManager と名付けます。<br>
 <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で RoundManager を作り、保存後に GameManager へドラッグします。</p>
 
 <p><strong>完成コード</strong>　RoundManager.cs の中身をすべて置き換えます。</p>
@@ -55,4 +55,4 @@ public sealed class RoundManager : MonoBehaviour
 再生し、Game をクリックして Space、Enter、Space 四回の順に押します。</p>
 
 <p>開始前の Space では記録が出ません。Enter で <code>Playing</code>、続く三回の Space で <code>Playing 1</code>、<code>Playing 2</code>、<code>Clear 3</code> と出ます。四回目に新しい行が増えないことも確かめます。<br>
-二点ずつ増えるように見えたら同じ部品が複数ないか確認します。</p>
+同じ得点が二回ずつ出るときは、シーン内に RoundManager が二つないか確認します。</p>

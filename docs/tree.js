@@ -115,6 +115,7 @@ const treeCaptions={
  'Git-Recovery':'Git の退避・取消・競合',
  'Team-Playtest-Checklist':'プレイテストと記録',
  'Unity-Inspector':'Inspector の参照設定',
+ 'Unity-Errors':'Unity のエラーの読み方',
  'Unity-Objects':'シーンとオブジェクト',
  'Unity-Scenes':'シーンの切り替え',
  'Unity-Camera':'追従カメラ',

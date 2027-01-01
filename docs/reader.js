@@ -296,7 +296,7 @@ function rememberReading(el){
   history.replaceState({stella:{lookup,search:{q,filter,y:scrollY}}},'')
  }
  if(!$('article'))return
- const links=all('article a[href]')
+ const links=all('article a[href],.contribute a[href]')
  const at=links.indexOf(el)
  const origin=originInfo()
  const snap={
@@ -309,7 +309,7 @@ function rememberReading(el){
  if(target===route){
   if(origin)pendingReturn={...origin,steps:origin.steps+1}
  }else if(at>=0&&library[target]){
-  const heading=all('article h2,article h3').filter(x=>!x.closest('details:not([open])')&&(x.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)
+  const heading=el.closest('.contribute')?null:all('article h2,article h3').filter(x=>!x.closest('details:not([open])')&&(x.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)
   const part=heading?.querySelector(':scope > span:last-child')?.textContent||heading?.textContent
   const label=route==='Learning-Roadmap'?'学習ロードマップ':library[route].label
   pendingReturn={steps:1,title:label+(part?'　／　'+part.trim():'')}
@@ -323,7 +323,7 @@ function restoreReading(){
   c.classList.toggle('wrapped',!!snap.wraps[i])
   $('[data-fold]',c)?.setAttribute('aria-pressed',String(!!snap.wraps[i]))
  })
- const a=all('article a[href]')[snap.at]
+ const a=all('article a[href],.contribute a[href]')[snap.at]
  scrollTo(0,snap.y)
  if(a&&a.getClientRects().length){
   const pos=Math.max($('header').offsetHeight+54,Math.min(snap.top,innerHeight-70))

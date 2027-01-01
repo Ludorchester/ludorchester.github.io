@@ -1,5 +1,27 @@
 const updates=[
   {
+    "id": "wiki-writing-and-feedback",
+    "date": "2027-01-01",
+    "kind": "新着記事",
+    "title": "記事を書きたい、ここを直してほしい。ホームに2つのガイドを追加しました",
+    "summary": "記事に説明を足してほしいときは、気になる一文を選んで画面上部の吹き出しを押すと、その箇所を引用して依頼できます。初めて記事を書く方には、Stella Editor で下書きから掲載依頼まで進める手順を画面写真付きで紹介します。あわせて既存の30記事と分野別の分類を見直しました。",
+    "links": [
+      {
+        "label": "記事の書き方を見る",
+        "target": "Wiki-Writing"
+      },
+      {
+        "label": "修正・加筆の頼み方を見る",
+        "target": "Wiki-Feedback"
+      },
+      {
+        "label": "学習ロードマップ",
+        "target": "Learning-Roadmap"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "astrarium-launch",
     "date": "2027-01-01",
     "kind": "機能追加",

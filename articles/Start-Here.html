@@ -1,9 +1,11 @@
 <h1>Stella の使い方と担当別の資料</h1>
 
 <p>ゲームの企画、実装、絵や音の制作に使う手順と、チームで作った作品の記録をまとめています。<br>
-初めて参加する方は、<strong><a href="#Learning-Roadmap">担当別の学習ロードマップ</a></strong>で最初の課題を選べます。</p>
+初めて参加する方は、<strong><a href="#Learning-Roadmap">担当別の学習ロードマップ</a></strong>で公開中の課題と準備中の分野を確認できます。</p>
 
-<p>探す言葉が分かっているときは、検索欄に「Unity エラー」のようにタイトルの一部を入力してください。<br>
+<p>記事を投稿する方は<a href="#Wiki-Writing">Stella Editor での書き方</a>へ。間違いを見つけたときや、手順を補ってほしいときは<a href="#Wiki-Feedback">修正・加筆の頼み方</a>を確認できます。</p>
+
+<p>検索欄には「Unity エラー」や「CS1002」のように、記事名に含まれる言葉を入力します。<br>
 「プル」「Cherry-pick」のような操作名でも、<a href="#s9">Git</a> の説明と図に直接進めます。<br>
 関連記事を開いたら、画面上の「続きに戻る」で読んでいた行に戻れます。</p>
 
@@ -33,7 +35,7 @@
 <p><a href="#Learning-Roadmap/common">最初の課題　受け渡しの確認</a></p>
 
 <p>制作に参加するときは、まず<a href="#Asset-Management">素材の保存先と受け渡し方</a>を確認します。<br>
-作ったものを試してもらうときは、<a href="#Team-Playtest-Checklist">確認結果の書き方</a>を使えます。</p>
+作ったものを試してもらうときは、<a href="#Team-Playtest-Checklist/topic0">確認結果の書き方</a>を使えます。</p>
 
 <details class="support">
 <summary>環境構築とチーム開発の手順</summary>
@@ -46,7 +48,8 @@
 <summary>変更の提出と困ったときの対処</summary>
 <ul>
   <li><a href="#Team-First-PR">初めての <mark title="変更内容を確認して、チームの作業に取り込んでもらうための依頼です。">PR</mark></a></li>
-  <li><a href="#Unity-Git-Troubleshooting">Unity・Git で困ったとき</a></li>
+  <li><a href="#Unity-Git-Troubleshooting">Unity の起動・入力・素材のトラブル</a></li>
+  <li><a href="#Unity-Git-Troubleshooting/git-で止まった">Git の認証に失敗したときや Push を拒否されたとき</a></li>
   <li><a href="#Git-Recovery">Git の復旧と競合</a></li>
 </ul>
 </details>
@@ -55,17 +58,13 @@
 
 <p>遊びの面白さを仲間に伝えるときは<a href="#Game-Plan">企画書</a>、操作したときの動きや例外を決めるときは<a href="#Game-Spec">仕様書</a>の記入例を使えます。</p>
 
-<p><a href="#Learning-Roadmap/planning">次の試遊会で遊べる範囲と担当を決める</a></p>
-
 <h2><a name="design"></a>ゲームデザイン</h2>
-
-<p><a href="#Learning-Roadmap/design">最初の課題　紙で遊び方を試す</a></p>
 
 <p>「初めて遊ぶ人に、次の目的地が伝わるか」を<a href="#Team-Playtest-Checklist"><mark title="実際に遊んでもらい、操作やルールが伝わるかを確かめることです。">プレイテスト</mark></a>で確かめます。</p>
 
 <details class="support">
 <summary>ステージ作りの参考資料</summary>
-<p><a href="#Project-Roll-a-Ball-Development">ステージの道筋を作った事例</a>や、<a href="#Unity-Tilemap">マス目に合わせて地形を置く手順</a>も参考にできます。</p>
+<p><a href="#Project-Roll-a-Ball-Development">Roll-a-Ball でステージの道筋を作った事例</a>を読めます。</p>
 </details>
 
 <h2><a name="unity"></a><a name="engineering"></a>ゲームエンジニア</h2>
@@ -78,14 +77,14 @@
 
 <details class="support">
 <summary>次の実習とエラーの対処</summary>
-<p><a href="#Unity-Inspector">スクリプトに操作する相手を指定</a>します。<br>
+<p><a href="#Unity-Inspector">Inspector の Target 欄に Cube を指定</a>して、X 座標を読みます。<br>
 <a href="#Unity-Errors">エラーの読み方</a>を覚えたら、<a href="#First-Game">コイン集めゲームの制作</a>に挑戦できます。</p>
 </details>
 
 <details>
 <summary>Unity の仕組み・入力・カメラ</summary>
 <ul>
-  <li><a href="#Unity-Objects">場面と部品の関係</a></li>
+  <li><a href="#Unity-Objects">Scene・GameObject・Component の関係</a></li>
   <li><a href="#Unity-Vectors">座標とベクトル</a></li>
   <li><a href="#Unity-Physics">物理と当たり判定</a></li>
   <li><a href="#Unity-Prefab">Prefab の編集</a></li>
@@ -132,23 +131,19 @@
 
 <h2><a name="tools"></a>ツール開発</h2>
 
-<p><a href="#Learning-Roadmap/tools">繰り返す作業を減らす方法を考える</a></p>
+<p><a href="#Learning-Roadmap/tools">繰り返す作業を減らす課題</a>と、<a href="#Team-GitHub-Actions">GitHub Actions でチェックを自動化した事例</a>があります。</p>
 
 <h2><a name="art"></a>アート／UI</h2>
 
-<p><a href="#Learning-Roadmap/art">最初の課題　色と配置で見分けやすくする</a></p>
+<p><a href="#Unity-Material">色や模様を付ける</a>、<a href="#Unity-Animation">扉の動きを作る</a>、<a href="#Unity-UI">得点やボタンを配置する</a>手順を扱います。タイルの絵とマス目が合わないときは、<a href="#Unity-Tilemap">Tilemap のサイズ調整</a>を確認します。</p>
 
-<p><a href="#Unity-Material">色や模様を付ける</a>、<a href="#Unity-Animation">扉の動きを作る</a>、<a href="#Unity-UI">得点やボタンを配置する</a>手順を扱います。<br>
-<mark title="画面に表示される文字やボタンなど、情報を伝えたり操作を受けたりする部分です。">UI</mark> の画像を渡す前に、<a href="#Asset-Management">編集用データとゲーム用画像の保存先</a>を確認しましょう。</p>
+<p><mark title="画面に表示される文字やボタンなど、情報を伝えたり操作を受けたりする部分です。">UI</mark> の画像を渡す前に、<a href="#Asset-Management">編集用データとゲーム用画像の保存先</a>を確認しましょう。</p>
 
 <h2><a name="scenario"></a>シナリオ</h2>
 <p><a href="#Scenario-First-Scene">題材を選び、ゲームの一場面を書く</a><br>
-<a href="#Scenario-Finish-a-Story">飽き性のためのシナリオ講座　物語を最後まで書く</a><br>
-<a href="#Learning-Roadmap/scenario">書いた場面をチームで読み合わせる</a></p>
+<a href="#Scenario-Finish-a-Story">飽き性のためのシナリオ講座　物語を最後まで書く</a></p>
 
 <h2><a name="sound"></a>サウンド</h2>
-
-<p><a href="#Learning-Roadmap/sound">最初の課題　合図の聞き取りやすさを試す</a></p>
 
 <p><a href="#Unity-Audio"><mark title="場面の雰囲気を作るために、背景で流れる音楽です。">BGM</mark> と効果音を鳴らす</a>では、音楽を流したまま短い音を重ねます。<br>
 音源を渡すときは、<a href="#Asset-Management">素材の共有ルール</a>に沿って編集用データとゲームで使う音源を分けます。</p>
@@ -172,7 +167,7 @@
 <h2>記事を追加・更新するとき</h2>
 <p>「コインを拾った後の動作を確認する」と書いたら、次の人はどこを見ればいいでしょうか。</p>
 <p><strong>記入例</strong>　得点が 0 のときにコインを一枚拾う。その場所をもう一度通っても、表示が 1 / 3 のままなら、同じコインで二度得点していない。</p>
-<p>これなら、別の人も同じ操作で試せます。<a href="#Team-Playtest-Checklist">プレイテストの記入例</a>では、試せなかった環境も書き添えています。</p>
+<p>これなら、別の人も同じ操作で試せます。<a href="#Team-Playtest-Checklist/topic0">動作確認の記入例</a>では、試せなかった環境も書き添えています。</p>
 
 <p>企画やシナリオでは、意見が分かれる場面が手掛かりになります。<a href="#Game-Spec">ゲーム仕様書の書き方</a>は、ダッシュ中に壁にぶつかったら止まるか、跳ね返るか、という問いから始まります。自分の案を紹介するときは、その選択で遊び方や台詞がどう変わるかも見せてください。</p>
 
@@ -181,7 +176,8 @@
 <li>読者が検索しそうな言葉で既存の記事を探します。同じ疑問を扱っていたら、その記事に足りない手順や例を足します。</li>
 <li>リンクを開かずに手順を試します。箱が消えたときに Inspector で Mesh Renderer のチェックを見る、といった短い補足はその場に書きます。別の手順に進むときは、どんな場合に必要かを添えて該当する章へ案内します。</li>
 <li>目次だけを読みます。「解決方法」では場所が分かりにくければ、「再生できないとき」のように症状を見出しにします。短い回答なら見出しは省けます。</li>
-<li>話題が変わるところで段落を分けます。初めての人が迷う言葉は、その場で短く説明します。Editor の「言葉に説明を付ける」を使うと、プレビューで用語の一覧も確認できます。</li>
+<li>画面に出る名前を使い、初めての人が迷う言葉はその場で短く説明します。「相手を指定する」だけでは、何をどこに入れるか分かりません。「Manager を選び、Cube を Inspector の Target 欄にドラッグする」なら、画面と見比べながら試せます。</li>
+<li>詳しい用語の説明は、Editor の「言葉に説明を付ける」で追加できます。プレビューで用語の一覧を確認します。</li>
 <li>順番が大事な操作には番号を振ります。説明だけでは位置や動きが伝わりにくいときは、該当する手順のそばに図を置きます。</li>
 <li>試した環境や判断の根拠を確認します。練習用の数値や架空の出来事は、実際の制作記録と区別できるように「例」と明記します。チームの事例には、公開できる範囲で当時の Issue、PR、コードへのリンクを添えます。</li>
 </ul>

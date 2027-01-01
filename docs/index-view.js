@@ -297,6 +297,19 @@ window.stellaIndex = function () {
     })
   }
 
+  function contributionGuides() {
+    const shortcuts = [
+      ['Wiki-Writing','記事の書き方','下書きから掲載依頼まで',
+        '<path d="M12 51 39 24M18 45C19 28 31 14 52 11c-1 8-4 14-8 19l-9 2 5 2c-6 6-13 10-22 11ZM15 53h24"/>'],
+      ['Wiki-Feedback','修正・加筆の頼み方','気になる箇所を引用して伝える',
+        '<path d="M40 36H25l-10 8v-8h-1a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5ZM18 22h18M18 28h10M51 25a5 5 0 0 1 4 5v11a5 5 0 0 1-5 5h-1v7l-9-7H26"/>']
+    ]
+    return '<nav class="wiki-guides" aria-label="Wiki への参加方法">'+shortcuts.map(([slug,title,note,art])=>
+      link(slug,'<svg class="guide-sign" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke-width=".65" opacity=".45"/>'+
+        art+'<path stroke="none" fill="currentColor" d="M12 5q.5 6 6 6-5.5 0-6 6-.5-6-6-6 5.5 0 6-6M55 42q.5 8 8 8-7.5 0-8 8-.5-8-8-8 7.5 0 8-8"/></svg>'+
+        '<span><strong>'+title+'</strong><small>'+note+'</small></span>'+ic('arrow'))
+    ).join('')+'</nav>'
+  }
   function homeCatalog(main) {
     const field = $('.sky input',main)
     field.setAttribute('aria-haspopup','dialog')
@@ -304,7 +317,7 @@ window.stellaIndex = function () {
     const items = order.map(indexSubject).join('')
     const content = '<div class="index-layout"><div class="index-list">'+items+'</div><section id="subject-pages" tabindex="-1"></section></div>'
     main.insertAdjacentHTML('beforeend',
-      '<section class="catalog"><div class="catalog-head"><div class="catalog-title">'+star+
+      contributionGuides()+'<section class="catalog"><div class="catalog-head"><div class="catalog-title">'+star+
       '<h2>分野から探す</h2><span class="total" role="status"></span>'+link('astrarium',ic('spark')+'Astrarium','tree-shortcut')+'</div>'+
       '<div class="catalog-tools"><label class="refine">'+lens+
       '<input type="text" aria-label="分野を絞り込む" placeholder="分野を絞り込む" autocomplete="off"></label>'+

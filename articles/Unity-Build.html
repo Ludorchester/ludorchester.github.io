@@ -1,4 +1,4 @@
-<h1>Windows と Web で起動を確かめる</h1>
+<h1>配布前に Windows と Web で起動を確かめる</h1>
 
 <p><mark title="ゲームを編集画面の外で遊べる形にまとめる作業です。">ビルド</mark> したゲームを初めて遊ぶ人と同じ手順で開きます。<br>
 まず再生を停止し、使う <mark title="ステージやタイトルなど、一つの場面を保存する単位です。">Scene</mark> を保存します。</p>
@@ -17,10 +17,11 @@
 <p>Unity Hub の Installs で使用中の Editor の歯車から Add modules を開きます。<br>
 Web 向けには Web Build Support を追加します。</p>
 
-<p>Unity に戻ります。<br>
-以下では対象が一覧になければ Add Build Profile から Windows または Web を追加します。<br>
-File → Build Profiles で対象のプロファイルを選び、必要なら Switch Profile で切り替えます。<br>
-Scene List で Add Open Scenes を押し、遊びたい場面にチェックを入れて有効な一覧の先頭に置きます。</p>
+<ol>
+<li>Unity の File → Build Profiles を開きます。Windows または Web が一覧になければ、Add Build Profile で追加します。</li>
+<li>配布先に合わせてプロファイルを選び、必要なら Switch Profile で切り替えます。</li>
+<li>最初に遊んでほしいシーンが Scene List になければ、そのシーンを開いて Add Open Scenes を押します。チェックを入れ、有効なシーンの先頭に移します。</li>
+</ol>
 
 <h2>Windows の場合</h2>
 

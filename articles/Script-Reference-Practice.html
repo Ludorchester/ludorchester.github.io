@@ -1,6 +1,6 @@
 <h1>Unity と C# の練習問題　コインの集計と動く足場</h1>
 
-<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <strong>練習問題</strong></p>
+<p>コイン集めゲームを作る方は問1と問3、足場を動かしたい方は問2を選んでください。</p>
 
 <details>
 <summary>用語の意味を確認する（9語）</summary>
@@ -19,16 +19,14 @@
 
 <h2>難易度で選ぶ</h2>
 
-<p>★3 の問1は数の変化を紙で追えれば始められます。<br>
-★4 の問2と問3は場面の設定とコードを組み合わせます。<br>
-難しければ<a href="#Practice-Start">★1・★2 の短い四問</a>から試します。</p>
+<p>問1（★3）は紙の上で合計を追えます。問2と問3（★4）は Unity でシーンを用意します。コードを書き始めたばかりなら、<a href="#Practice-Start">★1・★2 の四問</a>から試せます。</p>
 
 <h2><a name="練習問題"></a>練習問題</h2>
 
 <h3>問1　コインを数えてゴールを解放する</h3>
 
 <p><code>1, 2, 0, 1, 3, 2</code> 枚の受け取りを順に処理し、有効な加算のたびに合計を <mark title="プログラムのメッセージや、警告、エラーが表示される画面です。">Console</mark> に表示してください。<br>
-0 以下は飛ばし、5 枚以上になる加算は 5 に切り詰めて「ゴール解放」を一度表示し、処理を終えます。</p>
+0 以下の値は飛ばします。合計が 5 枚以上になったら表示を 5 枚で止め、「ゴール解放」を一度だけ表示して処理を終えます。</p>
 
 <p><strong>ヒント</strong>　<mark title="複数の値を順に並べ、番号で取り出せるようにしたものです。">配列</mark>と <mark title="並んだデータを一つずつ取り出し、同じ処理を繰り返す命令です。"><code>foreach</code></mark>、<mark title="今回の残りの処理を飛ばして、次の繰り返しに進む命令です。"><code>continue</code></mark>、<code>Mathf.Min</code>、<mark title="今の繰り返しなどをその場で終える命令です。"><code>break</code></mark> を使えます。<br>
 <strong>確認すること</strong>　合計は 1 → 3 → 4 → 5 と進みます。</p>
@@ -52,25 +50,22 @@
 <p>斜面を転がる玉にコインを3枚拾わせてください。<br>
 玉が各コインの <mark title="物を押し返さずに、範囲への出入りなどを検知する設定です。">Trigger</mark> に触れると、コインを消して合計を1増やします。<br>
 3枚目で「ゴール解放」を表示します。<br>
-コインが破棄されるまでに判定が再度走っても、同じコインを一度だけ数えてください。</p>
+同じコインに二度触れても加算は一度だけです。</p>
 
 <p><strong>ヒント</strong>　玉のスクリプトで <code>OnTriggerEnter</code> を受け取り、コイン側で取得済みかどうかを持たせます。<br>
 <strong>確認すること</strong>　コイン数は 1、2、3 の順で増え、「ゴール解放」は一度だけ表示されます。</p>
 
 <p><a href="#Unity-CSharp-Exercises">3問の回答例とシーンの設定手順</a></p>
 
-<h2><a name="サンプルコード"></a>サンプルコード</h2>
+<h2><a name="サンプルコード"></a>別の例で文法を試す　HP と敵の出現位置</h2>
 
-<p>HP、ループ、配列、メソッドの使い方を、Unity 上で試せる既存のサンプルです。<br>
-例5でキーの反応を試すときは、<a href="#Unity-Input/topic0">Input System の準備</a>が必要です。</p>
+<p>ここからは上の三問とは別の例です。例1〜4は処理の抜粋です。キーを押して HP を変えるところから試すなら、<a href="#Script-Reference-Practice/topic10">例5の完成コード</a>を使います。</p>
 
 <h3>1. if 文で HP を判定する</h3>
 
-<p>ここでは、キーが押された後の HP の判定部分を取り出します。<br>
-実際にキーで試すには、このページの例5を使います。<br>
-HP を引いた結果がマイナスにならないように、<code>Mathf.Max(hp - damage, 0)</code> を使います。</p>
+<p>HP が 0 なら「ゲームオーバー！」、1〜30 なら「ピンチ！」と表示します。HP が 0 のときは両方の条件に当てはまるので、先に 0 を判定します。</p>
 
-<p><strong>部分コード</strong>　TakeDamage の中で hp と damage を使います。</p>
+<p><strong>部分コード</strong>　例5の <code>TakeDamage(int damage)</code> の波括弧の中を、次のコードで丸ごと置き換えます。元の減算を残すと、一度の入力で二回分のダメージを受けます。</p>
 
 <pre><code class="language-csharp">hp = Mathf.Max(hp - damage, 0);&#10;
 if (hp &lt;= 0)
@@ -87,14 +82,9 @@ else
 }
 </code></pre>
 
-<p><code>==</code> は「等しいかの比較」、<code>=</code> は「値を入れる代入」です。<br>
-<code>!=</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code> も条件式でよく使います。</p>
+<p><code>Mathf.Max</code> で HP の下限を 0 にしています。HP が 100 の状態から回復せずにスペースキーを 7 回押すと、HP は 30 で「ピンチ！」、10 回目には 0 で「ゲームオーバー！」と出ます。</p>
 
-<p>元のサンプルでは空の <code>GameManager</code> に <code>PlayerDamageController</code> を追加し、Inspector の <strong>Target Renderer</strong> に Cube を割り当てます。<br>
-Cube を赤く点滅させる仕組みは任意です。<br>
-<code>StartCoroutine(Blink())</code> で色を変え、少し待って元に戻す流れを確認できます。</p>
-
-<p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/IF/Script/PlayerDamageController.cs">元の教材のコード</a></p>
+<p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/IF/Script/PlayerDamageController.cs">元の教材の PlayerDamageController</a> では、ダメージを受けた Cube を点滅させています。Target Renderer はこの教材で使う設定です。</p>
 
 <h3>2. bool 型でゲームオーバーを記録する</h3>
 
@@ -122,22 +112,23 @@ HP が 0 以下になった時点で <code>isGameOver = true;</code> に切り�
 
 <h3>3. for 文で同じ処理を繰り返す</h3>
 
-<p><code>for (int i = 0; i &lt; 3; i++)</code> は、<code>i</code> を 0 から始め、3 未満の間だけ処理し、実行後に 1 ずつ増やします。<br>
-<code>i</code> は 0、1、2 と進むので、処理は 3 回実行されます。<br>
-空の GameObject にスクリプトを付け、ループの中で <code>Debug.Log(i);</code> を呼ぶと確認できます。</p>
+<p>敵の数を表す <code>enemyCount</code> が 3 なら、<code>i</code> は 0、1、2 の順に変わります。敵の X 座標を <code>i * 2</code> にすると、2 単位ずつ離して配置できます。</p>
 
-<p><strong>部分コード</strong>　enemyCount と enemyPrefab を用意して Start に入れます。</p>
+<p><strong>部分コード</strong>　MonoBehaviour Script で <code>EnemySpawner</code> を作り、クラス内の <code>Start()</code> を次の内容で置き換えます。</p>
 
-<pre><code class="language-csharp">for (int i = 0; i &lt; enemyCount; i++)
+<pre><code class="language-csharp">[SerializeField] private GameObject enemyPrefab;
+[SerializeField] private int enemyCount = 3;&#10;
+private void Start()
 {
-    Vector3 position = new Vector3(i * 2, 0, 0);
-    Instantiate(enemyPrefab, position, Quaternion.identity);
+    for (int i = 0; i &lt; enemyCount; i++)
+    {
+        Vector3 position = new Vector3(i * 2, 0, 0);
+        Instantiate(enemyPrefab, position, Quaternion.identity);
+    }
 }
 </code></pre>
 
-<p>Cube から敵の Prefab を作り、<code>EnemySpawner</code> の <strong>Enemy Prefab</strong> に割り当てます。<br>
-<code>enemyCount</code> を 3 にすると、X 座標 0、2、4 に 1 体ずつ生成されます。<br>
-元の発展例では生成数を <code>[SerializeField]</code> にして、Inspector で変えられるようにしています。</p>
+<p>空の GameObject に <code>EnemySpawner</code> を付けます。Cube から作った Prefab を Inspector の Enemy Prefab に指定して再生すると、X 座標 0、2、4 に 1 体ずつ生成されます。</p>
 
 <p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/For/Script/EnemySpawner.cs">元の教材のコード</a></p>
 
@@ -146,7 +137,7 @@ HP が 0 以下になった時点で <code>isGameOver = true;</code> に切り�
 <p><code>int[] numbers = { 10, 20, 30 };</code> のように、配列には同じ型の値をまとめて入れられます。<br>
 先頭は <code>numbers[0]</code>、要素の数は <code>numbers.Length</code> で取得します。</p>
 
-<p><strong>部分コード</strong>　EnemyArraySpawner クラス内で Start ごと置き換えます。</p>
+<p><strong>部分コード</strong>　MonoBehaviour Script で <code>EnemyArraySpawner</code> を作り、クラス内の <code>Start()</code> を次の内容で置き換えます。</p>
 
 <pre><code class="language-csharp">[SerializeField] private GameObject enemyPrefab;
 [SerializeField] private Transform[] spawnPoints;&#10;
@@ -162,7 +153,7 @@ private void Start()
 <ol>
 <li>Cube を敵の Prefab にします。</li>
 <li>空の GameObject を複数作成し、<code>SpawnPoint_1</code> などと名前を付けて出現位置に置きます。</li>
-<li><code>EnemyArraySpawner</code> を付けた GameObject の Inspector で Prefab を割り当て、<strong>Spawn Points</strong> に各出現位置を登録します。</li>
+<li>空の GameObject に <code>EnemyArraySpawner</code> を付けます。Inspector の Enemy Prefab に Cube の Prefab を割り当て、<strong>Spawn Points</strong> に各出現位置を登録します。</li>
 <li>Play を押して、登録した位置に 1 体ずつ出ることを確認します。</li>
 </ol>
 
@@ -170,11 +161,9 @@ private void Start()
 
 <p><a href="https://github.com/R-production004682/Tutorial_Unity_For_CSharp/blob/master/Tutorial_Unity_For_CSharp/Assets/Array/Script/EnemyArraySpawner.cs">元の教材のコード</a></p>
 
-<h3>5. メソッドでダメージと回復をまとめる</h3>
+<h3><a name="topic10"></a>5. メソッドでダメージと回復をまとめる</h3>
 
-<p>メソッドは、処理に名前を付けて、必要なときに呼び出せるようにしたものです。<br>
-たとえば <code>TakeDamage(10)</code> と書くと、メソッドが受け取る <code>damage</code> に 10 が入ります。<br>
-渡す値を変えれば、同じ処理を別のダメージ量で使えます。</p>
+<p>スペースキーで HP を 10 減らし、H キーで 20 回復します。先に<a href="#Unity-Input/topic0">Input System の設定</a>を確認してください。</p>
 
 <p><strong>完成コード</strong>　PlayerHealthController.cs の全体です。</p>
 
@@ -213,10 +202,9 @@ public class PlayerHealthController : MonoBehaviour
 }
 </code></pre>
 
-<p><code>PlayerHealthController.cs</code> を空の <code>GameManager</code> に追加し、Play してスペースキーで被弾、H キーで回復を確かめます。<br>
-<code>Start()</code> と <code>Update()</code> は Unity が呼びます。<br>
-<code>TakeDamage()</code> と <code>Heal()</code> は自分で呼び出すまで実行されません。<br>
-<code>Mathf.Clamp</code> があるため、HP 95 から 20 回復しても最大 HP が 100 なら 100 で止まります。</p>
+<p>空の GameObject を作り、<code>GameManager</code> と名付けて <code>PlayerHealthController.cs</code> を付けます。初期設定のまま再生し、Game ビューをクリックします。スペースキーで残り HP が 90、続いて H キーで 100 に戻ります。20 回復しても最大 HP を超えません。</p>
+
+<p><code>Update()</code> から <code>TakeDamage(10)</code> を呼ぶと、変数 <code>damage</code> に 10 が渡ります。<code>Mathf.Clamp</code> で HP を 0 から <code>maxHp</code> の間に収めています。</p>
 
 <details>
 <summary>元の教材で旧入力方式を使っている場合</summary>

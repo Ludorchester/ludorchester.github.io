@@ -28,7 +28,7 @@ GitHub Pages は main ブランチの docs を公開します。</p>
 <ul>
 <li><code>sections</code> の順番は Editor と掲載受付で共有する分類番号です。既存の番号を変えず、読み手向けの新しい入口は <code>shelves</code> の末尾に追加します。公開済みの <code>#s9</code>（Git）、<code>#s10</code>（Unity）、<code>#s11</code>（Unreal Engine）も維持します。ホームの順序だけを変える場合は <code>order</code> を使います。</li>
 <li><code>parent</code> がある入口は親分野の中にカードで表示します。対象記事は <code>prefix</code> と <code>members</code> の和集合です。<code>Git-</code>、<code>Unity-</code>、<code>Unreal-</code> で始まる識別子は自動で集めます。Editor が発行した識別子は <code>members</code> に追加できます。</li>
-<li><code>path</code> は初めての人が一つの成果物を作る順番です。記事を追加するたびに全員の学習順に入れる必要はありません。担当の課題を変えるときは <code>articles/Learning-Roadmap.html</code> も一緒に確認します。</li>
+<li><code>path</code> は初めての人が一つの成果物を作る順番です。分野ごとの学習順が決まるまでは <code>path</code> を空配列にし、<code>goal</code> と <code>articles/Learning-Roadmap.html</code> に準備中と記載します。個別の記事はそのまま記事一覧に掲載できます。公開時はその分野の章リンクを新しい見出しに移し、<code>articles/Start-Here.html</code> の案内も確認します。</li>
 <li><code>topics</code> は目的別にまとめる記事です。<code>inheritTopics</code> を使うと親のまとまりを引き継ぎます。どの目的にも登録されていない記事も一覧に残ります。</li>
 <li><code>lookup</code> には操作名、読み、検索語、説明のある章を登録します。分野ガイドと検索結果は同じ索引を使います。名前の変更で古いリンクが切れないよう、公開した章のアンカーは維持します。</li>
 </ul>

@@ -82,3 +82,5 @@ dialog.fb-dialog::backdrop { background: #060910c9; }
 .contribute summary { cursor: pointer; color: var(--link); }
 .contribute details p { margin: 8px 0; }
 .contribute a { color: var(--link); text-decoration: underline; }
+.contribute > span a { display:inline-block; margin-left:.35em; text-underline-offset:3px }
+.fb-fields, .fb-fields label, .fb-dialog select, .fb-dialog form > * { min-width:0 }

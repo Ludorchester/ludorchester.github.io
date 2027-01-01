@@ -5,6 +5,16 @@
     "common"
   ],
   [
+    "Wiki-Writing",
+    "Wiki の記事の書き方",
+    "common"
+  ],
+  [
+    "Wiki-Feedback",
+    "記事の修正・加筆の頼み方",
+    "common"
+  ],
+  [
     "Learning-Roadmap",
     "担当別の学習ロードマップ",
     "common"
@@ -62,7 +72,7 @@
   [
     "Unity-Tilemap",
     "ステージのタイルサイズ調整",
-    "design"
+    "art"
   ],
   [
     "CSharp-First",
@@ -71,12 +81,12 @@
   ],
   [
     "Unity-Inspector",
-    "Inspector でスクリプトに相手を指定する",
+    "Inspector で参照を設定する",
     "engineering"
   ],
   [
     "Unity-Errors",
-    "Unity のエラーの読み方",
+    "Unity のエラー　CS1002 と NullReferenceException",
     "engineering"
   ],
   [
@@ -96,7 +106,7 @@
   ],
   [
     "Unity-Physics",
-    "物理と当たり判定",
+    "Unity の物理と当たり判定",
     "engineering"
   ],
   [
@@ -191,7 +201,7 @@
   ],
   [
     "Team-GitHub-Actions",
-    "GitHub Actions で変更を自動チェックする",
+    "GitHub Actions による自動チェックの事例",
     "tools"
   ],
   [
@@ -207,7 +217,7 @@
   [
     "Unity-Build",
     "Unity のゲームを Windows・Web 向けにビルドする",
-    "tools"
+    "engineering"
   ],
   [
     "Unity-Material",
@@ -256,7 +266,7 @@
   ],
   [
     "Project-Stella-Access",
-    "誰が書ける？　どこから公開される？",
+    "Stella Editor の掲載依頼と公開範囲",
     "projects"
   ],
   [

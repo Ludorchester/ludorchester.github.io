@@ -1,6 +1,6 @@
-<h1>Unity の練習問題の回答例　コインの集計と動く足場</h1>
+<h1>コインの集計・動く足場・OnTriggerEnter の実装例</h1>
 
-<p><a href="#Home">Wiki ホーム</a> › <a href="#Unity-CSharp">スクリプトリファレンス</a> › <a href="#Script-Reference-Practice">練習問題</a> › <strong>回答例</strong></p>
+<p><a href="#Script-Reference-Practice/練習問題">★3・★4 の練習問題</a>の解答例です。問1は合計の上限が 5 枚、問3はゴールを解放する条件が 3 枚です。</p>
 
 <p>Unity 6.3 の 3D 練習<mark title="ステージやタイトル画面など、ゲームの一場面をまとめたものです。">シーン</mark>で取り組む例です。<br>
 <mark title="データと処理をまとめた設計図に付ける名前です。">クラス名</mark>と同じ名前で C# ファイルを保存し、問題ごとに別のシーンで確認してください。</p>
@@ -55,7 +55,7 @@ public sealed class CoinScorePractice : MonoBehaviour
 }
 </code></pre>
 
-<p><strong>確認結果</strong>　<code>1/5</code>、<code>3/5</code>、<code>4/5</code>、<code>5/5</code>、<code>ゴール解放</code> の順に出ます。<br>
+<p><strong>Console の表示</strong>　<code>コイン 1/5</code>、<code>コイン 3/5</code>、<code>コイン 4/5</code>、<code>コイン 5/5</code>、<code>ゴール解放</code> の順に出ます。<br>
 <mark title="今回の残りの処理を飛ばして、次の繰り返しに進む命令です。"><code>continue</code></mark> で 0 を飛ばし、<code>Mathf.Min</code> で上限を守り、<mark title="今の繰り返しなどをその場で終える命令です。"><code>break</code></mark> で残りの入力を処理する前に終了します。</p>
 
 <figure data-motion="score">
@@ -120,10 +120,10 @@ public sealed class PlatformPatrol : MonoBehaviour
 <h2><a name="問3玉が触れたコインを一度だけ加算する"></a>問3　玉が触れたコインを一度だけ加算する</h2>
 
 <ol>
-<li>床にする Cube を少し傾け、その上流側に Sphere を置きます。<br>
+<li>床にする Cube を細長く伸ばし、片端が高くなるように傾けます。高い方の端に玉（Sphere）を置きます。<br>
 Sphere に Rigidbody と <mark title="オンにすると、物を押し返さずに範囲への出入りなどを検知する設定です。">Is Trigger</mark> がオフの Sphere <mark title="床や壁などとぶつかったかを判定するための見えない形です。">Collider</mark> を付けます。</li>
 <li>Sphere に <code>PracticeCoinCollector.cs</code> を付けます。<br>
-床の上を転がる経路にコインを3枚置きます。</li>
+一度再生して玉が通る場所を確かめ、停止してその経路にコインを3枚並べます。</li>
 <li>各コインは同じ GameObject に Collider と <code>PracticeCoinPickup.cs</code> を付け、Collider の <strong>Is Trigger</strong> をオンにします。<br>
 通り道で玉が Trigger に触れる高さへ調整します。</li>
 </ol>
@@ -176,17 +176,17 @@ public sealed class PracticeCoinPickup : MonoBehaviour
 </code></pre>
 
 <p><strong>確認結果</strong>　触れたコインが消え、<code>コイン 1</code>、<code>コイン 2</code>、<code>コイン 3</code>、<code>ゴール解放</code> の順に出ます。<br>
-<code>TryGetComponent</code> でコインを識別し、<code>collected</code> を破棄前に立てて二重加算を防ぎます。<br>
+<code>TryGetComponent</code> で接触した対象に <code>PracticeCoinPickup</code> があるか調べます。コインを消す前に <code>collected</code> を <code>true</code> にするので、同じコインにもう一度触れても <code>TryCollect()</code> が <code>false</code> を返し、得点は増えません。<br>
 4枚目を置いた場合は <code>コイン 4</code> だけが出ます。</p>
 
 <p><a href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider/ontriggerenter">Unity 6.3 の OnTriggerEnter リファレンス</a></p>
 
 <h2>答えを写した後の確認</h2>
 
-<p>問1は最初の数を 0 にして、最初の合計が 2 になるか調べます。<br>
+<p>問1は Inspector の Pickups で先頭の値を 1 から 0 に変えて再生し、最初の表示が <code>コイン 2/5</code> になるか調べます。<br>
 0 が表示されたら、加算より前に continue があるか見ます。</p>
 
 <p>問2で足場と一緒に目印まで動いてしまう場合は、目印が足場の子になっていないか調べます。<br>
 問3で二重に増える場合は、破棄が完了する前に取得済みの印を付けたか確認します。</p>
 
-<p>三問できたら<a href="#First-Game">★5 のゲーム制作</a>で操作と得点表示をつなげます。</p>
+<p>問3でコインを一度ずつ数えられたら、<a href="#First-Game">★5 のゲーム制作</a>でキー操作と得点表示を組み合わせます。</p>

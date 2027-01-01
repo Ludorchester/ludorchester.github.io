@@ -1,4 +1,4 @@
-<h1>得点が増えない原因を一行ずつ調べる</h1>
+<h1>ブレークポイントで得点が 2 から 3 に変わる行を確かめる</h1>
 
 <p><mark title="調べたい行でプログラムを一時停止する印です。">ブレークポイント</mark> を置くと、その行を実行する直前の値を読めます。</p>
 
@@ -14,7 +14,7 @@
 
 <h2>まず数字で追う</h2>
 
-<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で CheckScore を作り、保存後に 空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で CheckScore を作り、保存後に空の <mark title="場面に置く物の基本単位です。">GameObject</mark> へドラッグします。</p>
 
 <p><strong>完成コード</strong>　CheckScore.cs の中身をすべて置き換えます。</p>
 
@@ -36,10 +36,10 @@ public sealed class CheckScore : MonoBehaviour
 
 <h2>Visual Studio で途中の値を見る</h2>
 
-<p>停止して Visual Studio で points += 1 の左端をクリックし、赤い丸を付けます。<br>
+<p>Unity の再生を止め、Visual Studio で <code>points += 1;</code> の行の左端をクリックし、赤い丸を付けます。<br>
 Attach to Unity で対象の Editor に接続し、デバッグを有効にする案内があれば従います。</p>
 
-<p>Unity で再生し、止まったら points にマウスを重ねます。<br>
+<p>Unity で再生し、止まったら <code>points</code> にマウスを重ねます。<br>
 値が 2 なら F10 で一行進め、3 に変わるのを見て F5 で続けます。</p>
 
 <p>止まらない場合は接続先と、保存したファイルの場所を確認します。<br>

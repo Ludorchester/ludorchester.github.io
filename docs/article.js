@@ -62,11 +62,12 @@ function dressArticle(art,k){
  const mobile=toc?'<details class="excerpt"><summary>'+heading+ic('right')+'</summary><nav>'+toc+'</nav></details>':''
  const editUrl='https://github.com/Ludorchester/ludorchester.github.io/edit/main/articles/'+encodeURIComponent(k)+'.html'
  const contribution=`<div class="contribute">
-   <button type="button" data-suggest aria-haspopup="dialog">この記事の修正を提案</button>
-   <span>本文を選んでヘッダーの「要望・バグ報告」を押すと、選んだ箇所を引用できます。</span>
+   <button type="button" data-suggest aria-haspopup="dialog">${k==='Wiki-Feedback'?'このガイドの修正・加筆を頼む':'この記事の修正・加筆を頼む'}</button>
+   <span>本文を選び、画面上部の吹き出しを押すと引用できます。${k==='Wiki-Feedback'?'':link('Wiki-Feedback','頼み方と記入例')}</span>
    <details>
      <summary>自分で原稿を編集する</summary>
      <a href="editor/?article=${encodeURIComponent(k)}">Stella Editor でこの記事を開く →</a>
+     <p>Ludorchester メンバー向けです。${k==='Wiki-Writing'?'':link('Wiki-Writing','記事の書き方と掲載手順')}</p>
      <p>GitHub 上で直接編集する場合は、HTML のタグを残して文章を直します。<br>
      変更は新しいブランチに保存し、プルリクエスト（変更の確認依頼）を作ってください。<br>
      公開用データの更新は担当者が確認します。</p>

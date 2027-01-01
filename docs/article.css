@@ -163,6 +163,10 @@ a[aria-current]>.node svg{position:absolute;top:1px;left:0;display:block;color:#
  display:block;width:100%;max-width:520px;margin:14px auto 24px;
  border:1px solid #3b4c65;outline:none;background:#101b2c;border-radius:12px
 }
+.A article img:is([src*="images/stella-guide-"],[data-path^="images/stella-guide-"]){
+ display:block;width:100%;max-width:390px;margin:16px auto 24px;
+ border:1px solid #3b455b;outline:none;background:#080b14;border-radius:10px
+}
 .A article p,.A article li,.A article h2,.A article h3{text-wrap:pretty;line-break:strict}
 .A article h2{scroll-margin-top:92px}
 @media(max-width:700px){

@@ -1,35 +1,31 @@
 <h1>担当別の学習ロードマップ</h1>
 
-<p>最初の目標は、自分の担当で一つ作り、ほかの人に確かめてもらうことです。<br>
-下の一覧から自分の担当を一つ選んでください。<br>
-手順の途中で別の記事を開いたら、画面上の「続きに戻る」でこの課題に戻れます。</p>
+<p>下の一覧から、取り組みたい課題を選んでください。手順の途中で別の記事を開いたら、画面上の「続きに戻る」で読んでいた箇所に戻れます。</p>
 
-<h2><a name="sections"></a>担当別の課題</h2>
+<h2><a name="sections"></a>公開中の課題</h2>
 
 <ul class="task-index">
 <li><a href="#Learning-Roadmap/common"><strong>共通</strong></a>素材の渡し方を決める</li>
 <li><a href="#Learning-Roadmap/git"><strong>Git</strong></a>一行の変更を記録して共有する</li>
-<li><a href="#Learning-Roadmap/planning"><strong>企画・進行管理</strong></a>次の試遊会の目標を決める</li>
-<li><a href="#Learning-Roadmap/design"><strong>ゲームデザイン</strong></a>遊び方が伝わるか試す</li>
-<li><a href="#Learning-Roadmap/scenario"><strong>シナリオ</strong></a>選択が伝わる一場面を書く</li>
 <li><a href="#Learning-Roadmap/engineering"><strong>ゲームエンジニア</strong></a><mark title="Unity でゲームの動きやルールを書くために使うプログラミング言語です。">C#</mark> でコイン集めゲームを作る</li>
 <li><a href="#Learning-Roadmap/tools"><strong>ツール開発</strong></a>繰り返す作業を減らす</li>
-<li><a href="#Learning-Roadmap/art"><strong>アート／UI</strong></a>拾える物と得点を見分けやすくする</li>
-<li><a href="#Learning-Roadmap/sound"><strong>サウンド</strong></a>音楽の中でも合図が聞こえるようにする</li>
 <li><a href="#Learning-Roadmap/projects"><strong>プロジェクト事例</strong></a>自分の作業が次の人にどう渡るか調べる</li>
 </ul>
 
 <details>
-<summary>用語の意味を確認する（6語）</summary>
+<summary>用語の意味を確認する（5語）</summary>
 <ul>
 <li><strong>C#</strong>　Unity でゲームの動きやルールを書くために使うプログラミング言語です。</li>
 <li><strong>Unity</strong>　ゲームを作り、動かして試せる開発ツールです。</li>
-<li><strong>仕様</strong>　何をしたときに何が起こるかを決めた約束です。</li>
 <li><strong>Scene</strong>　ステージやタイトル画面など、ゲームの一場面を保存する単位です。</li>
 <li><strong>Console</strong>　プログラムからのメッセージやエラーを読む画面です。</li>
 <li><strong>ビルド</strong>　ゲームを編集画面の外で遊べる形にまとめる作業です。</li>
 </ul>
 </details>
+
+<h2><a name="upcoming"></a><a name="planning"></a><a name="design"></a><a name="scenario"></a><a name="art"></a><a name="sound"></a>準備中の分野</h2>
+
+<p>アート／UI、サウンド、ゲームデザイン、シナリオ、企画・進行管理のロードマップは今後追加します。</p>
 
 <h2><a name="common"></a>共通　渡すものを決める</h2>
 
@@ -46,80 +42,46 @@
 <p>ボタンの意味に迷ったら、<a href="#s9">Git の操作別ガイド</a>で図を一手ずつ進めましょう。別の変更が混ざったときは、<a href="#Git-Recovery/unstage">ステージから外す手順</a>で保存した内容を残せます。</p>
 <p class="checkpoint"><strong>確認</strong>　手元で記録した時点と、相手が GitHub で読める時点の違いを説明できます。</p>
 
-<h2><a name="planning"></a>企画・進行管理　次の試遊会の目標を決める</h2>
-
-<p>例として「金曜日までに、玉を動かしてコインを三枚拾えるようにする」と決めます。<br>
-時間が足りなければ、衣装の変更やランキングは次の機会に回します。</p>
-
-<p>試したい遊びを<a href="#Game-Plan">企画書</a>に一文で書きます。<br>
-次に、コインを三枚拾った瞬間に何が起きれば成功かを<a href="#Game-Spec">仕様書</a>に書きます。<br>
-どちらの記事からも記入例とひな形を開けます。</p>
-
-<p>ゲームを作る人、コインの絵を用意する人、動きを確かめる人の名前を書きます。<br>
-一人でいくつかの役割を受け持っても構いません。</p>
-
-<p class="checkpoint"><strong>次へ進む目安</strong>　「三枚目を拾ったときだけクリアと表示される」と、誰でも同じ手順で確認できます。</p>
-
-<h2><a name="design"></a>ゲームデザイン　ルールを試す</h2>
-
-<p>紙に出発点とコイン三枚を描き、「三枚拾ったらクリア」という<mark title="何をしたときに何が起こるかを決めた約束です。">仕様</mark>を一行で書きます。</p>
-
-<p>別の人に紙とルールを渡し、どこへ進むかを指で示してもらいます。<br>
-迷った場所と理由を聞き、<a href="#Team-Playtest-Checklist">確認結果の記入例</a>を参考に、予想と実際の動きを分けて残します。</p>
-
-<p class="checkpoint"><strong>次へ進む目安</strong>　「二枚目から三枚目が見つからなかったので、曲がり角に目印を置く」のように、観察から次の変更を一つ決められます。</p>
-
-<details class="support">
-<summary>目印の置き方に迷ったとき</summary>
-<p><a href="#Project-Roll-a-Ball-Development">ステージ設計の事例</a>で、プレイヤーを次の場所へ導く工夫を探します。</p>
-</details>
-
-<h2><a name="scenario"></a>シナリオ　一場面を読み合わせる</h2>
-<p><a href="#Scenario-First-Scene">ゲームシナリオの書き方</a>に沿って、主人公が一つ選択する場面を書きます。<br>
-テーマを伏せたままチームの一人に渡し、どの一行で主人公の気持ちが変わったと感じたかを聞きます。</p>
-<p class="checkpoint"><strong>次へ進む目安</strong>　読み手が選択の瞬間を指せて、ゲームでプレイヤーが行う操作を担当者に説明できます。</p>
-
-<p>場面が増え続けて最後まで書けないときは、<a href="#Scenario-Finish-a-Story">飽き性のためのシナリオ講座</a>で短編の規模と結末を決めてみましょう。</p>
-
 <h2><a name="engineering"></a>ゲームエンジニア　初めてのゲームを完成させる</h2>
 
-<p>玉を動かしてコインを三枚拾うゲームを作ります。<br>
-すでにできる段階は飛ばして、最初に試したいところへ進みましょう。</p>
+<p>玉を操作してコインを三枚集めるゲームを <a href="#s10">Unity</a> で作ります。最後まで同じプロジェクトを使い、練習と完成版のゲームは別のシーンに保存します。</p>
 
-<p>この課題では <a href="#s10">Unity</a> を使います。別のエンジンを試す場合は、<a href="#s11">Unreal Engine の練習</a>から始められます。</p>
+<p>Unreal Engine を使う方は、<a href="#s11">テンプレートでキャラクターを動かす練習</a>へ進んでください。</p>
 
 <p>左から順に、作るものと確認することを並べました。<br>
 <img src="diagrams/learning-roadmap.png" width="1440" height="792" alt="1 箱を置いて保存する。2 計算の結果を予想する。3 コインを一枚ずつ数える。4 三枚集めてクリアするゲームに仕上げる。" /></p>
 
-<p><strong>準備するもの</strong>　Unity 6、キーボード、練習用の 3D プロジェクトを用意します。</p>
+<p>Unity 6 とキーボードを使います。手順 4 の説明は Windows 向けです。Unity が未導入なら、<a href="#Unity-Windows">Windows 版</a>または<a href="#Unity-macOS">macOS 版</a>の準備から始めてください。</p>
+
+<p><strong>一人で試す場合</strong>　練習用の Universal 3D プロジェクトを開きます。まだなければ Unity Hub の Projects → New project で Universal 3D を選びます。Git の手順は飛ばせます。</p>
 
 <details class="support">
-<summary>Unity がまだ入っていないとき</summary>
-<p>お使いのパソコンに合わせて <a href="#Unity-Windows">Windows 版</a> または <a href="#Unity-macOS">macOS 版</a> を準備します。</p>
+<summary>Git で共有する場合の準備</summary>
+<p>練習用の Universal 3D プロジェクトを <a href="#GitHub-SourceTree/clone">Clone</a> します。すでに手元にあれば、未コミットの変更がないことを確かめてから <code>main</code> で <a href="#GitHub-SourceTree/pull">Pull</a> します。</p>
+<p><a href="#GitHub-SourceTree/branch">Branch</a> で <code>feature/coins</code> を作り、作業中のブランチが <code>feature/coins</code> になっているか確認します。まだ <code>main</code> なら <a href="#GitHub-SourceTree/switch">Switch</a> で切り替えます。Unity Hub でこのリポジトリ内のプロジェクトを開きます。</p>
 </details>
 
-<p><strong>Git の準備</strong>　練習用の Unity プロジェクトを <a href="#GitHub-SourceTree/clone">Clone</a> します。すでに手元にある場合は未保存の変更がないか確かめ、<code>main</code> で <a href="#GitHub-SourceTree/pull">Pull</a> します。<br>
-<a href="#GitHub-SourceTree/branch">Branch</a> で <code>feature/coins</code> を作り、<a href="#GitHub-SourceTree/switch">Switch</a> でその枝に切り替えます。練習用の共有先がない場合は、まず図で手順を試せます。</p>
+<h3><a name="topic7"></a>1　箱を置く</h3>
 
-<h3>1　箱を置く</h3>
+<p>File → New Scene で練習用の<mark title="ステージやタイトル画面など、ゲームの一場面を保存する単位です。">シーン（Scene）</mark>を作ります。<a href="#Unity-Editor/topic3">箱を置いて保存する実習</a>で Cube を動かし、最初の File → Save で <code>Assets/BoxPractice.unity</code> として保存します。</p>
 
-<p><a href="#Unity-Editor">画面の基本操作</a>を見ながら、Cube という箱を一つ置きます。<br>
-再生を止めた状態で箱を右に動かし、File → Save で今の場面（<mark title="ステージやタイトル画面など、ゲームの一場面を保存する単位です。">Scene</mark>）を保存します。</p>
+<details class="support">
+<summary>Git で箱の配置を記録する</summary>
+<p>SourceTree で <code>BoxPractice.unity</code> と <code>BoxPractice.unity.meta</code> を<a href="#GitHub-SourceTree/add">ステージ</a>し、「箱を置く」と書いて<a href="#GitHub-SourceTree/commit">コミット</a>します。</p>
+</details>
 
-<p><strong>最初の記録</strong>　SourceTree で変更した Scene と、新しく作ったファイルに対応する <code>.meta</code> を確認します。<a href="#GitHub-SourceTree/add">ステージ</a>で今回の変更だけを選び、「箱を置く」と書いて<a href="#GitHub-SourceTree/commit">コミット</a>します。</p>
-
-<p class="checkpoint"><strong>次へ進む目安</strong>　保存した Scene を開き直して、箱が動かした場所に残っていれば成功です。</p>
+<p class="checkpoint"><strong>次へ進む目安</strong>　BoxPractice を開き直し、Cube の Position X が 2 なら次へ進みます。</p>
 
 <details class="support">
 <summary>箱が見えないとき</summary>
 <p>Hierarchy で Cube を選び、Scene ビューにマウスを置いて F キーを押します。箱が見えなければ、Inspector で Mesh Renderer にチェックが入っているか確かめます。</p>
 </details>
 
-<h3>2　数を変える（★1・★2）</h3>
+<h3><a name="topic8"></a>2　数を変える（★1・★2）</h3>
 
-<p><a href="#CSharp-First">初めての C#</a>で、コインを一枚増やすコードを動かします。<br>
-最初の数を 3 から 8 に変えたら、再生する前に結果を予想してみましょう。<br>
-<mark title="プログラムからのメッセージやエラーを読む画面です。">Console</mark> に 9 と出たら、<a href="#Practice-Start">最初の四問</a>で体力の計算や箱の移動を試します。</p>
+<p>手順 1 のシーンで、<a href="#CSharp-First">初めての C#</a> のコードを動かします。最初の枚数を 3 から 8 に変え、結果を予想してから再生します。</p>
+
+<p><mark title="プログラムからのメッセージやエラーを読む画面です。">Console</mark> に 9 と出たら、再生を止めてシーンを保存します。<a href="#Practice-Start">最初の四問</a>は新しいシーンで試すと、前の練習のログが混ざりません。</p>
 
 <p class="checkpoint"><strong>次へ進む目安</strong>　体力が 1、0、−1 のとき、どの場合に Game Over が出るかを説明できたら次に進みます。</p>
 
@@ -128,13 +90,14 @@
 <p>Console の最初の赤い行をダブルクリックします。ファイル名の後ろの数字は<a href="#Unity-Errors/cs1002">行と列</a>です。</p>
 </details>
 
-<p><strong>差分を読む</strong>　数字を変えた行を SourceTree で探します。動きを確かめたら、箱の配置とは別のコミットにしておくと、後から計算の変更だけを追えます。</p>
+<details class="support">
+<summary>Git で計算の変更を記録する</summary>
+<p>SourceTree で <code>FirstCount.cs</code> の初期値が 8 になっているか確認します。スクリプトと対応する <code>.meta</code>、スクリプトを取り付けたシーンの変更をまとめてコミットします。</p>
+</details>
 
-<h3>3　仕組みを作る（★3・★4）</h3>
+<h3><a name="topic9"></a>3　仕組みを作る（★3・★4）</h3>
 
-<p><a href="#Script-Reference-Practice">三つの練習問題</a>の問1で、受け取った枚数を順に足します。<br>
-次に問3で、玉が触れたコインだけを数えてみましょう。<br>
-問2の動く足場は、今回は飛ばして構いません。</p>
+<p><a href="#Script-Reference-Practice/練習問題">★3・★4 の練習問題</a>から、コインを扱う問1と問3に取り組みます。問1は受け取った枚数を順に足して上限の 5 枚で止めます。問3は別のシーンで、玉がコインを 3 枚拾ったときにゴールを解放します。</p>
 
 <p class="checkpoint"><strong>次へ進む目安</strong>　斜面を転がる玉が三枚を拾い、Console に「コイン 1」「コイン 2」「コイン 3」の順で表示されます。<br>
 最後に「ゴール解放」が一度だけ出れば成功です。</p>
@@ -144,10 +107,9 @@
 <p>玉の Collider は Is Trigger をオフ、コインはオンにします。変化がなければ、<a href="#Unity-CSharp-Exercises/問3玉が触れたコインを一度だけ加算する">問3の解答と場面の設定</a>で、二つのスクリプトの付け先を見比べます。</p>
 </details>
 
-<h3>4　ゲームを作る（★5）</h3>
+<h3><a name="topic10"></a>4　ゲームを作る（★5）</h3>
 
-<p><a href="#First-Game">コインの小径を作る</a>で、床と壁を置き、玉をキーで動かし、得点を画面に表示します。<br>
-一度に全部作らず、玉が床に止まることを確かめてから、コインや得点欄を追加してください。</p>
+<p><a href="#First-Game">コインの小径を作る</a>の「練習の続きから」に沿って、同じプロジェクトに <code>Garden.unity</code> を作ります。今度は玉をキーで動かし、得点をゲーム画面に表示します。</p>
 
 <p class="checkpoint"><strong>完成の目安</strong>　次の三つを自分で確かめましょう。</p>
 
@@ -157,9 +119,13 @@
 <li>再生を停止してもう一度始めると、コインが三枚に戻り、得点が 0 になります。</li>
 </ol>
 
-<p><strong>動くところを共有する</strong>　得点とクリア判定の変更を記録し、<a href="#GitHub-SourceTree/push">Push</a> で <code>feature/coins</code> を送ります。<a href="#Team-First-PR/share">PR の書き方</a>を参考に、上の三つの確認手順を本文に書きます。</p>
+<details class="support">
+<summary>Git でゲームを共有する</summary>
+<p>停止してシーンを保存します。SourceTree で <code>Garden.unity</code>、<code>GardenPlayer.cs</code>、素材と各 <code>.meta</code>、タグや入力設定など今回の変更を確認してコミットします。<a href="#GitHub-SourceTree/push">Push</a> で <code>feature/coins</code> を送ります。</p>
+<p>GitHub の Pull requests → New pull request で、base にチーム指定の取り込み先、compare に <code>feature/coins</code> を選びます。PR の本文には、開くシーンが <code>Assets/Garden.unity</code> であることと、上の三つの確認手順を書きます。</p>
+</details>
 
-<h3>完成後に速さを変える</h3>
+<h3><a name="topic11"></a>完成後に速さを変える</h3>
 
 <p>自分で改造するなら、玉の速さを決める <code>direction.normalized * 4f</code> の <code>4f</code> を <code>2f</code> に変えてみましょう。<br>
 同じ場所から同じコインまで動かし、かかる時間がどう変わるかを比べます。</p>
@@ -179,27 +145,6 @@
 試した後に最初の状態へ戻す方法も決めます。</p>
 
 <p class="checkpoint"><strong>次へ進む目安</strong>　同じ確認を繰り返せることと、配布するゲームではテスト用の操作が使えないことを確かめられます。</p>
-
-<h2><a name="art"></a>アート／UI　色と配置で伝える</h2>
-
-<ol>
-<li><a href="#Unity-Material">二つの箱の色を変える実習</a>で、片方だけに模様を付けます。</li>
-<li><a href="#Unity-UI">得点表示の最初の節</a>で、画面左上に「0 / 3」を置きます。<br>
-今回はボタンのコードを書く手前までで十分です。</li>
-</ol>
-
-<p class="checkpoint"><strong>次へ進む目安</strong>　色以外にも模様で二つを区別でき、画面の比率を変えても得点が読めます。<br>
-文字がずれるときは、得点表示の記事の図で位置の基準点を確認します。</p>
-
-<h2><a name="sound"></a>サウンド　音だけで合図を伝える</h2>
-
-<p><a href="#Unity-Audio">音楽を繰り返し流す手順</a>で、使用できる短い曲を一つ再生します。<br>
-まずは曲だけを聴き、次に再生中の曲に合わせて別の音声プレーヤーでコインの効果音を一度鳴らします。<br>
-コードを書かずに音量のバランスを試せます。</p>
-
-<p class="checkpoint"><strong>次へ進む目安</strong>　画面を見ていない人が、効果音の鳴った瞬間を指摘できます。<br>
-聞き取りにくいときは曲の音量だけを下げて比べます。<br>
-ゲーム内で鳴らす作業を頼むときは、音源と「コインを拾った瞬間に一度」のような条件を渡します。</p>
 
 <h2><a name="projects"></a>プロジェクト事例　担当のつながりを読む</h2>
 

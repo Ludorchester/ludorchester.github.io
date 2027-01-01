@@ -1,7 +1,6 @@
-<h1>Unity のインスペクターで参照を設定する</h1>
+<h1>Inspector の Target に Cube を指定して X 座標を読む</h1>
 
-<p><mark title="ゲームの動きやルールを書いたファイルです。">スクリプト</mark> を動かす物と、座標を知りたい物を分けます。<br>
-<mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> で相手への <mark title="どの物や部品を使うかを示すつながりです。">参照</mark> を設定します。</p>
+<p>Manager に付けた<mark title="ゲームの動きやルールを書いたファイルです。">スクリプト</mark>から、Cube の X 座標を読みます。どの Cube を読むかは、Manager の <mark title="選んだ物の設定を確認して変更する欄です。">Inspector</mark> にある Target 欄で指定します。この指定が Cube への<mark title="どの物や部品を使うかを示すつながりです。">参照</mark>です。</p>
 
 <details>
 <summary>用語の意味を確認する（6語）</summary>
@@ -15,13 +14,14 @@
 </ul>
 </details>
 
-<p>図解　スクリプトを付ける相手と、調べる相手。<br>
-<img src="diagrams/script-wire.png" width="1440" height="776" alt="スクリプトを付ける相手と、調べる相手。Target 欄に入れるのは、座標を知りたい Cube。" /></p>
+<p><img src="diagrams/script-wire.png" width="1440" height="776" alt="ReadTarget は Manager に付ける。Manager の Target 欄には、座標を読みたい Cube を入れる。" /></p>
 
-<h2>二つの物を用意する</h2>
+<h2>Manager と Cube を用意する</h2>
 
-<p><mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> の右クリックから Create Empty で Manager、3D Object → Cube で Cube を作ります。<br>
-Cube を Group のような親の下に入れず、Position X を 2 にします。</p>
+<ol>
+<li><mark title="今の場面にある物を親子関係で並べた一覧です。">Hierarchy</mark> の空白を右クリックし、Create Empty で空の GameObject を作り、Manager と名付けます。</li>
+<li>同じく空白を右クリックし、3D Object → Cube を選びます。Cube は Manager と同じ階層に置き、Inspector で Transform の Position X を 2 にします。</li>
+</ol>
 
 <p>Project の <mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> を右クリックして Create → Scripting → MonoBehaviour Script を選び、ReadTarget と名付けます。</p>
 
@@ -43,15 +43,15 @@ public sealed class ReadTarget : MonoBehaviour
 }
 </code></pre>
 
-<p>保存後、Manager の Add Component で ReadTarget を検索して追加します。<br>
-SerializeField を付けたので、private でも Target 欄が出ます。</p>
+<p>保存したら Manager を選び、Add Component で ReadTarget を追加します。コードの <code>[SerializeField]</code> によって、<code>private</code> の変数 <code>target</code> が Inspector に Target という名前で表示されます。</p>
 
-<h2>未設定のときと比べる</h2>
+<h2>Target が空のときと、Cube を入れたときの違い</h2>
 
-<p>一度再生し、<mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に Target is empty が出たら停止します。<br>
-Manager を選択し、Hierarchy の Cube を Target 欄へドラッグします。<br>
-再生して 2 が出れば成功です。</p>
+<ol>
+<li>Target が None のまま再生します。<mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に <code>Target is empty</code> と出たら停止します。コードの <code>return;</code> で処理が終わるので、座標は表示されません。</li>
+<li>Manager を選び、Hierarchy の Cube を Inspector の Read Target → Target 欄へドラッグします。もう一度再生し、Console に <code>2</code> と出るか確かめます。</li>
+</ol>
 
-<p>None は未設定、Missing は以前の相手が見つからない印です。<br>
-どちらも停止中に相手を入れ直します。<br>
-Add Component に出てこなければ、ファイル名が <code>ReadTarget.cs</code>、クラス名が <code>ReadTarget</code> か確かめます。<a href="#Unity-Errors/topic0">赤いエラーがある場合</a>は、先にそちらを直します。</p>
+<p>Target 欄が Missing なら、以前指定したオブジェクトが見つからない状態です。停止して、今のシーンにある Cube を指定し直します。</p>
+
+<p>Add Component に ReadTarget が出ないときは、ファイル名が <code>ReadTarget.cs</code>、クラス名が <code>ReadTarget</code> か確かめます。<a href="#Unity-Errors/topic0">Console に赤いエラーがある場合</a>は先にそちらを直します。</p>

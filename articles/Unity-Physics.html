@@ -1,7 +1,6 @@
-<h1>Unity で床に止まる物と通り抜ける物を作る</h1>
+<h1>床の Collider で Is Trigger を切り替える</h1>
 
-<p><mark title="物が触れたかどうかを調べるための形です。">Collider</mark> は当たり判定の形、<mark title="重力や力を使って物を動かす部品です。">Rigidbody</mark> は重力などで動く側に付ける部品です。<br>
-二つの設定を一つずつ変えて試します。</p>
+<p>同じ高さから玉を二回落とします。玉の <mark title="重力や力を使って物を動かす部品です。">Rigidbody</mark> はそのままに、床の <mark title="物が触れたかどうかを調べるための形です。">Collider</mark>（当たり判定）の設定だけを変えます。玉は床で止まるでしょうか。</p>
 
 <details>
 <summary>用語の意味を確認する（7語）</summary>
@@ -33,7 +32,7 @@ Sphere を (0, 2, 0) に置き、Add Component で Rigidbody を追加します�
 
 <h2>通過したことを記録する</h2>
 
-<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で FloorTest を作り、保存後に 床の Cube へドラッグします。</p>
+<p><mark title="ゲームで使うファイルを入れるフォルダーです。">Assets</mark> の Create → Scripting → MonoBehaviour Script で FloorTest を作り、保存後に床の Cube へドラッグします。</p>
 
 <p><strong>完成コード</strong>　FloorTest.cs の中身をすべて置き換えます。</p>
 
@@ -47,7 +46,7 @@ public sealed class FloorTest : MonoBehaviour
 }
 </code></pre>
 
-<p>床をもう一度 Trigger にすると <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に Sphere と出ます。<br>
+<p>床の Is Trigger をもう一度オンにして再生すると <mark title="プログラムのメッセージやエラーを読む画面です。">Console</mark> に Sphere と出ます。<br>
 何も出ない場合は両方の Collider と玉の Rigidbody を確かめます。<br>
 2D と 3D の部品は混ぜられません。</p>
 

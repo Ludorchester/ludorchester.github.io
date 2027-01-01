@@ -33,7 +33,7 @@
     if (!library[key]) return []
     if (!headingCache.has(key)) {
       const template = document.createElement('template')
-      template.innerHTML = reader(key)
+      template.innerHTML = reader(key).html
       const entries = [...template.content.querySelectorAll('.toc nav a')].map(link => ({
         id: decodeURIComponent(link.getAttribute('href').split('/').at(-1)),
         title: link.lastElementChild.textContent.trim()
@@ -56,8 +56,13 @@
     if (headingField.value) labels.push(headingField.selectedOptions[0].text)
     element('location').textContent = labels.join(' › ')
   }
-  categoryField.onchange = () => { populatePages(); populateHeadings() }
-  pageField.onchange = () => populateHeadings()
+  function changePage() {
+    populateHeadings()
+    element('quote').value = ''
+    element('quote-box').hidden = true
+  }
+  categoryField.onchange = () => { populatePages(); changePage() }
+  pageField.onchange = changePage
   headingField.onchange = updateLocation
 
   const bug = () => form.elements.kind.value === 'バグ報告'
@@ -103,30 +108,37 @@
     const article = document.querySelector('article')
     const canQuote = article && selection?.rangeCount && !selection.isCollapsed &&
       article.contains(selection.getRangeAt(0).commonAncestorContainer)
-    openLabel.textContent = canQuote ? '選択箇所を報告' : '要望・バグ報告'
+    const button = element('open')
+    button.classList.toggle('has-quote', !!canQuote)
+    button.title = openLabel.textContent = canQuote ? '選択箇所を引用して報告' : '要望・バグ報告'
+    button.setAttribute('aria-label', button.title)
   })
   function openReport(suggest) {
     const key = pages.has(route) ? route : '*'
     const passage = selectedPassage()
-    if (draftPage !== key || !element('detail').value.trim()) {
+    const newDraft = draftPage !== key || !element('detail').value.trim()
+    if (newDraft) {
       form.reset()
       supplements.clear()
       priorKind = form.elements.kind.value
+      element('more').open = false
+      element('detail').setCustomValidity('')
+      draftPage = key
+    }
+    if (newDraft || passage) {
       categoryField.value = pages.get(key).category
       populatePages(key)
       populateHeadings(passage ? passage.heading : anchor)
       element('quote-box').hidden = !passage
       if (passage) element('quote').value = Array.from(passage.text).slice(0, 300).join('')
-      element('title').textContent = suggest || passage ? 'この記事の修正を提案' : '要望・バグ報告'
-      element('more').open = false
       element('target').open = false
-      element('detail').setCustomValidity('')
-      element('manual').hidden = true
       element('status').textContent = passage && Array.from(passage.text).length > 300 ? '引用は先頭の300文字までです。' : ''
-      draftPage = key
     }
+    element('manual').hidden = true
+    const articleRequest = suggest || !element('quote-box').hidden
+    element('title').textContent = articleRequest ? '記事の修正・加筆を頼む' : '要望・バグ報告'
     updatePrompts()
-    if (suggest || passage) element('detail').placeholder = 'どこを、どう直すと分かりやすくなりますか？'
+    if (articleRequest && !bug()) element('detail').placeholder = 'どこで迷いましたか？　直してほしい点や、追加してほしい説明を書いてください。'
     panel.showModal()
     element('detail').focus()
   }
