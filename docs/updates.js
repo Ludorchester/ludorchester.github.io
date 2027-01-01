@@ -1,5 +1,27 @@
 const updates=[
   {
+    "id": "astrarium-launch",
+    "date": "2027-01-01",
+    "kind": "機能追加",
+    "title": "星図「Astrarium」公開！ 10分野・56記事を星でたどろう",
+    "summary": "「ゲームエンジニア」の星を選んでみてください。「Unity のエラーの読み方」を押すと、新しい星が2つ現れます。右上の小さな金色の星が関連記事を広げる目印です。スマホでは横向きがおすすめです。今回は記事同士のつながりを見直し、38記事を改稿しました。追従カメラの例では、玉を動かす前後の座標をその場で比べられます。",
+    "links": [
+      {
+        "label": "Astrarium を開く",
+        "target": "astrarium"
+      },
+      {
+        "label": "星と線の見方",
+        "target": "Start-Here"
+      },
+      {
+        "label": "追従カメラの座標を確かめる",
+        "target": "Unity-Camera"
+      }
+    ],
+    "notify": true
+  },
+  {
     "id": "wiki-diagrams-and-playback",
     "date": "2026-12-31",
     "kind": "記事更新",
